@@ -166,9 +166,9 @@
       justify-content: center;
       gap: 4px;
       flex: 0 0 auto;
-      min-width: 74px;
+      min-width: 60px;
       height: 34px;
-      padding: 0 10px;
+      padding: 0 9px;
       border: 1.5px solid #e5e8ec;
       border-radius: 9px;
       background: #fff;
@@ -176,9 +176,9 @@
       transition: all 0.15s;
     }
     .tab img {
-      height: 15px;
+      height: 12.5px;
       width: auto;
-      max-width: 76px;
+      max-width: none;
       display: block;
     }
     .tab .tab-text {
@@ -1228,6 +1228,10 @@
     function norm(s) {
       return String(s || "").toLowerCase().replace(/\s+/g, "");
     }
+    // 이름 비교용 키(공백·기호·대소문자 무시): '저지푸딩 - 우유맛' == '저지푸딩 우유맛'
+    function keyOf(s) {
+      return String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    }
 
     function yen(n) {
       return "¥" + Number(n || 0).toLocaleString("en-US");
@@ -1246,7 +1250,8 @@
     }
 
     function fillFromCatalog(item) {
-      const hit = CATALOG.find(p => p.id === item.id || p.name === item.name);
+      const k = keyOf(item.name);
+      const hit = CATALOG.find(p => keyOf(p.name) === k) || CATALOG.find(p => p.id === item.id);
       if (hit) {
         if (!item.price) item.price = hit.price;
         if (!item.tag) item.tag = hit.tag;
@@ -1258,14 +1263,32 @@
       return item;
     }
 
+    // 같은 이름이 두 번 들어가면(옛 저장값 + 새 카탈로그) 하나로 합친다
+    function dedupe(list) {
+      const seen = new Map();
+      const out = [];
+      for (const it of list) {
+        const k = keyOf(it.name);
+        if (seen.has(k)) {
+          const t = seen.get(k);
+          t.qty = (t.qty || 0) + (it.qty || 0);
+          t.purchased = !!(t.purchased || it.purchased);
+          if (!t.img && it.img) t.img = it.img;
+          continue;
+        }
+        seen.set(k, it);
+        out.push(it);
+      }
+      return out;
+    }
+
     function loadItems() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length) {
-            // 카탈로그에 새로 추가된 상품이 있으면 뒤에 붙여 준다(사용자가 지운 건 되살리지 않음)
-            return parsed.map(fillFromCatalog);
+            return dedupe(parsed.map(fillFromCatalog));
           }
         } catch (e) {}
       }
@@ -1281,18 +1304,19 @@
       try {
         const old = JSON.parse(legacy);
         if (!Array.isArray(old) || !old.length) return base;
-        const oldByName = new Map(old.map(it => [it.name, it]));
+        const oldById = new Map(old.map(it => [String(it.id), it]));
+        const oldByKey = new Map(old.map(it => [keyOf(it.name), it]));
         base.forEach(it => {
-          const prev = oldByName.get(it.name);
+          const prev = oldByKey.get(keyOf(it.name)) || oldById.get(String(it.id));
           if (prev) {
             it.purchased = !!prev.checked;
             if (prev.qty) it.qty = prev.qty;
             if (prev.img) it.img = prev.img;
           }
         });
-        const baseNames = new Set(base.map(it => it.name));
+        const baseKeys = new Set(base.map(it => keyOf(it.name)));
         old.forEach(it => {
-          if (!baseNames.has(it.name)) {
+          if (!baseKeys.has(keyOf(it.name))) {
             const c = classifyProduct(it.name);
             base.push({
               id: it.id || ("u" + Math.random().toString(36).slice(2, 8)),
@@ -1308,7 +1332,7 @@
           }
         });
       } catch (e) {}
-      return base;
+      return dedupe(base);
     }
 
     function save() {
