@@ -151,6 +151,232 @@
       transform: scale(0.97);
     }
 
+    /* ── 상단 환율 바 ── */
+    .rate-bar {
+      margin-top: 7px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border: 1px solid #e3eaf2;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f7fd 100%);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.1;
+      font-family: inherit;
+    }
+    .rate-bar:active {
+      transform: scale(0.995);
+    }
+    .rate-bar .rate-fx {
+      font-size: 12px;
+      line-height: 1;
+    }
+    .rate-bar .rate-main {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1864ab;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .rate-bar .rate-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: #e7f2ff;
+      color: #1864ab;
+      border: 1px solid #c7dcf5;
+      white-space: nowrap;
+    }
+    .rate-bar .rate-tag.manual {
+      background: #fff4e6;
+      color: #d9480f;
+      border-color: #ffd8a8;
+    }
+    .rate-bar .rate-tag.stale {
+      background: #f1f3f5;
+      color: #6b7684;
+      border-color: #e5e8ec;
+    }
+    .rate-bar .rate-time {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #9aa3ab;
+      white-space: nowrap;
+    }
+    .rate-bar .rate-refresh {
+      margin-left: auto;
+      font-size: 12px;
+      color: #1864ab;
+      line-height: 1;
+      display: inline-block;
+    }
+    .rate-bar .rate-refresh.spin {
+      animation: rate-spin 0.8s linear infinite;
+    }
+    @keyframes rate-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── 환율 설정 팝업 ── */
+    .rate-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 33, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+      z-index: 80;
+    }
+    .rate-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .rate-pop {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -46%);
+      width: calc(100% - 44px);
+      max-width: 340px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 17px 17px 14px;
+      z-index: 81;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .rate-pop.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+    }
+    .rate-pop-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .rate-pop-head b {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .rate-pop-close {
+      margin-left: auto;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: #f1f3f5;
+      color: #495057;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .rate-now {
+      background: #f8fafc;
+      border: 1px solid #eef1f5;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 11px;
+    }
+    .rate-now .rn-value {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #1864ab;
+      line-height: 1.2;
+    }
+    .rate-now .rn-meta {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #868e96;
+      line-height: 1.4;
+    }
+    .rate-btn {
+      width: 100%;
+      height: 40px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rate-btn:active {
+      transform: scale(0.985);
+    }
+    .rate-btn:disabled {
+      opacity: 0.6;
+    }
+    .rate-manual {
+      margin: 13px 0 4px;
+    }
+    .rate-manual label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #6b7684;
+      margin-bottom: 5px;
+    }
+    .rate-manual-row {
+      display: flex;
+      gap: 6px;
+    }
+    .rate-manual-row input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      border: 1.5px solid #e5e8ec;
+      border-radius: 10px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      background: #f9fafb;
+    }
+    .rate-manual-row input:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+    .rate-manual-row button {
+      flex: none;
+      height: 38px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 10px;
+      background: #1a1d20;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rate-reset {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      border: none;
+      background: none;
+      color: #868e96;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 0 0;
+    }
+
     /* ── 고정 편의점 탭 ── */
     .store-tabs {
       position: sticky;
@@ -771,8 +997,28 @@
       font-weight: 700;
       color: var(--gray);
     }
+    .sheet-spacer {
+      flex: 1;
+    }
+    .sheet-clear {
+      flex: none;
+      border: none;
+      background: #fff0f0;
+      color: #e03131;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sheet-clear:active {
+      transform: scale(0.96);
+    }
     .sheet-close {
-      margin-left: auto;
+      flex: none;
+      margin-left: 0;
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -923,6 +1169,28 @@
       font-size: 12px;
       font-weight: 800;
     }
+    .cart-del {
+      flex: none;
+      width: 23px;
+      height: 23px;
+      border: none;
+      border-radius: 50%;
+      background: #f4f6f8;
+      color: #8b959e;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      line-height: 1;
+    }
+    .cart-del:active {
+      background: #ffe3e3;
+      color: #e03131;
+      transform: scale(0.92);
+    }
     .sheet-foot {
       display: flex;
       align-items: center;
@@ -991,6 +1259,30 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .toast.hasAction {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .toast-msg {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-action {
+      flex: none;
+      margin-left: 6px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
 
     /* 맨 위로 */
     .scroll-top-btn {
@@ -1043,6 +1335,14 @@
         />
         <button class="add-btn" onclick="addItem()">추가</button>
       </div>
+
+      <button class="rate-bar" id="rateBar" onclick="openRate()" aria-label="엔화 환율 보기·변경">
+        <span class="rate-fx">💴</span>
+        <span class="rate-main" id="rateMain">100엔 = 830원</span>
+        <span class="rate-tag stale" id="rateTag">환율 확인 중</span>
+        <span class="rate-time" id="rateTime"></span>
+        <span class="rate-refresh" id="rateRefresh">↻</span>
+      </button>
     </div>
 
     <div class="store-tabs" id="storeTabs"></div>
@@ -1062,23 +1362,57 @@
     <div class="sheet-head">
       <b>🛒 장바구니</b>
       <span class="sheet-sub" id="sheetSub"></span>
+      <span class="sheet-spacer"></span>
+      <button class="sheet-clear" id="sheetClear" onclick="clearCart()" aria-label="장바구니 전체 비우기">전체 비우기</button>
       <button class="sheet-close" onclick="closeCart()" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
       <div class="sheet-total">
         <b id="sheetTotal">¥0</b>
-        <span id="sheetWon">약 0원 · 환율 8.3원/엔</span>
+        <span id="sheetWon">약 0원 · 환율 확인 중</span>
       </div>
       <button class="sheet-done" onclick="closeCart()">닫기</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <div class="rate-backdrop" id="rateBackdrop" onclick="closeRate()"></div>
+  <div class="rate-pop" id="ratePop" role="dialog" aria-label="엔화 환율 설정">
+    <div class="rate-pop-head">
+      <b>💴 엔화 환율</b>
+      <button class="rate-pop-close" onclick="closeRate()" aria-label="닫기">✕</button>
+    </div>
+    <div class="rate-now">
+      <div class="rn-value" id="rpValue">100엔 = 830원</div>
+      <div class="rn-meta" id="rpMeta"></div>
+    </div>
+    <button class="rate-btn" id="rpRefresh" onclick="ratePopRefresh()">↻ 실시간 환율 새로고침</button>
+    <div class="rate-manual">
+      <label for="rpInput">직접 입력 · 100엔당 원 (환전한 고정 환율)</label>
+      <div class="rate-manual-row">
+        <input type="number" id="rpInput" inputmode="decimal" step="0.1" placeholder="예: 835" />
+        <button onclick="applyManualRate()">적용</button>
+      </div>
+    </div>
+    <button class="rate-reset" id="rpReset" onclick="resetAutoRate()">자동 실시간 환율로 되돌리기</button>
+  </div>
+
   <input type="file" id="imgPicker" accept="image/*" style="display:none" />
 
   <script>
-    const RATE = 8.3; // 원/엔 (표시용)
+    // ---- 엔화 환율 ----
+    const RATE_KEY = "conbini_rate_v1";
+    const DEFAULT_RATE100 = 830;            // 100엔당 원 (API·캐시 모두 실패할 때)
+    const RATE_TTL = 30 * 60 * 1000;        // 30분 지나면 다시 조회
+
+    let rate100 = DEFAULT_RATE100;          // 100엔당 원
+    let rateMode = "auto";                  // auto | manual
+    let rateSource = "기본값";               // 실시간 | 저장된 환율 | 기본값
+    let rateUpdatedAt = null;               // 마지막으로 환율을 확보한 시각(ms)
+    let rateFetching = false;
+
     const STORAGE_KEY = "conbini_items_v3";
     const LEGACY_KEYS = ["conbini_items_v2", "conbini_items_v1"];
 
@@ -1246,8 +1580,13 @@
     function yen(n) {
       return "¥" + Number(n || 0).toLocaleString("en-US");
     }
+    function fmtRate(v) {
+      const r = Math.round(Number(v || 0) * 10) / 10;
+      return r.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+    }
+    // 엔 합계 → 원 (100원 단위 반올림, '약' 표기와 함께 쓴다)
     function wonRounded(totalYen) {
-      return Math.round((totalYen * RATE) / 100) * 100;
+      return Math.round(((Number(totalYen || 0) / 100) * rate100) / 100) * 100;
     }
 
     // ---- 저장/불러오기 ----
@@ -1347,6 +1686,196 @@
 
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    // ---- 환율: 저장·조회·표시 ----
+    function loadRateCache() {
+      try {
+        const raw = localStorage.getItem(RATE_KEY);
+        if (!raw) return;
+        const c = JSON.parse(raw);
+        if (c && typeof c.rate100 === "number" && c.rate100 > 0) {
+          rate100 = c.rate100;
+          rateMode = c.mode === "manual" ? "manual" : "auto";
+          rateSource = c.source || (rateMode === "manual" ? "수동" : "저장된 환율");
+          rateUpdatedAt = typeof c.at === "number" ? c.at : null;
+        }
+      } catch (e) {}
+    }
+
+    function saveRateCache() {
+      try {
+        localStorage.setItem(RATE_KEY, JSON.stringify({
+          rate100: rate100, mode: rateMode, source: rateSource, at: rateUpdatedAt
+        }));
+      } catch (e) {}
+    }
+
+    // 100엔 → 원. 실패하면 null
+    async function fetchRate100() {
+      const sources = [
+        { url: "https://open.er-api.com/v6/latest/JPY", pick: j => j && j.rates && j.rates.KRW },
+        { url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json", pick: j => j && j.jpy && j.jpy.krw }
+      ];
+      for (const s of sources) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 7000);
+          const res = await fetch(s.url, { signal: ctrl.signal, cache: "no-store" });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const krw = Number(s.pick(data));
+          if (isFinite(krw) && krw > 0) return Math.round(krw * 1000) / 10; // 100엔당, 소수 1자리
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function rateTimeLabel() {
+      if (!rateUpdatedAt) return "";
+      const d = new Date(rateUpdatedAt);
+      const now = new Date();
+      const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      return d.toDateString() === now.toDateString()
+        ? hm
+        : `${d.getMonth() + 1}/${d.getDate()} ${hm}`;
+    }
+
+    function renderRateBar() {
+      const main = document.getElementById("rateMain");
+      if (!main) return;
+      main.textContent = `100엔 = ${fmtRate(rate100)}원`;
+
+      const tag = document.getElementById("rateTag");
+      const manual = rateMode === "manual";
+      let label = manual ? "직접 입력" : rateSource;
+      if (rateFetching && !manual) label = "환율 확인 중";
+      tag.textContent = label;
+      tag.className = "rate-tag" + (manual ? " manual" : (label === "실시간" ? "" : " stale"));
+
+      const time = document.getElementById("rateTime");
+      time.textContent = rateFetching && !manual ? "" : rateTimeLabel();
+    }
+
+    // silent: 조용히 갱신(접속 직후·주기 갱신). 실패해도 저장값/기본값 유지
+    async function refreshRate(opts) {
+      const silent = !(opts && opts.force);
+      if (rateFetching) return;
+      if (rateMode === "manual") {
+        if (!silent) showToast("직접 입력한 환율을 쓰고 있어요");
+        return;
+      }
+      rateFetching = true;
+      const icon = document.getElementById("rateRefresh");
+      if (icon) icon.classList.add("spin");
+      renderRateBar();
+
+      const fresh = await fetchRate100();
+
+      rateFetching = false;
+      if (icon) icon.classList.remove("spin");
+
+      if (fresh) {
+        rate100 = fresh;
+        rateMode = "auto";
+        rateSource = "실시간";
+        rateUpdatedAt = Date.now();
+        saveRateCache();
+      } else if (rateUpdatedAt) {
+        rateSource = "저장된 환율";
+      } else {
+        rateSource = "기본값";
+      }
+
+      renderRateBar();
+      renderCartBar();
+      if (document.getElementById("sheet").classList.contains("show")) renderSheet();
+      if (!silent) {
+        showToast(fresh
+          ? `실시간 환율 불러왔어요 · 100엔 = ${fmtRate(rate100)}원`
+          : "환율을 못 불러와 저장된 환율로 계산해요");
+      }
+    }
+
+    // ---- 환율 팝업 ----
+    function renderRatePop() {
+      document.getElementById("rpValue").textContent = `100엔 = ${fmtRate(rate100)}원`;
+      const manual = rateMode === "manual";
+      const desc = manual
+        ? "직접 입력한 환율로 계산 중"
+        : rateSource === "실시간"
+          ? "실시간 환율 · 자동 갱신"
+          : rateSource === "저장된 환율"
+            ? "저장된 환율로 계산 중 (오프라인)"
+            : "기본값으로 계산 중";
+      document.getElementById("rpMeta").textContent =
+        desc + (rateUpdatedAt ? ` · ${rateTimeLabel()} 기준` : "");
+
+      const input = document.getElementById("rpInput");
+      input.placeholder = `예: ${fmtRate(rate100)}`;
+      input.value = manual ? String(rate100) : "";
+      document.getElementById("rpReset").style.display = manual ? "block" : "none";
+      const btn = document.getElementById("rpRefresh");
+      btn.disabled = false;
+      btn.textContent = manual ? "↻ 실시간 환율 불러오기" : "↻ 실시간 환율 새로고침";
+    }
+
+    function openRate() {
+      renderRatePop();
+      document.getElementById("rateBackdrop").classList.add("show");
+      document.getElementById("ratePop").classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeRate() {
+      document.getElementById("rateBackdrop").classList.remove("show");
+      document.getElementById("ratePop").classList.remove("show");
+      if (!document.getElementById("sheet").classList.contains("show")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    async function ratePopRefresh() {
+      if (rateMode === "manual") {
+        rateMode = "auto";
+        saveRateCache();
+      }
+      const btn = document.getElementById("rpRefresh");
+      btn.disabled = true;
+      btn.textContent = "불러오는 중…";
+      await refreshRate({ force: true });
+      renderRatePop();
+    }
+
+    function applyManualRate() {
+      const input = document.getElementById("rpInput");
+      const v = parseFloat(String(input.value).replace(/[^\d.]/g, ""));
+      if (!isFinite(v) || v < 100 || v > 3000) {
+        showToast("100엔당 100~3,000원 사이로 입력해 주세요");
+        input.focus();
+        return;
+      }
+      rate100 = Math.round(v * 10) / 10;
+      rateMode = "manual";
+      rateSource = "수동";
+      rateUpdatedAt = Date.now();
+      saveRateCache();
+      renderRateBar();
+      renderCartBar();
+      renderSheet();
+      renderRatePop();
+      showToast(`환율 ${fmtRate(rate100)}원/100엔으로 계산할게요`);
+    }
+
+    async function resetAutoRate() {
+      rateMode = "auto";
+      saveRateCache();
+      const btn = document.getElementById("rpRefresh");
+      btn.disabled = true;
+      btn.textContent = "불러오는 중…";
+      await refreshRate({ force: true });
+      renderRatePop();
     }
 
     // ---- 상품 분류(직접 추가용) ----
@@ -1493,6 +2022,7 @@
 
       renderTabs();
       renderCartBar();
+      renderRateBar();
       updateTopH();
     }
 
@@ -1602,6 +2132,47 @@
       showToast("목록에서 지웠어요");
     }
 
+    // 장바구니에서 한 품목 빼기(수량 전부, 목록에는 그대로 남음)
+    function removeFromCart(id) {
+      const item = items.find(i => i.id === id);
+      if (!item || !(item.qty > 0)) return;
+      const qty = item.qty;
+      item.qty = 0;
+      save();
+      render();
+      renderSheet();
+      showToastAction(`${item.name} 장바구니에서 뺐어요`, "되돌리기", () => {
+        const t = items.find(i => i.id === id);
+        if (!t) return;
+        t.qty = qty;
+        save();
+        render();
+        renderSheet();
+        showToast("장바구니에 되돌렸어요");
+      });
+    }
+
+    // 장바구니 전체 비우기(목록·구매 체크는 그대로)
+    function clearCart() {
+      const inCart = items.filter(i => i.qty > 0);
+      if (!inCart.length) return;
+      const snapshot = inCart.map(i => ({ id: i.id, qty: i.qty }));
+      inCart.forEach(i => { i.qty = 0; });
+      save();
+      render();
+      renderSheet();
+      showToastAction(`장바구니 ${snapshot.length}종을 비웠어요`, "되돌리기", () => {
+        snapshot.forEach(s => {
+          const t = items.find(i => i.id === s.id);
+          if (t) t.qty = s.qty;
+        });
+        save();
+        render();
+        renderSheet();
+        showToast("장바구니를 되돌렸어요");
+      });
+    }
+
     function changeStore(e, id, newStore) {
       e.stopPropagation();
       const item = items.find(i => i.id === id);
@@ -1653,10 +2224,35 @@
 
     function showToast(msg) {
       const t = document.getElementById("toast");
+      t.className = "toast";
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    // 되돌리기 버튼이 달린 토스트
+    function showToastAction(msg, actionLabel, fn) {
+      const t = document.getElementById("toast");
+      t.className = "toast hasAction";
+      t.innerHTML = "";
+      const span = document.createElement("span");
+      span.className = "toast-msg";
+      span.textContent = msg;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-action";
+      btn.textContent = actionLabel;
+      btn.onclick = () => {
+        t.className = "toast";
+        clearTimeout(window.__toastTimer);
+        fn();
+      };
+      t.appendChild(span);
+      t.appendChild(btn);
+      requestAnimationFrame(() => t.classList.add("show"));
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.className = "toast"; }, 3600);
     }
 
     // ---- 장바구니 시트 ----
@@ -1684,14 +2280,15 @@
         : "비어 있어요";
       document.getElementById("sheetTotal").textContent = yen(total);
       document.getElementById("sheetWon").textContent =
-        `약 ${wonRounded(total).toLocaleString("ko-KR")}원 · 환율 8.3원/엔 가정`;
+        `약 ${wonRounded(total).toLocaleString("ko-KR")}원 · 환율 ${fmtRate(rate100)}원/100엔`;
+      document.getElementById("sheetClear").style.display = count ? "" : "none";
 
       if (!inCart.length) {
         body.innerHTML = `<div class="cart-empty">아직 담은 상품이 없어요.<br>상품 카드의 <b>＋</b> 를 눌러 담아보세요.</div>`;
         return;
       }
 
-      let html = `<div class="sheet-hint">왼쪽 동그라미를 누르면 <b>매장에서 구매 완료</b>로 표시돼요. 수량은 − ＋ 로 조절.</div>`;
+      let html = `<div class="sheet-hint">왼쪽 동그라미는 <b>구매 완료</b>, − ＋는 수량, <b>×</b>는 장바구니에서 빼기예요.</div>`;
       for (const store of STORES) {
         const list = inCart.filter(i => i.store === store.id);
         if (!list.length) continue;
@@ -1713,6 +2310,7 @@
               <span>${i.qty}</span>
               <button onclick="setQty('${i.id}', 1)" aria-label="더하기">＋</button>
             </div>
+            <button class="cart-del" onclick="removeFromCart('${i.id}')" aria-label="${i.name} 장바구니에서 빼기">✕</button>
           </div>`).join("");
       }
       body.innerHTML = html;
@@ -1725,9 +2323,18 @@
     window.addEventListener("resize", updateTopH);
 
     // ---- 시작 ----
+    loadRateCache();
     items = loadItems();
     save();
     render();
+    refreshRate();  // 접속 시 실시간 조회(실패하면 저장값/기본값 유지)
+    setInterval(() => {
+      if (rateMode === "auto" && document.visibilityState === "visible") refreshRate();
+    }, RATE_TTL);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && rateMode === "auto" &&
+          (!rateUpdatedAt || Date.now() - rateUpdatedAt > RATE_TTL)) refreshRate();
+    });
   </script>
 </body>
 </html>
