@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>일본 편의점 쇼핑 리스트</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>일본 편의점 쇼핑</title>
   <style>
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+    }
+    :root {
+      --top-h: 112px;
+      --blue: #1c7ed6;
+      --blue-dark: #1864ab;
+      --line: #eceef2;
+      --gray: #868e96;
     }
     body {
       margin: 0;
@@ -21,61 +29,75 @@
       min-height: 100vh;
       margin: 0 auto;
       background: #ffffff;
-      padding-bottom: 84px;
+      padding-bottom: 108px;
       box-shadow: 0 0 24px rgba(0, 0, 0, 0.04);
     }
 
-    /* 상단 헤더 & 입력 바 */
+    /* ── 상단 헤더 ── */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #eceef2;
-      padding: 12px 14px 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 12px 9px;
     }
     .topbar-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 9px;
     }
     .title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
     .count-badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: #5c6670;
+      font-size: 10px;
+      font-weight: 700;
+      color: #6b7684;
       background: #f1f3f5;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
+      letter-spacing: -0.2px;
     }
     .controls {
       display: flex;
-      gap: 6px;
+      gap: 4px;
+      flex: none;
     }
     .chip-btn {
-      border: 1px solid #dde1e6;
+      border: 1px solid #dfe3e8;
       background: #fff;
-      color: #495057;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 9px;
+      color: #4b5563;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 8px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .chip-btn:active {
+      transform: scale(0.96);
     }
     .chip-btn.active {
       background: #1a1d20;
       color: #fff;
       border-color: #1a1d20;
+    }
+    .chip-btn.view-btn {
+      border-color: #c7dcf5;
+      color: var(--blue-dark);
+      background: #f4f9ff;
     }
     .chip-btn.edit-active {
       background: #e03131;
@@ -90,27 +112,31 @@
     .input-row input {
       flex: 1;
       height: 38px;
-      border: 1.5px solid #e1e4e8;
+      border: 1.5px solid #e5e8ec;
       border-radius: 10px;
       padding: 0 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
       background: #f9fafb;
       transition: border-color 0.15s, background 0.15s;
+      min-width: 0;
+    }
+    .input-row input::placeholder {
+      color: #adb5bd;
     }
     .input-row input:focus {
-      border-color: #006cb7;
+      border-color: var(--blue);
       background: #fff;
     }
     .add-btn {
       height: 38px;
-      padding: 0 14px;
+      padding: 0 13px;
       border: none;
       border-radius: 10px;
-      background: #006cb7;
+      background: var(--blue);
       color: #fff;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -118,118 +144,372 @@
       transform: scale(0.97);
     }
 
-    .quick-chips {
+    /* ── 고정 편의점 탭 ── */
+    .store-tabs {
+      position: sticky;
+      top: var(--top-h);
+      z-index: 25;
       display: flex;
       gap: 6px;
-      margin-top: 8px;
+      padding: 8px 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 2px;
     }
-    .quick-chips::-webkit-scrollbar {
+    .store-tabs::-webkit-scrollbar {
       display: none;
     }
-    .quick-chip {
-      font-size: 11px;
-      color: #495057;
-      background: #f1f3f5;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
+    .tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 0 0 auto;
+      min-width: 74px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1.5px solid #e5e8ec;
+      border-radius: 9px;
+      background: #fff;
       cursor: pointer;
-      white-space: nowrap;
+      transition: all 0.15s;
     }
-    .quick-chip:hover {
-      background: #e9ecef;
+    .tab img {
+      height: 15px;
+      width: auto;
+      max-width: 76px;
+      display: block;
+    }
+    .tab .tab-text {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #495057;
+      letter-spacing: -0.2px;
+    }
+    .tab.active {
+      border-color: var(--blue);
+      background: #f0f7ff;
+    }
+    .tab.active .tab-text {
+      color: var(--blue-dark);
     }
 
-    /* 편의점 섹션 */
+    /* ── 편의점 섹션 헤더(간판) ── */
     .store-section {
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .store-header {
       background: #f1f3f5;
-      padding: 8px 12px;
+      padding: 7px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      margin-bottom: 12px;
-      min-height: 38px;
+      margin-bottom: 11px;
+      min-height: 36px;
     }
     .store-logo-img {
       display: block;
-      height: 21px;
+      height: 20px;
       width: auto;
       max-width: 200px;
     }
     .store-logo-solo {
-      height: 24px;
+      height: 23px;
       max-width: 190px;
     }
     .logo-common {
       color: #343a40;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       letter-spacing: 0.5px;
     }
     .store-count {
       position: absolute;
       right: 12px;
-      font-size: 11px;
-      color: #868e96;
-      font-weight: 600;
+      font-size: 10.5px;
+      color: var(--gray);
+      font-weight: 700;
     }
 
-    /* 5열 그리드 */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px 6px;
-      padding: 0 10px 8px;
+    /* ── 배지 ── */
+    .badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      padding: 2.5px 6px;
+      border-radius: 5px;
+      line-height: 1.1;
+      white-space: nowrap;
     }
-    .item {
+    .tag-theqoo {
+      color: #f03e3e;
+      background: #fff;
+      border: 1px solid #ffa8a8;
+    }
+    .tag-new {
+      color: #fff;
+      background: #12b886;
+    }
+    .tag-soldout {
+      color: #fff;
+      background: #ff6b6b;
+    }
+    .tag-steady {
+      color: #495057;
+      background: #e9ecef;
+    }
+    .tag-limit {
+      color: #fff;
+      background: #7950f2;
+    }
+
+    /* ── 3열 카드 그리드 (B마트형) ── */
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 12px 6px;
+    }
+    .card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      background: #fff;
+      border: 1px solid #eef0f3;
+      border-radius: 12px;
+      padding: 7px 7px 9px;
       cursor: pointer;
-      position: relative;
       user-select: none;
+      transition: transform 0.12s, box-shadow 0.15s;
     }
-    .thumb-wrap {
+    .card:active {
+      transform: scale(0.975);
+    }
+    .card .thumb {
+      position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      background: #f8f9fa;
-      border: 1px solid #edf0f3;
-      overflow: hidden;
+      border-radius: 8px;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      transition: opacity 0.2s, transform 0.12s;
+      overflow: hidden;
     }
-    .item:active .thumb-wrap {
-      transform: scale(0.95);
-    }
-    .thumb-wrap img {
+    .card .thumb img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 4px;
-      background: #fff;
     }
+    .card .badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      max-width: calc(100% - 12px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-name {
+      margin-top: 7px;
+      font-size: 10.8px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: #212529;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 28px;
+    }
+    .card-bottom {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .price {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #1a1d20;
+    }
+    .price small {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gray);
+      display: block;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+    .add-circle {
+      flex: none;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1.5px solid #cdd7e1;
+      background: #fff;
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s;
+    }
+    .add-circle:active {
+      transform: scale(0.88);
+    }
+    .add-circle.added {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* ── 1열 메뉴판 리스트 (배달앱형) ── */
+    .rows {
+      padding: 0 12px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      padding: 11px;
+      border: 1px solid #eef0f3;
+      border-radius: 14px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .row:active {
+      background: #fcfdff;
+    }
+    .row-thumb {
+      position: relative;
+      flex: none;
+      width: 92px;
+      height: 92px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #f4f6f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .row-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .row-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.35px;
+      line-height: 1.25;
+      color: #1a1d20;
+    }
+    .row-info .badge {
+      align-self: flex-start;
+      margin-top: 5px;
+    }
+    .row-desc {
+      margin-top: 5px;
+      font-size: 11.3px;
+      line-height: 1.42;
+      color: #7b848c;
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .row-bottom {
+      margin-top: auto;
+      padding-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row-bottom .price {
+      font-size: 15px;
+    }
+    .add-pill {
+      flex: none;
+      min-width: 74px;
+      height: 32px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: -0.2px;
+      transition: all 0.15s;
+    }
+    .add-pill:active {
+      transform: scale(0.95);
+    }
+    .add-pill.added {
+      background: #e7f2ff;
+      color: var(--blue-dark);
+      border: 1px solid #bcd8f7;
+    }
+
+    /* 담긴 수량 배지 */
+    .qty-chip {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 3;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    /* 사진 없음 */
     .no-img {
       width: 100%;
       height: 100%;
       border: 1.5px dashed #ced4da;
-      border-radius: 10px;
+      border-radius: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #868e96;
-      font-size: 10px;
+      color: var(--gray);
+      font-size: 9.5px;
       gap: 2px;
       background: #fafbfc;
     }
@@ -237,91 +517,89 @@
       font-size: 15px;
     }
 
-    /* 편집 모드: 사진 추가·변경 안내 */
-    .app.edit-mode .thumb-wrap {
-      border-color: #f1a9a9;
-    }
-    .app.edit-mode .thumb-wrap::after {
-      content: "📷 사진 변경";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      font-size: 8px;
-      line-height: 1.5;
-      text-align: center;
-      color: #fff;
-      background: rgba(224, 49, 49, 0.88);
-      letter-spacing: -0.2px;
-    }
-
-    .item-name {
-      margin-top: 5px;
-      font-size: 10.5px;
-      line-height: 1.28;
-      color: #212529;
-      text-align: center;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      padding: 0 1px;
-    }
-
-    /* 구매 체크 상태 */
-    .item.checked .thumb-wrap,
-    .item.checked .item-name {
-      opacity: 0.35;
+    /* 구매 완료 상태 */
+    .card.purchased .thumb,
+    .card.purchased .card-name,
+    .row.purchased .row-thumb,
+    .row.purchased .row-info {
+      opacity: 0.4;
     }
     .check-badge {
       display: none;
       position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 18px;
-      height: 18px;
+      top: 5px;
+      right: 5px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: #2b8a3e;
       color: #fff;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       align-items: center;
       justify-content: center;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-      z-index: 2;
+      z-index: 3;
     }
-    .item.checked .check-badge {
+    .card.purchased .check-badge,
+    .row.purchased .check-badge {
       display: flex;
     }
+    .card.purchased .qty-chip,
+    .row.purchased .qty-chip {
+      display: none;
+    }
 
-    /* 편집 모드 삭제 버튼 & 이동 */
+    /* 편집 모드 */
     .del-btn {
       display: none;
       position: absolute;
-      top: -5px;
-      right: -2px;
-      width: 19px;
-      height: 19px;
+      top: -6px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: none;
       background: #e03131;
       color: #fff;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 5;
+      z-index: 6;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      padding: 0;
     }
     .app.edit-mode .del-btn {
       display: flex;
     }
+    .app.edit-mode .thumb,
+    .app.edit-mode .row-thumb {
+      border: 1.5px solid #f1a9a9;
+    }
+    .app.edit-mode .thumb::after,
+    .app.edit-mode .row-thumb::after {
+      content: "📷 변경";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      font-size: 8.5px;
+      line-height: 1.6;
+      text-align: center;
+      color: #fff;
+      background: rgba(224, 49, 49, 0.9);
+      letter-spacing: -0.2px;
+    }
+    .app.edit-mode .add-circle,
+    .app.edit-mode .add-pill {
+      opacity: 0.35;
+      pointer-events: none;
+    }
     .move-select {
       display: none;
-      margin-top: 3px;
+      margin-top: 4px;
       width: 100%;
       font-size: 9.5px;
       border: 1px solid #dee2e6;
@@ -334,59 +612,412 @@
       display: block;
     }
 
-    /* 하단 토스트 */
+    /* 검색 결과 없음 */
+    .empty {
+      padding: 56px 20px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .empty b {
+      color: #495057;
+    }
+
+    /* ── 하단 장바구니 바 ── */
+    .cartbar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      height: 60px;
+      padding: 0 16px 0 13px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2a86dd 0%, #1c6fc4 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      z-index: 40;
+      box-shadow: 0 8px 22px rgba(28, 111, 196, 0.34);
+      transition: transform 0.15s, background 0.2s;
+    }
+    .cartbar:active {
+      transform: translateX(-50%) scale(0.985);
+    }
+    .cartbar.empty {
+      background: #fff;
+      color: #6b7684;
+      border: 1px solid #e5e8ec;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    }
+    .cartbar-icon {
+      position: relative;
+      flex: none;
+      font-size: 19px;
+      line-height: 1;
+    }
+    .cartbar-badge {
+      position: absolute;
+      top: -5px;
+      right: -8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--blue-dark);
+      font-size: 9.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+    .cartbar-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      text-align: left;
+      overflow: hidden;
+    }
+    .cartbar-text b {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .cartbar-text span {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
+    .cartbar.empty .cartbar-text b {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cartbar-arrow {
+      flex: none;
+      font-size: 20px;
+      font-weight: 400;
+      opacity: 0.9;
+      line-height: 1;
+    }
+
+    /* ── 장바구니 시트 ── */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 33, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s;
+      z-index: 60;
+    }
+    .sheet-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%) translateY(102%);
+      width: 100%;
+      max-width: 480px;
+      max-height: 84vh;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 61;
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+      overflow: hidden;
+    }
+    .sheet.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet-head b {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .sheet-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray);
+    }
+    .sheet-close {
+      margin-left: auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f3f5;
+      color: #495057;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 16px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sheet-hint {
+      margin: 8px 0 4px;
+      font-size: 10.5px;
+      color: #9aa3ab;
+      line-height: 1.5;
+    }
+    .cart-store {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f3f5;
+    }
+    .cart-store img {
+      height: 14px;
+      width: auto;
+      max-width: 90px;
+    }
+    .cart-store .cs-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #343a40;
+    }
+    .cart-store .cs-count {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gray);
+    }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f8f9fa;
+    }
+    .buy-check {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #d5dbe2;
+      background: #fff;
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .buy-check.on {
+      background: #2b8a3e;
+      border-color: #2b8a3e;
+      color: #fff;
+    }
+    .cart-thumb {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #fbfcfd;
+      border: 1px solid #f1f3f5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .cart-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #1a1d20;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cart-price {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray);
+    }
+    .cart-row.bought .cart-info,
+    .cart-row.bought .cart-thumb {
+      opacity: 0.4;
+    }
+    .cart-row.bought .cart-name {
+      text-decoration: line-through;
+    }
+    .stepper {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid #e5e8ec;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .stepper button {
+      width: 26px;
+      height: 27px;
+      border: none;
+      background: #fff;
+      color: #495057;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .stepper button:active {
+      background: #f1f3f5;
+    }
+    .stepper span {
+      min-width: 20px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .sheet-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    .sheet-total {
+      flex: 1;
+      min-width: 0;
+    }
+    .sheet-total b {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .sheet-total span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gray);
+    }
+    .sheet-done {
+      flex: none;
+      height: 44px;
+      padding: 0 22px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cart-empty {
+      padding: 44px 10px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    /* 토스트 */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 88px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(26, 29, 32, 0.9);
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(26, 29, 32, 0.92);
       color: #fff;
-      font-size: 12px;
-      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 9px 15px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s;
-      z-index: 50;
+      z-index: 70;
       white-space: nowrap;
+      max-width: calc(100% - 40px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    /* 맨 위로 버튼 */
+    /* 맨 위로 */
     .scroll-top-btn {
       position: fixed;
-      bottom: 22px;
-      right: max(16px, calc(50% - 224px));
-      width: 40px;
-      height: 40px;
+      bottom: 86px;
+      right: max(14px, calc(50% - 226px));
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid #e5e7eb;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      font-size: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      font-size: 14px;
       font-weight: 700;
-      color: #343a40;
+      color: #495057;
       cursor: pointer;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      z-index: 30;
+      z-index: 35;
+      padding: 0;
+    }
+    .scroll-top-btn.show {
+      display: flex;
     }
   </style>
 </head>
 <body>
   <div class="app" id="app">
-    <div class="topbar">
+    <div class="topbar" id="topbar">
       <div class="topbar-head">
         <div class="title">
-          🇯🇵 편의점 리스트
-          <span class="count-badge" id="totalCount">0개</span>
+          🇯🇵 일본 편의점 쇼핑
+          <span class="count-badge" id="totalCount">0종</span>
         </div>
         <div class="controls">
+          <button class="chip-btn view-btn" id="viewBtn" onclick="toggleView()">☰ 메뉴판</button>
           <button class="chip-btn active" id="sortBtn" onclick="toggleSort()">가나다순</button>
           <button class="chip-btn" id="editBtn" onclick="toggleEdit()">편집</button>
         </div>
@@ -396,198 +1027,481 @@
         <input
           type="text"
           id="nameInput"
-          placeholder="상품명 입력 (예: 타마고산도, 도라모찌, 저지푸딩)"
+          placeholder="상품 검색 · 직접 추가도 여기서"
+          oninput="onSearch(this.value)"
           onkeydown="if(event.key==='Enter') addItem()"
         />
         <button class="add-btn" onclick="addItem()">추가</button>
       </div>
-
-      <div class="quick-chips">
-        <button class="quick-chip" onclick="quickAdd('타마고산도')">+ 타마고산도</button>
-        <button class="quick-chip" onclick="quickAdd('모찌뿌요')">+ 모찌뿌요</button>
-        <button class="quick-chip" onclick="quickAdd('파미치키')">+ 파미치키</button>
-        <button class="quick-chip" onclick="quickAdd('이로하스')">+ 이로하스</button>
-        <button class="quick-chip" onclick="resetDemo()" style="color:#868e96;">↺ 샘플 초기화</button>
-      </div>
     </div>
 
-    <div id="sections"></div>
+    <div class="store-tabs" id="storeTabs"></div>
+    <div id="content"></div>
   </div>
 
-  <button class="scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="맨 위로">⌃</button>
+  <button class="cartbar empty" id="cartBar" onclick="openCart()" aria-label="장바구니 열기">
+    <span class="cartbar-icon">🛒<span class="cartbar-badge" id="cartBadge" style="display:none;">0</span></span>
+    <span class="cartbar-text" id="cartText"><b>담은 상품이 없어요</b><span>＋ 눌러 담아보세요</span></span>
+    <span class="cartbar-arrow">›</span>
+  </button>
+
+  <button class="scroll-top-btn" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="맨 위로">⌃</button>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeCart()"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-label="장바구니">
+    <div class="sheet-head">
+      <b>🛒 장바구니</b>
+      <span class="sheet-sub" id="sheetSub"></span>
+      <button class="sheet-close" onclick="closeCart()" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot">
+      <div class="sheet-total">
+        <b id="sheetTotal">¥0</b>
+        <span id="sheetWon">약 0원 · 환율 8.3원/엔</span>
+      </div>
+      <button class="sheet-done" onclick="closeCart()">닫기</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
   <input type="file" id="imgPicker" accept="image/*" style="display:none" />
 
   <script>
+    const RATE = 8.3; // 원/엔 (표시용)
+    const STORAGE_KEY = "conbini_items_v3";
+    const LEGACY_KEYS = ["conbini_items_v2", "conbini_items_v1"];
+
     const STORES = [
-      { id: "LAWSON", label: "LAWSON", logo: "images/logo-lawson.svg", html: "LAWSON" },
-      { id: "7-ELEVEN", label: "7-ELEVEN", logo: "images/logo-seven.svg", html: "7-ELEVEN" },
-      { id: "FamilyMart", label: "FamilyMart", logo: "images/logo-famima.svg", html: "FamilyMart" },
-      { id: "공통", label: "공통", logo: null, html: "공통" }
+      { id: "LAWSON", label: "LAWSON", logo: "images/logo-lawson.svg" },
+      { id: "7-ELEVEN", label: "7-ELEVEN", logo: "images/logo-seven.svg" },
+      { id: "FamilyMart", label: "FamilyMart", logo: "images/logo-famima.svg" },
+      { id: "공통", label: "공통", logo: null }
     ];
 
-    // 내장 스마트 사전 (이름 키워드 -> 편의점 + 자동 매칭 이미지)
-    const PRODUCT_DB = [
-      // LAWSON
-      { keywords: ["가라아게쿤 황금", "가라아게쿤황금", "황금치킨"], store: "LAWSON", img: "images/karaage_gold.png" },
-      { keywords: ["가라아게쿤", "가라아게"], store: "LAWSON", img: "images/karaagekun.png" },
-      { keywords: ["고디바 도라모찌", "더블쇼콜라", "더블 쇼콜라"], store: "LAWSON", img: "images/godiva_doramocchi.png" },
-      { keywords: ["고디바 쇼콜라 롤", "고디바쇼콜라롤"], store: "LAWSON", img: "images/godiva_roll.png" },
-      { keywords: ["도라모찌 팥", "팥&휩", "팥앤휩", "도라모찌", "도라모치"], store: "LAWSON", img: "images/doramocchi_anko.png" },
-      { keywords: ["모찌푸요", "모찌뿌요"], store: "LAWSON", img: "images/mozipuyo.png" },
-      { keywords: ["프리미엄 롤케이크", "프리미엄롤케이크", "롤케이크"], store: "LAWSON", img: "images/rollcake.png" },
-      { keywords: ["모찌롤", "우치카페", "로손"], store: "LAWSON", img: null },
+    // 42종 카탈로그 (2026-12 기준 세후 가격)
+    const CATALOG = [
+      /* ── LAWSON 10 ── */
+      { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "스테디",
+        desc: "5조각 갓 튀긴 닭다리살. 데워 먹으면 편의점 치킨의 정답",
+        keys: ["가라아게", "까라아게", "からあげクン"] },
+      { id: "2", name: "프리미엄 롤케이크", store: "LAWSON", img: "images/rollcake.png", price: 214, tag: "스테디",
+        desc: "생크림 100%에 폭신 시트. 5억 개 팔린 로손 대표 디저트",
+        keys: ["롤케이크", "우치카페", "ロールケーキ"] },
+      { id: "3", name: "가라아게쿤 황금치킨", store: "LAWSON", img: "images/karaage_gold.png", price: 298, tag: "12월 신상",
+        desc: "크리스마스 치킨맛 재현. 12/7까지 1개 더 들어요",
+        keys: ["황금치킨", "黄金チキン"] },
+      { id: "4", name: "도라모찌 팥&휩", store: "LAWSON", img: "images/doramocchi_anko.png", price: 214, tag: "인기 1위",
+        desc: "모찌 같은 도라야키에 팥+우유크림. 스위츠 랭킹 단골",
+        keys: ["도라모찌", "도라모치", "どらもっち"] },
+      { id: "5", name: "고디바 도라모찌 쇼콜라", store: "LAWSON", img: "images/godiva_doramocchi.png", price: 400, tag: "12월 신상",
+        desc: "고디바 100주년 콜라보. 생초콜릿+쇼콜라크림 2층",
+        keys: ["고디바", "GODIVA"] },
+      { id: "6", name: "고디바 쇼콜라 롤케이크", store: "LAWSON", img: "images/godiva_roll.png", price: 430, tag: "12월 신상",
+        desc: "진한 쇼콜라 시트에 초코 크런치가 콕콕",
+        keys: ["고디바롤", "쇼콜라롤"] },
+      { id: "7", name: "모찌푸요 생초콜릿", store: "LAWSON", img: "images/mozipuyo.png", price: 157, tag: "12월 신상",
+        desc: "157엔의 가성비. 쫀득 코코아 반죽 안에 생초콜릿",
+        keys: ["모찌푸요", "모찌뿌요", "もちぷよ"] },
+      { id: "25", name: "모찌리 크레이프 생초코", store: "LAWSON", img: "images/lawson_mocchiri_crepe.png", price: 214, tag: "더쿠 추천",
+        desc: "쫀득 크레이프에 생초코+밀크크림 2층, 리뉴얼 버전",
+        keys: ["모찌리 크레이프", "생초코 크레이프", "クレープ"] },
+      { id: "26", name: "모찌롤", store: "LAWSON", img: "images/lawson_mochi_roll.png", price: 354, tag: "더쿠 추천",
+        desc: "롤케이크 싫어해도 맛있다는 그 롤. 6조각이라 나눠 먹기 좋아요",
+        keys: ["모찌 식감 롤", "もち食感ロール"] },
+      { id: "27", name: "L치키 레귤러", store: "LAWSON", img: "images/lawson_lchiki.png", price: 248, tag: "더쿠 추천",
+        desc: "흑후추 간이 확 오는 로손 대표 후라이드. 파미치키와 비교 필수",
+        keys: ["L치키", "엘치키", "Lチキ"] },
 
-      // 7-ELEVEN
-      { keywords: ["미니 카마쿠라", "카마쿠라", "눈오두막"], store: "7-ELEVEN", img: "images/kamakura.png" },
-      { keywords: ["치이카와", "모몬가", "오믈렛"], store: "7-ELEVEN", img: "images/chiikawa_omuret.png" },
-      { keywords: ["21시", "이십일시", "야간 퍼페"], store: "7-ELEVEN", img: "images/ice21_ichigo.png" },
-      { keywords: ["흰 도라야키", "말차 도라야키", "시로도라"], store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png" },
-      { keywords: ["다마고 스푸레", "스푸레", "슈플레"], store: "7-ELEVEN", img: "images/tamago_souffle.png" },
-      { keywords: ["슈가버터", "샌드트리"], store: "7-ELEVEN", img: "images/sugarbutter.jpg" },
-      { keywords: ["타마고산도", "나카모토", "몽고탄멘", "다이가쿠이모", "킨노", "니타마고", "세븐"], store: "7-ELEVEN", img: null },
+      /* ── 7-ELEVEN 12 ── */
+      { id: "8", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", price: 289, tag: "스테디",
+        desc: "은의부도 콜라보. 파삭한 시리얼 비스킷에 밀크초코, 3개입",
+        keys: ["슈가버터", "シュガーバター"] },
+      { id: "9", name: "미니 카마쿠라", store: "7-ELEVEN", img: "images/kamakura.png", price: 518, tag: "12월 신상",
+        desc: "크리스마스 케이크를 한 입 사이즈로. 바바로아+딸기+생크림",
+        keys: ["카마쿠라", "かまくら"] },
+      { id: "10", name: "치이카와 모몬가 오믈렛", store: "7-ELEVEN", img: "images/chiikawa_omuret.png", price: 302, tag: "12월 신상",
+        desc: "모몬가가 오믈렛에 딱 감겼어요. 바닐라+밀크 크림 두 겹",
+        keys: ["치이카와", "모몬가", "ちいかわ"] },
+      { id: "11", name: "21시의 아이스 딸기", store: "7-ELEVEN", img: "images/ice21_ichigo.png", price: 462, tag: "12월 신상",
+        desc: "밤 9시에 먹는 딸기 파르페 아이스. 과육이 그대로",
+        keys: ["21시", "이십일시", "21時にアイス"] },
+      { id: "12", name: "흰 도라야키 말차", store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png", price: 227, tag: "12월 신상",
+        desc: "하얀 모찌 도라야키에 말차크림+딸기소스, 쫀득 담백",
+        keys: ["흰 도라야키", "도라야키", "白いどら焼"] },
+      { id: "13", name: "다마고 스푸레 4개입", store: "7-ELEVEN", img: "images/tamago_souffle.png", price: 313, tag: "스테디",
+        desc: "계란 향 솔솔한 스푸레에 카스타드 휩. 4개라 나눠 먹기 딱",
+        keys: ["다마고 스푸레", "타마고 스푸레", "たまごスフレ"] },
+      { id: "28", name: "타마고산도", store: "7-ELEVEN", img: "images/seven_tamago_sand.png", price: 300, tag: "더쿠 추천",
+        desc: "부드러운 식빵에 계란 필링 가득. 여행 아침 대용으로 최고",
+        keys: ["계란 샌드위치", "타마고 샌드", "たまごサンド"] },
+      { id: "29", name: "카릿토 대학芋", store: "7-ELEVEN", img: "images/seven_daigakuimo.png", price: 235, tag: "더쿠 추천",
+        desc: "고구마 맛탕은 세븐. 냉동이라 반쯤 녹여 먹으면 겉바속촉",
+        keys: ["대학芋", "대학이모", "고구마맛탕", "大学いも"] },
+      { id: "30", name: "몽고탄멘 나카모토", store: "7-ELEVEN", img: "images/seven_mongolian.png", price: 259, tag: "더쿠 추천",
+        desc: "한국인이 사랑하는 그 컵라면. 매콤 미소+두부까지 재현",
+        keys: ["몽고탄멘", "나카모토", "蒙古タンメン"] },
+      { id: "31", name: "치즈타라", store: "7-ELEVEN", img: "images/seven_cheetara.png", price: 138, tag: "더쿠 추천",
+        desc: "짭조름 쫀득한 치즈 안주. 사케·맥주 옆에 두면 위험",
+        keys: ["치즈 타라", "チータラ"] },
+      { id: "32", name: "낫토마키", store: "7-ELEVEN", img: "images/seven_nattomaki.png", price: 213, tag: "더쿠 추천",
+        desc: "편의점 3대장 낫또김밥. 낫토 좋아하면 무조건 사세요",
+        keys: ["낫또김밥", "낫토김밥", "納豆巻"] },
+      { id: "33", name: "시로쿠마 연유", store: "7-ELEVEN", img: "images/seven_shirokuma.png", price: 397, tag: "더쿠 추천",
+        desc: "연유 얼음+과일 컵 디저트. 없으면 비통하다는 그 시로쿠마",
+        keys: ["시로쿠마", "白くま"] },
 
-      // FamilyMart
-      { keywords: ["삼각 치즈", "삼각치즈", "트라이앵글"], store: "FamilyMart", img: "images/triangle_cheese.png" },
-      { keywords: ["비퍼스트", "be:first", "be：first", "말차 타르트"], store: "FamilyMart", img: "images/befirst_matcha.png" },
-      { keywords: ["자쿠호로", "자쿠호로 슈", "더블초코 크림"], store: "FamilyMart", img: "images/zakuhoro_shu.png" },
-      { keywords: ["모찌모찌 쇼콜라", "쇼콜라 크레페", "초코 크레페"], store: "FamilyMart", img: "images/mochimochi_crepe.png" },
-      { keywords: ["수플레푸딩", "수플레"], store: "FamilyMart", img: "images/souffle.jpg" },
-      { keywords: ["파미치키", "패밀리마트", "패마"], store: "FamilyMart", img: "images/famichiki.jpg" },
+      /* ── FamilyMart 9 ── */
+      { id: "14", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", price: 360, tag: "스테디",
+        desc: "치즈 수플레+카스타드 푸딩 2층. 패미마 디저트의 원조",
+        keys: ["스프레 푸린", "スフレ・プリン", "슈플레"] },
+      { id: "15", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", price: 248, tag: "스테디",
+        desc: "뼈 없는 닭다리살 튀김. 일본 편의점 치킨의 기준",
+        keys: ["패미치키", "ファミチキ"] },
+      { id: "16", name: "사쿠토 삼각 치즈케이크", store: "FamilyMart", img: "images/triangle_cheese.png", price: 278, tag: "품절대란",
+        desc: "쿠키로 감싼 한 손 치즈케이크. 지금 품절 대란 중",
+        keys: ["삼각 치즈", "트라이앵글", "三角チーズ"] },
+      { id: "17", name: "BE:FIRST 말차 타르트", store: "FamilyMart", img: "images/befirst_matcha.png", price: 298, tag: "한정 콜라보",
+        desc: "MANATO가 만든 2층 말차 타르트. 화이트 초콜릿 마무리",
+        keys: ["비퍼스트", "be:first", "抹茶のタルト"] },
+      { id: "18", name: "자쿠호로 슈 초코", store: "FamilyMart", img: "images/zakuhoro_shu.png", price: 285, tag: "12월 신상",
+        desc: "초코 코팅 슈에 초코+휩 더블 크림. 12월 초코 기획전 신상",
+        keys: ["자쿠호로", "ざくほろ", "ザクほろ"] },
+      { id: "19", name: "모찌모찌 쇼콜라 크레페", store: "FamilyMart", img: "images/mochimochi_crepe.png", price: 278, tag: "12월 신상",
+        desc: "쫀득 초코 크레이프에 초코크림+파삭 초콜릿",
+        keys: ["모찌모찌", "쇼콜라 크레페", "もちもちショコラ"] },
+      { id: "34", name: "이모켄피", store: "FamilyMart", img: "images/fm_imokenpi.png", price: 158, tag: "더쿠 추천",
+        desc: "국산 고구마로 만든 쫀득 고구마스틱. 안주 겸 간식",
+        keys: ["이모켄피", "고구마스틱", "いもけんぴ"] },
+      { id: "35", name: "스트로베리 프라페", store: "FamilyMart", img: "images/fm_strawberry_frappe.png", price: 380, tag: "더쿠 추천",
+        desc: "매장에서 갈아 주는 딸기 프라페. '마시고 싶은 맛' 1위",
+        keys: ["프라페", "ストロベリーフラッペ"] },
+      { id: "36", name: "몽블랑 타르트", store: "FamilyMart", img: "images/fm_montblanc_tart.png", price: 278, tag: "더쿠 추천",
+        desc: "이탈리아산 밤 페이스트 듬뿍. 가을·겨울 한정 디저트",
+        keys: ["몽블랑", "モンブラン"] },
 
-      // 공통
-      { keywords: ["유키미", "설경 대복", "눈보라 찹쌀"], store: "공통", img: "images/yukimi.png" },
-      { keywords: ["저지푸딩", "저지 푸딩", "쟈지푸딩"], store: "공통", img: "images/jerseypudding.png" },
-      { keywords: ["브륄레", "오하요 브륄레", "크림브륄레"], store: "공통", img: "images/brulee.jpg" },
-      { keywords: ["알포트"], store: "공통", img: "images/alfort.jpg" }
-    ];
+      /* ── 공통 11 ── */
+      { id: "20", name: "알포트", store: "공통", img: "images/alfort.jpg", price: 236, tag: "스테디",
+        desc: "범선 초콜릿 비스킷. 커피랑 같이 먹는 스테디 간식",
+        keys: ["アルフォート", "알포토"] },
+      { id: "21", name: "오하요 브륄레 밀크", store: "공통", img: "images/brulee.jpg", price: 419, tag: "스테디",
+        desc: "표면 카라멜을 숟가락으로 깨는 재미. 아이스크림인데 크렘브륄레",
+        keys: ["브륄레", "ブリュレ", "BRULEE"] },
+      { id: "22", name: "저지푸딩 우유맛", store: "공통", img: "images/jerseypudding.png", price: 221, tag: "스테디",
+        desc: "쟈지 우유+크림 2층 푸딩. 우유 프린 시장 1위",
+        keys: ["저지푸딩", "쟈지푸딩", "ジャージー牛乳プリン"] },
+      { id: "23", name: "유키미다이후쿠 45주년", store: "공통", img: "images/yukimi.png", price: 226, tag: "45주년 한정",
+        desc: "45주년 리뉴얼 모찌. 더 쫀득해진 겨울 필수 아이스",
+        keys: ["유키미", "雪見だいふく"] },
+      { id: "24", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", price: 226, tag: "12월 신상",
+        desc: "12/7 발매 하트 모찌. 딸기+라즈베리 새콤달콤",
+        keys: ["러브베리", "ラブベリー"] },
+      { id: "37", name: "오이시 우유 450ml", store: "공통", img: "images/common_oishii_milk.png", price: 195, tag: "더쿠 추천",
+        desc: "메이지 오이시이 우유. 디저트랑 같이 마시면 딱",
+        keys: ["오이시", "おいしい牛乳"] },
+      { id: "38", name: "타카치호 목장 카페오레", store: "공통", img: "images/common_takachiho_cafeole.png", price: 198, tag: "더쿠 추천",
+        desc: "생유 72%+유기농 커피. 목에 걸리지 않는 부드러운 카페오레",
+        keys: ["타카치호", "카페오레", "カフェ・オ・レ"] },
+      { id: "39", name: "아이스노미 포도&머스캣", store: "공통", img: "images/common_ice_no_mi.png", price: 183, tag: "더쿠 추천",
+        desc: "구슬 아이스크림. 샴페인·탄산에 넣어 먹는 재미",
+        keys: ["아이스노미", "アイスの実"] },
+      { id: "40", name: "피노", store: "공통", img: "images/common_pino.png", price: 205, tag: "더쿠 추천",
+        desc: "한입 초코 아이스 6알. 편의점 아이스 필수템",
+        keys: ["ピノ", "피노"] },
+      { id: "41", name: "하겐다즈 미니컵 그린티", store: "공통", img: "images/common_hagendazs_greentea.png", price: 372, tag: "더쿠 추천",
+        desc: "한국에 없는 일본 한정 녹차 맛. 진하고 쌉싸름",
+        keys: ["하겐다즈", "グリーンティー"] },
+      { id: "42", name: "돈베이 키츠네 우동", store: "공통", img: "images/common_donbei_kitsune.png", price: 267, tag: "더쿠 추천",
+        desc: "유부 든 컵우동. 여행자 후기 '사온 컵라면 1등'",
+        keys: ["돈베이", "유부우동", "どん兵衛"] }
+    ].map(p => Object.assign({}, p));
 
-    const DEFAULT_ITEMS = [
-      // LAWSON (7)
-      { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", checked: false },
-      { id: "2", name: "프리미엄 롤케이크", store: "LAWSON", img: "images/rollcake.png", checked: false },
-      { id: "3", name: "가라아게쿤 황금치킨", store: "LAWSON", img: "images/karaage_gold.png", checked: false },
-      { id: "4", name: "도라모찌 팥&휩", store: "LAWSON", img: "images/doramocchi_anko.png", checked: false },
-      { id: "5", name: "고디바 도라모찌 쇼콜라", store: "LAWSON", img: "images/godiva_doramocchi.png", checked: false },
-      { id: "6", name: "고디바 쇼콜라 롤케이크", store: "LAWSON", img: "images/godiva_roll.png", checked: false },
-      { id: "7", name: "모찌푸요 생초콜릿", store: "LAWSON", img: "images/mozipuyo.png", checked: false },
+    // ---- 상태 ----
+    let items = [];
+    let view = "grid";        // grid | list
+    let tab = "전체";         // 전체 | LAWSON | 7-ELEVEN | FamilyMart | 공통
+    let sortByName = true;
+    let editMode = false;
+    let query = "";
+    let pendingImageItemId = null;
 
-      // 7-ELEVEN (6)
-      { id: "8", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", checked: false },
-      { id: "9", name: "미니 카마쿠라", store: "7-ELEVEN", img: "images/kamakura.png", checked: false },
-      { id: "10", name: "치이카와 모몬가 오믈렛", store: "7-ELEVEN", img: "images/chiikawa_omuret.png", checked: false },
-      { id: "11", name: "21시의 아이스 딸기", store: "7-ELEVEN", img: "images/ice21_ichigo.png", checked: false },
-      { id: "12", name: "흰 도라야키 말차", store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png", checked: false },
-      { id: "13", name: "다마고 스푸레 4개입", store: "7-ELEVEN", img: "images/tamago_souffle.png", checked: false },
+    function norm(s) {
+      return String(s || "").toLowerCase().replace(/\s+/g, "");
+    }
 
-      // FamilyMart (6)
-      { id: "14", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", checked: false },
-      { id: "15", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", checked: false },
-      { id: "16", name: "사쿠토 삼각 치즈케이크", store: "FamilyMart", img: "images/triangle_cheese.png", checked: false },
-      { id: "17", name: "BE:FIRST 말차 타르트", store: "FamilyMart", img: "images/befirst_matcha.png", checked: false },
-      { id: "18", name: "자쿠호로 슈 초코", store: "FamilyMart", img: "images/zakuhoro_shu.png", checked: false },
-      { id: "19", name: "모찌모찌 쇼콜라 크레페", store: "FamilyMart", img: "images/mochimochi_crepe.png", checked: false },
+    function yen(n) {
+      return "¥" + Number(n || 0).toLocaleString("en-US");
+    }
+    function wonRounded(totalYen) {
+      return Math.round((totalYen * RATE) / 100) * 100;
+    }
 
-      // 공통 (5)
-      { id: "20", name: "알포트", store: "공통", img: "images/alfort.jpg", checked: false },
-      { id: "21", name: "오하요 브륄레 밀크", store: "공통", img: "images/brulee.jpg", checked: false },
-      { id: "22", name: "저지푸딩 - 우유맛", store: "공통", img: "images/jerseypudding.png", checked: false },
-      { id: "23", name: "유키미다이후쿠 45주년", store: "공통", img: "images/yukimi.png", checked: false },
-      { id: "24", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", checked: false }
-    ];
+    // ---- 저장/불러오기 ----
+    function makeDefaultItems() {
+      return CATALOG.map(p => ({
+        id: p.id, name: p.name, store: p.store, img: p.img,
+        price: p.price, tag: p.tag, desc: p.desc,
+        qty: 0, purchased: false
+      }));
+    }
 
-    const STORAGE_KEY = "conbini_items_v2";
-    const LEGACY_KEY = "conbini_items_v1";
+    function fillFromCatalog(item) {
+      const hit = CATALOG.find(p => p.id === item.id || p.name === item.name);
+      if (hit) {
+        if (!item.price) item.price = hit.price;
+        if (!item.tag) item.tag = hit.tag;
+        if (!item.desc) item.desc = hit.desc;
+        if (!item.img) item.img = hit.img;
+      }
+      if (typeof item.qty !== "number") item.qty = 0;
+      if (typeof item.purchased !== "boolean") item.purchased = !!item.checked;
+      return item;
+    }
 
-    // 예전 버전(v1)에 저장된 리스트가 있으면 체크 상태·직접 추가한 항목을 살려서 v2로 옮긴다.
     function loadItems() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        } catch (e) {}
-      }
-      const legacy = localStorage.getItem(LEGACY_KEY);
-      let base = structuredClone(DEFAULT_ITEMS);
-      if (legacy) {
-        try {
-          const old = JSON.parse(legacy);
-          if (Array.isArray(old) && old.length) {
-            const oldByName = new Map(old.map(it => [it.name, it]));
-            base.forEach(it => {
-              const prev = oldByName.get(it.name);
-              if (prev) {
-                it.checked = !!prev.checked;
-                if (prev.img) it.img = prev.img;
-              }
-            });
-            const baseNames = new Set(base.map(it => it.name));
-            old.forEach(it => {
-              if (!baseNames.has(it.name)) base.push(it);
-            });
+          if (Array.isArray(parsed) && parsed.length) {
+            // 카탈로그에 새로 추가된 상품이 있으면 뒤에 붙여 준다(사용자가 지운 건 되살리지 않음)
+            return parsed.map(fillFromCatalog);
           }
         } catch (e) {}
       }
+
+      const base = makeDefaultItems();
+      let legacy = null;
+      for (const k of LEGACY_KEYS) {
+        const raw = localStorage.getItem(k);
+        if (raw) { legacy = raw; break; }
+      }
+      if (!legacy) return base;
+
+      try {
+        const old = JSON.parse(legacy);
+        if (!Array.isArray(old) || !old.length) return base;
+        const oldByName = new Map(old.map(it => [it.name, it]));
+        base.forEach(it => {
+          const prev = oldByName.get(it.name);
+          if (prev) {
+            it.purchased = !!prev.checked;
+            if (prev.qty) it.qty = prev.qty;
+            if (prev.img) it.img = prev.img;
+          }
+        });
+        const baseNames = new Set(base.map(it => it.name));
+        old.forEach(it => {
+          if (!baseNames.has(it.name)) {
+            const c = classifyProduct(it.name);
+            base.push({
+              id: it.id || ("u" + Math.random().toString(36).slice(2, 8)),
+              name: it.name,
+              store: it.store || (c ? c.store : "공통"),
+              img: it.img || (c ? c.img : null),
+              price: c ? c.price : 0,
+              tag: c ? c.tag : "직접 추가",
+              desc: c ? c.desc : "",
+              qty: typeof it.qty === "number" ? it.qty : 0,
+              purchased: !!it.checked
+            });
+          }
+        });
+      } catch (e) {}
       return base;
     }
-
-    let items = loadItems();
-    let sortByName = true;
-    let editMode = false;
-    let pendingImageItemId = null;
 
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
+    // ---- 상품 분류(직접 추가용) ----
     function classifyProduct(rawName) {
-      const normalized = rawName.trim().toLowerCase().replace(/\s+/g, "");
-      for (const entry of PRODUCT_DB) {
-        for (const kw of entry.keywords) {
-          const k = kw.toLowerCase().replace(/\s+/g, "");
-          if (normalized.includes(k)) {
-            return { store: entry.store, img: entry.img };
+      const n = norm(rawName);
+      if (!n) return null;
+      let best = null, bestLen = 0;
+      for (const p of CATALOG) {
+        const words = [p.name].concat(p.keys || []);
+        for (const w of words) {
+          const k = norm(w);
+          if (k && n.includes(k) && k.length > bestLen) {
+            best = p; bestLen = k.length;
           }
         }
       }
-      return { store: "공통", img: null };
+      return best;
     }
 
-    function addItem(customName) {
-      const input = document.getElementById("nameInput");
-      const name = (customName ?? input.value).trim();
-      if (!name) return;
+    // ---- 렌더 ----
+    function updateTopH() {
+      const h = document.getElementById("topbar").offsetHeight;
+      document.documentElement.style.setProperty("--top-h", h + "px");
+    }
 
-      const { store, img } = classifyProduct(name);
-      items.push({
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-        name,
-        store,
-        img,
-        checked: false
-      });
+    function renderTabs() {
+      const tabs = [{ id: "전체", label: "전체", logo: null }].concat(STORES);
+      document.getElementById("storeTabs").innerHTML = tabs.map(t => {
+        const count = t.id === "전체" ? items.length : items.filter(i => i.store === t.id).length;
+        const inner = t.logo
+          ? `<img src="${t.logo}" alt="${t.label}" />`
+          : `<span class="tab-text">${t.id === "전체" ? "전체" : "공통"}</span>`;
+        return `<button class="tab ${tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')" aria-label="${t.label} ${count}개">${inner}</button>`;
+      }).join("");
+    }
 
-      if (!customName) input.value = "";
-      save();
+    function badgeHtml(tag) {
+      if (!tag) return "";
+      let cls = "tag-limit";
+      if (tag.indexOf("더쿠") >= 0) cls = "tag-theqoo";
+      else if (tag.indexOf("신상") >= 0) cls = "tag-new";
+      else if (tag.indexOf("품절") >= 0) cls = "tag-soldout";
+      else if (tag.indexOf("스테디") >= 0) cls = "tag-steady";
+      return `<span class="badge ${cls}">${tag}</span>`;
+    }
+
+    function storeHeader(store, list) {
+      const logoHtml = store.logo
+        ? `<img class="store-logo-img ${store.id === "7-ELEVEN" ? "store-logo-solo" : ""}" src="${store.logo}" alt="${store.label}" />`
+        : `<div class="logo-common">공통</div>`;
+      return `<div class="store-header">${logoHtml}<span class="store-count">${list.length}</span></div>`;
+    }
+
+    function thumbHtml(item, cls) {
+      const img = item.img
+        ? `<img src="${item.img}" alt="${item.name}" loading="lazy" />`
+        : `<div class="no-img"><span class="cam">📷</span><span>사진 넣기</span></div>`;
+      return `
+        <div class="${cls}" onclick="handleThumbClick(event, '${item.id}')">
+          <span class="check-badge">✓</span>
+          ${item.qty > 0 ? `<span class="qty-chip">${item.qty}</span>` : ""}
+          ${img}
+        </div>`;
+    }
+
+    function moveSelect(item) {
+      return `<select class="move-select" onclick="event.stopPropagation()" onchange="changeStore(event, '${item.id}', this.value)">
+        ${STORES.map(s => `<option value="${s.id}" ${s.id === item.store ? "selected" : ""}>${s.label}</option>`).join("")}
+      </select>`;
+    }
+
+    function gridCard(item) {
+      const added = item.qty > 0;
+      const label = added ? (item.qty > 1 ? item.qty : "✓") : "+";
+      return `
+        <div class="card ${item.purchased ? "purchased" : ""}" onclick="togglePurchased('${item.id}')">
+          <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
+          ${badgeHtml(item.tag)}
+          ${thumbHtml(item, "thumb")}
+          <div class="card-name">${item.name}</div>
+          <div class="card-bottom">
+            <div class="price">${item.price ? yen(item.price) : "가격 미정"}</div>
+            <button class="add-circle ${added ? "added" : ""}" onclick="event.stopPropagation(); addToCart('${item.id}')"
+              aria-label="${item.name} 담기">${label}</button>
+          </div>
+          ${moveSelect(item)}
+        </div>`;
+    }
+
+    function listRow(item) {
+      const added = item.qty > 0;
+      return `
+        <div class="row ${item.purchased ? "purchased" : ""}" onclick="togglePurchased('${item.id}')">
+          <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
+          ${thumbHtml(item, "row-thumb")}
+          <div class="row-info">
+            <div class="row-name">${item.name}</div>
+            ${badgeHtml(item.tag)}
+            ${item.desc ? `<div class="row-desc">${item.desc}</div>` : ""}
+            <div class="row-bottom">
+              <div class="price">${item.price ? yen(item.price) : "가격 미정"}</div>
+              <button class="add-pill ${added ? "added" : ""}" onclick="event.stopPropagation(); addToCart('${item.id}')">
+                ${added ? "담김 ✓" : "＋ 담기"}
+              </button>
+            </div>
+            ${moveSelect(item)}
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const content = document.getElementById("content");
+      const q = norm(query);
+
+      let visible = items.filter(i => tab === "전체" || i.store === tab);
+      if (q) {
+        visible = visible.filter(i => norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q));
+      }
+
+      const purchasedCount = items.filter(i => i.purchased).length;
+      document.getElementById("totalCount").textContent =
+        purchasedCount ? `${items.length}종 · ${purchasedCount} 구매` : `${items.length}종`;
+
+      if (!visible.length) {
+        content.innerHTML = `<div class="empty"><b>${q ? "검색 결과가 없어요" : "상품이 없어요"}</b><br>${
+          q ? `'${query}' 대신 위 입력창의 <b>추가</b>를 누르면 새 상품으로 넣을 수 있어요.` : "위 입력창에서 상품을 추가해 보세요."
+        }</div>`;
+      } else {
+        let html = "";
+        for (const store of STORES) {
+          let list = visible.filter(i => i.store === store.id);
+          if (!list.length) continue;
+          if (sortByName) list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+          html += `<section class="store-section">${storeHeader(store, list)}${
+            view === "grid"
+              ? `<div class="grid3">${list.map(gridCard).join("")}</div>`
+              : `<div class="rows">${list.map(listRow).join("")}</div>`
+          }</section>`;
+        }
+        content.innerHTML = html;
+      }
+
+      renderTabs();
+      renderCartBar();
+      updateTopH();
+    }
+
+    function renderCartBar() {
+      const inCart = items.filter(i => i.qty > 0);
+      const count = inCart.reduce((s, i) => s + i.qty, 0);
+      const total = inCart.reduce((s, i) => s + i.qty * (i.price || 0), 0);
+      const bar = document.getElementById("cartBar");
+      const badge = document.getElementById("cartBadge");
+      const text = document.getElementById("cartText");
+
+      if (!count) {
+        bar.classList.add("empty");
+        badge.style.display = "none";
+        text.innerHTML = `<b>담은 상품이 없어요</b><span>＋ 눌러 담아보세요</span>`;
+        return;
+      }
+      bar.classList.remove("empty");
+      badge.style.display = "flex";
+      badge.textContent = count;
+      text.innerHTML = `<b>장바구니 ${count}개 · ${yen(total)}</b><span>(약 ${wonRounded(total).toLocaleString("ko-KR")}원)</span>`;
+    }
+
+    // ---- 동작 ----
+    function setTab(id) {
+      tab = id;
       render();
-      showToast(`'${name}' → ${store}에 추가했어요${img ? " (사진 자동 매칭!)" : ""}`);
+      const top = document.getElementById("storeTabs");
+      if (top) window.scrollTo({ top: top.offsetTop - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--top-h") || "0", 10), behavior: "smooth" });
     }
 
-    function quickAdd(name) {
-      addItem(name);
-    }
-
-    function resetDemo() {
-      items = structuredClone(DEFAULT_ITEMS);
-      save();
+    function toggleView() {
+      view = view === "grid" ? "list" : "grid";
+      const btn = document.getElementById("viewBtn");
+      btn.textContent = view === "grid" ? "☰ 메뉴판" : "▦ 3열 카드";
+      btn.classList.toggle("active", false);
       render();
-      showToast("샘플 리스트로 초기화했어요");
+      showToast(view === "grid" ? "3열 카드로 봅니다" : "메뉴판으로 봅니다");
     }
 
     function toggleSort() {
       sortByName = !sortByName;
-      document.getElementById("sortBtn").classList.toggle("active", sortByName);
+      const btn = document.getElementById("sortBtn");
+      btn.classList.toggle("active", sortByName);
+      btn.textContent = sortByName ? "가나다순" : "기본순";
       render();
     }
 
@@ -597,20 +1511,44 @@
       const btn = document.getElementById("editBtn");
       btn.classList.toggle("edit-active", editMode);
       btn.textContent = editMode ? "완료" : "편집";
-      showToast(editMode ? "편집 모드: 사진을 탭하면 사진을 바꿀 수 있어요" : "편집 끝!");
+      showToast(editMode ? "편집 모드: 사진을 탭하면 교체, ×는 삭제" : "편집 끝!");
     }
 
-    // 일반 모드: 탭하면 구매 체크 토글
-    function handleItemClick(id) {
-      if (editMode) return;
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      item.checked = !item.checked;
-      save();
+    function onSearch(v) {
+      query = v;
       render();
     }
 
-    // 편집 모드: 사진 영역을 탭하면 사진 추가/변경
+    function addToCart(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.qty += 1;
+      save();
+      render();
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      showToast(`${item.name} 담았어요 · 장바구니 ${count}개`);
+    }
+
+    function setQty(id, delta) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, item.qty + delta);
+      save();
+      render();
+      renderSheet();
+    }
+
+    function togglePurchased(id) {
+      if (editMode) return;
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.purchased = !item.purchased;
+      save();
+      render();
+      if (document.getElementById("sheet").classList.contains("show")) renderSheet();
+      showToast(item.purchased ? `${item.name} 구매 완료 ✓` : `${item.name} 구매 체크 해제`);
+    }
+
     function handleThumbClick(e, id) {
       if (!editMode) return;
       e.stopPropagation();
@@ -620,19 +1558,44 @@
 
     function deleteItem(e, id) {
       e.stopPropagation();
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      if (!confirm(`'${item.name}'을(를) 목록에서 지울까요?`)) return;
       items = items.filter(i => i.id !== id);
       save();
       render();
+      showToast("목록에서 지웠어요");
     }
 
     function changeStore(e, id, newStore) {
       e.stopPropagation();
       const item = items.find(i => i.id === id);
-      if (item) {
-        item.store = newStore;
-        save();
-        render();
-      }
+      if (item) { item.store = newStore; save(); render(); }
+    }
+
+    function addItem() {
+      const input = document.getElementById("nameInput");
+      const name = input.value.trim();
+      if (!name) return;
+
+      const hit = classifyProduct(name);
+      items.push({
+        id: "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4),
+        name,
+        store: hit ? hit.store : "공통",
+        img: hit ? hit.img : null,
+        price: hit ? hit.price : 0,
+        tag: hit ? hit.tag : "직접 추가",
+        desc: hit ? hit.desc : "",
+        qty: 0,
+        purchased: false
+      });
+
+      input.value = "";
+      query = "";
+      save();
+      render();
+      showToast(hit ? `'${name}' → ${hit.store}에 추가 (사진·가격 자동 매칭)` : `'${name}' → 공통에 추가했어요`);
     }
 
     document.getElementById("imgPicker").addEventListener("change", function (e) {
@@ -658,57 +1621,76 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
-    function render() {
-      const container = document.getElementById("sections");
-      const checkedCount = items.filter(i => i.checked).length;
-      document.getElementById("totalCount").textContent = `${checkedCount}/${items.length}`;
+    // ---- 장바구니 시트 ----
+    function openCart() {
+      renderSheet();
+      document.getElementById("sheetBackdrop").classList.add("show");
+      document.getElementById("sheet").classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCart() {
+      document.getElementById("sheetBackdrop").classList.remove("show");
+      document.getElementById("sheet").classList.remove("show");
+      document.body.style.overflow = "";
+    }
 
-      let html = "";
-      for (const store of STORES) {
-        let storeItems = items.filter(i => i.store === store.id);
-        if (storeItems.length === 0) continue;
+    function renderSheet() {
+      const inCart = items.filter(i => i.qty > 0);
+      const body = document.getElementById("sheetBody");
+      const count = inCart.reduce((s, i) => s + i.qty, 0);
+      const total = inCart.reduce((s, i) => s + i.qty * (i.price || 0), 0);
+      const bought = inCart.filter(i => i.purchased).length;
 
-        if (sortByName) {
-          storeItems = [...storeItems].sort((a, b) => a.name.localeCompare(b.name, "ko"));
-        }
+      document.getElementById("sheetSub").textContent = count
+        ? `${count}개 · 구매완료 ${bought}`
+        : "비어 있어요";
+      document.getElementById("sheetTotal").textContent = yen(total);
+      document.getElementById("sheetWon").textContent =
+        `약 ${wonRounded(total).toLocaleString("ko-KR")}원 · 환율 8.3원/엔 가정`;
 
-        const logoHtml = store.logo
-          ? `<img class="store-logo-img ${store.id === "7-ELEVEN" ? "store-logo-solo" : ""}" src="${store.logo}" alt="${store.label}" />`
-          : `<div class="logo-common">${store.html}</div>`;
-
-        html += `
-          <section class="store-section">
-            <div class="store-header">
-              ${logoHtml}
-              <span class="store-count">${storeItems.length}</span>
-            </div>
-            <div class="grid">
-              ${storeItems.map(item => `
-                <div class="item ${item.checked ? "checked" : ""}" onclick="handleItemClick('${item.id}')">
-                  <button class="del-btn" onclick="deleteItem(event, '${item.id}')">×</button>
-                  <div class="thumb-wrap" onclick="handleThumbClick(event, '${item.id}')">
-                    <span class="check-badge">✓</span>
-                    ${item.img
-                      ? `<img src="${item.img}" alt="${item.name}" loading="lazy" />`
-                      : `<div class="no-img"><span class="cam">📷</span><span>사진 넣기</span></div>`
-                    }
-                  </div>
-                  <div class="item-name">${item.name}</div>
-                  <select class="move-select" onclick="event.stopPropagation()" onchange="changeStore(event, '${item.id}', this.value)">
-                    ${STORES.map(s => `<option value="${s.id}" ${s.id === item.store ? "selected" : ""}>${s.label}</option>`).join("")}
-                  </select>
-                </div>
-              `).join("")}
-            </div>
-          </section>
-        `;
+      if (!inCart.length) {
+        body.innerHTML = `<div class="cart-empty">아직 담은 상품이 없어요.<br>상품 카드의 <b>＋</b> 를 눌러 담아보세요.</div>`;
+        return;
       }
-      container.innerHTML = html;
+
+      let html = `<div class="sheet-hint">왼쪽 동그라미를 누르면 <b>매장에서 구매 완료</b>로 표시돼요. 수량은 − ＋ 로 조절.</div>`;
+      for (const store of STORES) {
+        const list = inCart.filter(i => i.store === store.id);
+        if (!list.length) continue;
+        const logoOrName = store.logo
+          ? `<img src="${store.logo}" alt="${store.label}" />`
+          : `<span class="cs-name">공통</span>`;
+        const storeQty = list.reduce((s, i) => s + i.qty, 0);
+        html += `<div class="cart-store">${logoOrName}<span class="cs-count">${storeQty}개</span></div>`;
+        html += list.map(i => `
+          <div class="cart-row ${i.purchased ? "bought" : ""}">
+            <button class="buy-check ${i.purchased ? "on" : ""}" onclick="togglePurchased('${i.id}')" aria-label="구매 완료">✓</button>
+            <div class="cart-thumb">${i.img ? `<img src="${i.img}" alt="" />` : ""}</div>
+            <div class="cart-info">
+              <div class="cart-name">${i.name}</div>
+              <div class="cart-price">${i.price ? yen(i.price) + " × " + i.qty + " = " + yen(i.price * i.qty) : "가격 미정"}</div>
+            </div>
+            <div class="stepper">
+              <button onclick="setQty('${i.id}', -1)" aria-label="빼기">−</button>
+              <span>${i.qty}</span>
+              <button onclick="setQty('${i.id}', 1)" aria-label="더하기">＋</button>
+            </div>
+          </div>`).join("");
+      }
+      body.innerHTML = html;
     }
 
+    // ---- 스크롤 탑 ----
+    window.addEventListener("scroll", () => {
+      document.getElementById("scrollTop").classList.toggle("show", window.scrollY > 320);
+    }, { passive: true });
+    window.addEventListener("resize", updateTopH);
+
+    // ---- 시작 ----
+    items = loadItems();
     save();
     render();
   </script>
