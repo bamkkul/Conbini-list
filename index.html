@@ -1813,7 +1813,7 @@
             ? "저장된 환율로 계산 중 (오프라인)"
             : "기본값으로 계산 중";
       document.getElementById("rpMeta").textContent =
-        desc + (rateUpdatedAt ? ` · ${rateTimeLabel()} 기준` : "");
+        desc + (rateUpdatedAt ? ` · ${rateTimeLabel()} 확인` : "");
 
       const input = document.getElementById("rpInput");
       input.placeholder = `예: ${fmtRate(rate100)}`;
