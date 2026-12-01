@@ -166,9 +166,9 @@
       justify-content: center;
       gap: 4px;
       flex: 0 0 auto;
-      min-width: 60px;
+      min-width: 56px;
       height: 34px;
-      padding: 0 9px;
+      padding: 0 8px;
       border: 1.5px solid #e5e8ec;
       border-radius: 9px;
       background: #fff;
@@ -176,7 +176,7 @@
       transition: all 0.15s;
     }
     .tab img {
-      height: 12.5px;
+      height: 12px;
       width: auto;
       max-width: none;
       display: block;
@@ -1508,8 +1508,7 @@
     function setTab(id) {
       tab = id;
       render();
-      const top = document.getElementById("storeTabs");
-      if (top) window.scrollTo({ top: top.offsetTop - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--top-h") || "0", 10), behavior: "smooth" });
+      if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     function toggleView() {
