@@ -149,40 +149,29 @@
     }
     .store-header {
       background: #f1f3f5;
-      padding: 7px 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       margin-bottom: 12px;
+      min-height: 38px;
     }
-    .store-logo {
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.4px;
+    .store-logo-img {
+      display: block;
+      height: 21px;
+      width: auto;
+      max-width: 200px;
     }
-    .logo-lawson {
-      color: #006cb7;
-      font-family: "Georgia", serif;
-      letter-spacing: 1px;
-    }
-    .logo-seven {
-      font-family: "Arial Black", sans-serif;
-      letter-spacing: -0.3px;
-    }
-    .logo-seven .s7 { color: #f37021; }
-    .logo-seven .se { color: #008060; }
-    .logo-famima {
-      color: #009944;
-      font-family: "Trebuchet MS", sans-serif;
-    }
-    .logo-famima span {
-      color: #008cd6;
+    .store-logo-solo {
+      height: 24px;
+      max-width: 190px;
     }
     .logo-common {
       color: #343a40;
       font-size: 14px;
       font-weight: 700;
+      letter-spacing: 0.5px;
     }
     .store-count {
       position: absolute;
@@ -246,6 +235,24 @@
     }
     .no-img span.cam {
       font-size: 15px;
+    }
+
+    /* 편집 모드: 사진 추가·변경 안내 */
+    .app.edit-mode .thumb-wrap {
+      border-color: #f1a9a9;
+    }
+    .app.edit-mode .thumb-wrap::after {
+      content: "📷 사진 변경";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      font-size: 8px;
+      line-height: 1.5;
+      text-align: center;
+      color: #fff;
+      background: rgba(224, 49, 49, 0.88);
+      letter-spacing: -0.2px;
     }
 
     .item-name {
@@ -389,7 +396,7 @@
         <input
           type="text"
           id="nameInput"
-          placeholder="상품명 입력 (예: 타마고산도, 모찌롤, 저지푸딩)"
+          placeholder="상품명 입력 (예: 타마고산도, 도라모찌, 저지푸딩)"
           onkeydown="if(event.key==='Enter') addItem()"
         />
         <button class="add-btn" onclick="addItem()">추가</button>
@@ -413,47 +420,125 @@
 
   <script>
     const STORES = [
-      { id: "LAWSON", label: "LAWSON", cls: "logo-lawson", html: "LAWSON" },
-      { id: "7-ELEVEN", label: "7-ELEVEN", cls: "logo-seven", html: '<span class="s7">7</span><span class="se">-ELEVEN</span>' },
-      { id: "FamilyMart", label: "FamilyMart", cls: "logo-famima", html: "Family<span>Mart</span>" },
-      { id: "공통", label: "공통", cls: "logo-common", html: "공통" }
+      { id: "LAWSON", label: "LAWSON", logo: "images/logo-lawson.svg", html: "LAWSON" },
+      { id: "7-ELEVEN", label: "7-ELEVEN", logo: "images/logo-seven.svg", html: "7-ELEVEN" },
+      { id: "FamilyMart", label: "FamilyMart", logo: "images/logo-famima.svg", html: "FamilyMart" },
+      { id: "공통", label: "공통", logo: null, html: "공통" }
     ];
 
     // 내장 스마트 사전 (이름 키워드 -> 편의점 + 자동 매칭 이미지)
     const PRODUCT_DB = [
+      // LAWSON
+      { keywords: ["가라아게쿤 황금", "가라아게쿤황금", "황금치킨"], store: "LAWSON", img: "images/karaage_gold.png" },
       { keywords: ["가라아게쿤", "가라아게"], store: "LAWSON", img: "images/karaagekun.png" },
+      { keywords: ["고디바 도라모찌", "더블쇼콜라", "더블 쇼콜라"], store: "LAWSON", img: "images/godiva_doramocchi.png" },
+      { keywords: ["고디바 쇼콜라 롤", "고디바쇼콜라롤"], store: "LAWSON", img: "images/godiva_roll.png" },
+      { keywords: ["도라모찌 팥", "팥&휩", "팥앤휩", "도라모찌", "도라모치"], store: "LAWSON", img: "images/doramocchi_anko.png" },
+      { keywords: ["모찌푸요", "모찌뿌요"], store: "LAWSON", img: "images/mozipuyo.png" },
       { keywords: ["프리미엄 롤케이크", "프리미엄롤케이크", "롤케이크"], store: "LAWSON", img: "images/rollcake.png" },
-      { keywords: ["모찌뿌요", "모찌롤", "도라모찌", "우치카페", "로손"], store: "LAWSON", img: null },
+      { keywords: ["모찌롤", "우치카페", "로손"], store: "LAWSON", img: null },
 
+      // 7-ELEVEN
+      { keywords: ["미니 카마쿠라", "카마쿠라", "눈오두막"], store: "7-ELEVEN", img: "images/kamakura.png" },
+      { keywords: ["치이카와", "모몬가", "오믈렛"], store: "7-ELEVEN", img: "images/chiikawa_omuret.png" },
+      { keywords: ["21시", "이십일시", "야간 퍼페"], store: "7-ELEVEN", img: "images/ice21_ichigo.png" },
+      { keywords: ["흰 도라야키", "말차 도라야키", "시로도라"], store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png" },
+      { keywords: ["다마고 스푸레", "스푸레", "슈플레"], store: "7-ELEVEN", img: "images/tamago_souffle.png" },
       { keywords: ["슈가버터", "샌드트리"], store: "7-ELEVEN", img: "images/sugarbutter.jpg" },
       { keywords: ["타마고산도", "나카모토", "몽고탄멘", "다이가쿠이모", "킨노", "니타마고", "세븐"], store: "7-ELEVEN", img: null },
 
+      // FamilyMart
+      { keywords: ["삼각 치즈", "삼각치즈", "트라이앵글"], store: "FamilyMart", img: "images/triangle_cheese.png" },
+      { keywords: ["비퍼스트", "be:first", "be：first", "말차 타르트"], store: "FamilyMart", img: "images/befirst_matcha.png" },
+      { keywords: ["자쿠호로", "자쿠호로 슈", "더블초코 크림"], store: "FamilyMart", img: "images/zakuhoro_shu.png" },
+      { keywords: ["모찌모찌 쇼콜라", "쇼콜라 크레페", "초코 크레페"], store: "FamilyMart", img: "images/mochimochi_crepe.png" },
       { keywords: ["수플레푸딩", "수플레"], store: "FamilyMart", img: "images/souffle.jpg" },
       { keywords: ["파미치키", "패밀리마트", "패마"], store: "FamilyMart", img: "images/famichiki.jpg" },
 
+      // 공통
+      { keywords: ["유키미", "설경 대복", "눈보라 찹쌀"], store: "공통", img: "images/yukimi.png" },
       { keywords: ["저지푸딩", "저지 푸딩", "쟈지푸딩"], store: "공통", img: "images/jerseypudding.png" },
       { keywords: ["브륄레", "오하요 브륄레", "크림브륄레"], store: "공통", img: "images/brulee.jpg" },
       { keywords: ["알포트"], store: "공통", img: "images/alfort.jpg" }
     ];
 
     const DEFAULT_ITEMS = [
+      // LAWSON (7)
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", checked: false },
       { id: "2", name: "프리미엄 롤케이크", store: "LAWSON", img: "images/rollcake.png", checked: false },
-      { id: "3", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", checked: false },
-      { id: "4", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", checked: false },
-      { id: "5", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", checked: false },
-      { id: "6", name: "알포트", store: "공통", img: "images/alfort.jpg", checked: false },
-      { id: "7", name: "오하요 브륄레 밀크", store: "공통", img: "images/brulee.jpg", checked: false },
-      { id: "8", name: "저지푸딩 - 우유맛", store: "공통", img: "images/jerseypudding.png", checked: false }
+      { id: "3", name: "가라아게쿤 황금치킨", store: "LAWSON", img: "images/karaage_gold.png", checked: false },
+      { id: "4", name: "도라모찌 팥&휩", store: "LAWSON", img: "images/doramocchi_anko.png", checked: false },
+      { id: "5", name: "고디바 도라모찌 쇼콜라", store: "LAWSON", img: "images/godiva_doramocchi.png", checked: false },
+      { id: "6", name: "고디바 쇼콜라 롤케이크", store: "LAWSON", img: "images/godiva_roll.png", checked: false },
+      { id: "7", name: "모찌푸요 생초콜릿", store: "LAWSON", img: "images/mozipuyo.png", checked: false },
+
+      // 7-ELEVEN (6)
+      { id: "8", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", checked: false },
+      { id: "9", name: "미니 카마쿠라", store: "7-ELEVEN", img: "images/kamakura.png", checked: false },
+      { id: "10", name: "치이카와 모몬가 오믈렛", store: "7-ELEVEN", img: "images/chiikawa_omuret.png", checked: false },
+      { id: "11", name: "21시의 아이스 딸기", store: "7-ELEVEN", img: "images/ice21_ichigo.png", checked: false },
+      { id: "12", name: "흰 도라야키 말차", store: "7-ELEVEN", img: "images/shirodorayaki_matcha.png", checked: false },
+      { id: "13", name: "다마고 스푸레 4개입", store: "7-ELEVEN", img: "images/tamago_souffle.png", checked: false },
+
+      // FamilyMart (6)
+      { id: "14", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", checked: false },
+      { id: "15", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", checked: false },
+      { id: "16", name: "사쿠토 삼각 치즈케이크", store: "FamilyMart", img: "images/triangle_cheese.png", checked: false },
+      { id: "17", name: "BE:FIRST 말차 타르트", store: "FamilyMart", img: "images/befirst_matcha.png", checked: false },
+      { id: "18", name: "자쿠호로 슈 초코", store: "FamilyMart", img: "images/zakuhoro_shu.png", checked: false },
+      { id: "19", name: "모찌모찌 쇼콜라 크레페", store: "FamilyMart", img: "images/mochimochi_crepe.png", checked: false },
+
+      // 공통 (5)
+      { id: "20", name: "알포트", store: "공통", img: "images/alfort.jpg", checked: false },
+      { id: "21", name: "오하요 브륄레 밀크", store: "공통", img: "images/brulee.jpg", checked: false },
+      { id: "22", name: "저지푸딩 - 우유맛", store: "공통", img: "images/jerseypudding.png", checked: false },
+      { id: "23", name: "유키미다이후쿠 45주년", store: "공통", img: "images/yukimi.png", checked: false },
+      { id: "24", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", checked: false }
     ];
 
-    let items = JSON.parse(localStorage.getItem("conbini_items_v1") || "null") || structuredClone(DEFAULT_ITEMS);
+    const STORAGE_KEY = "conbini_items_v2";
+    const LEGACY_KEY = "conbini_items_v1";
+
+    // 예전 버전(v1)에 저장된 리스트가 있으면 체크 상태·직접 추가한 항목을 살려서 v2로 옮긴다.
+    function loadItems() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        } catch (e) {}
+      }
+      const legacy = localStorage.getItem(LEGACY_KEY);
+      let base = structuredClone(DEFAULT_ITEMS);
+      if (legacy) {
+        try {
+          const old = JSON.parse(legacy);
+          if (Array.isArray(old) && old.length) {
+            const oldByName = new Map(old.map(it => [it.name, it]));
+            base.forEach(it => {
+              const prev = oldByName.get(it.name);
+              if (prev) {
+                it.checked = !!prev.checked;
+                if (prev.img) it.img = prev.img;
+              }
+            });
+            const baseNames = new Set(base.map(it => it.name));
+            old.forEach(it => {
+              if (!baseNames.has(it.name)) base.push(it);
+            });
+          }
+        } catch (e) {}
+      }
+      return base;
+    }
+
+    let items = loadItems();
     let sortByName = true;
     let editMode = false;
     let pendingImageItemId = null;
 
     function save() {
-      localStorage.setItem("conbini_items_v1", JSON.stringify(items));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
     function classifyProduct(rawName) {
@@ -512,21 +597,25 @@
       const btn = document.getElementById("editBtn");
       btn.classList.toggle("edit-active", editMode);
       btn.textContent = editMode ? "완료" : "편집";
+      showToast(editMode ? "편집 모드: 사진을 탭하면 사진을 바꿀 수 있어요" : "편집 끝!");
     }
 
+    // 일반 모드: 탭하면 구매 체크 토글
     function handleItemClick(id) {
       if (editMode) return;
       const item = items.find(i => i.id === id);
       if (!item) return;
-
-      if (!item.img) {
-        pendingImageItemId = id;
-        document.getElementById("imgPicker").click();
-        return;
-      }
       item.checked = !item.checked;
       save();
       render();
+    }
+
+    // 편집 모드: 사진 영역을 탭하면 사진 추가/변경
+    function handleThumbClick(e, id) {
+      if (!editMode) return;
+      e.stopPropagation();
+      pendingImageItemId = id;
+      document.getElementById("imgPicker").click();
     }
 
     function deleteItem(e, id) {
@@ -586,17 +675,21 @@
           storeItems = [...storeItems].sort((a, b) => a.name.localeCompare(b.name, "ko"));
         }
 
+        const logoHtml = store.logo
+          ? `<img class="store-logo-img ${store.id === "7-ELEVEN" ? "store-logo-solo" : ""}" src="${store.logo}" alt="${store.label}" />`
+          : `<div class="logo-common">${store.html}</div>`;
+
         html += `
           <section class="store-section">
             <div class="store-header">
-              <div class="store-logo ${store.cls}">${store.html}</div>
+              ${logoHtml}
               <span class="store-count">${storeItems.length}</span>
             </div>
             <div class="grid">
               ${storeItems.map(item => `
                 <div class="item ${item.checked ? "checked" : ""}" onclick="handleItemClick('${item.id}')">
                   <button class="del-btn" onclick="deleteItem(event, '${item.id}')">×</button>
-                  <div class="thumb-wrap">
+                  <div class="thumb-wrap" onclick="handleThumbClick(event, '${item.id}')">
                     <span class="check-badge">✓</span>
                     ${item.img
                       ? `<img src="${item.img}" alt="${item.name}" loading="lazy" />`
@@ -616,6 +709,7 @@
       container.innerHTML = html;
     }
 
+    save();
     render();
   </script>
 </body>
