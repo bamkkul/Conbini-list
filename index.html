@@ -738,11 +738,14 @@
       display: flex;
       flex-direction: column;
       z-index: 61;
-      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.26s;
       overflow: hidden;
     }
     .sheet.show {
       transform: translateX(-50%) translateY(0);
+      visibility: visible;
+      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
     }
     .sheet-head {
       display: flex;
@@ -1451,7 +1454,9 @@
       const content = document.getElementById("content");
       const q = norm(query);
 
-      let visible = items.filter(i => tab === "전체" || i.store === tab);
+      let visible = q
+        ? items.slice()
+        : items.filter(i => tab === "전체" || i.store === tab);
       if (q) {
         visible = visible.filter(i => norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q));
       }
