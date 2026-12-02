@@ -1540,9 +1540,9 @@
       { id: "28", name: "타마고산도", store: "7-ELEVEN", img: "images/seven_tamago_sand.png", price: 300, tag: "한국커뮤추천",
         desc: "부드러운 식빵에 계란 필링 가득. 여행 아침 대용으로 최고",
         keys: ["계란 샌드위치", "타마고 샌드", "たまごサンド"] },
-      { id: "29", name: "카릿토 대학芋", store: "7-ELEVEN", img: "images/seven_daigakuimo.png", price: 235, tag: "한국커뮤추천",
+      { id: "29", name: "고구마맛탕 (다이가쿠이모)", store: "7-ELEVEN", img: "images/seven_daigakuimo.png", price: 235, tag: "한국커뮤추천",
         desc: "고구마 맛탕은 세븐. 냉동이라 반쯤 녹여 먹으면 겉바속촉",
-        keys: ["대학芋", "대학이모", "고구마맛탕", "大学いも"] },
+        keys: ["다이가쿠이모", "대학이모", "고구마맛탕", "大学いも"] },
       { id: "30", name: "몽고탄멘 나카모토", store: "7-ELEVEN", img: "images/seven_mongolian.png", price: 259, tag: "한국커뮤추천",
         desc: "한국인이 사랑하는 그 컵라면. 매콤 미소+두부까지 재현",
         keys: ["몽고탄멘", "나카모토", "蒙古タンメン"] },
@@ -1740,7 +1740,7 @@
       });
     }
 
-    // 카탈로그 최신 tag·desc·price·img를 기존 항목에 덮어쓰고, 없던 신상품은 새로 붙인다.
+    // 카탈로그 최신 name·tag·desc·price·img를 기존 항목에 덮어쓰고, 없던 신상품은 새로 붙인다.
     // 구매 체크·수량·직접 넣은 사진·직접 추가한 상품은 그대로 둔다.
     function mergeCatalog(list) {
       const out = list.map(it => Object.assign({}, it));
@@ -1750,13 +1750,19 @@
       const deleted = new Set(loadDeletedIds());
 
       for (const p of CATALOG) {
-        const hit = byKey.get(keyOf(p.name)) || byId.get(String(p.id));
+        const hit = byId.get(String(p.id)) || byKey.get(keyOf(p.name));
         if (hit) {
           hit.tag = p.tag;
           hit.desc = p.desc;
           hit.price = p.price;
           if (!isUserImage(hit.img)) hit.img = p.img;
           if (!hit.store) hit.store = p.store;
+          // 카탈로그 id로 찾은 항목은 이름도 최신 카탈로그 이름으로 맞춘다
+          // (직접 추가한 항목은 id가 'u…'라서 여기 걸리지 않는다 → 이름 유지)
+          if (String(hit.id) === String(p.id)) {
+            hit.name = p.name;
+            byKey.set(keyOf(p.name), hit);
+          }
         } else if (!deleted.has(String(p.id))) {
           out.push({
             id: p.id, name: p.name, store: p.store, img: p.img,
