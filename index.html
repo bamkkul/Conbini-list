@@ -12,7 +12,8 @@
       -webkit-tap-highlight-color: transparent;
     }
     :root {
-      --top-h: 112px;
+      --top-h: 172px;
+      --tabs-h: 50px;
       --blue: #1c7ed6;
       --blue-dark: #1864ab;
       --line: #eceef2;
@@ -1366,14 +1367,312 @@
     .scroll-top-btn.show {
       display: flex;
     }
+
+    /* ── 화면 전환 (쇼핑 리스트 | 일본어 회화) ── */
+    .screen-switch {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      margin-bottom: 9px;
+      background: #f1f3f5;
+      border-radius: 11px;
+    }
+    .screen-switch button {
+      flex: 1 1 0;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #6b7684;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.15;
+    }
+    .screen-switch button.active {
+      background: #fff;
+      color: #1a1d20;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+    }
+
+    /* ── 배지 필터 칩바 ── */
+    .filter-bar {
+      position: sticky;
+      top: calc(var(--top-h) + var(--tabs-h, 50px));
+      z-index: 24;
+      display: flex;
+      gap: 6px;
+      padding: 7px 12px 8px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .fchip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #e5e8ec;
+      border-radius: 999px;
+      background: #fff;
+      color: #495057;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      padding: 6px 9px;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .fchip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #adb5bd;
+      flex: none;
+    }
+    .fchip .n {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #adb5bd;
+    }
+    .fchip.active {
+      background: #1a1d20;
+      border-color: #1a1d20;
+      color: #fff;
+    }
+    .fchip.active .n {
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .fchip.zero:not(.active) {
+      opacity: 0.42;
+    }
+
+    /* ── 일본어 회화 화면 ── */
+    #phraseScreen {
+      display: none;
+    }
+    .app.phrase-mode #content,
+    .app.phrase-mode .store-tabs,
+    .app.phrase-mode .filter-bar,
+    .app.phrase-mode .input-row,
+    .app.phrase-mode .rate-bar,
+    .app.phrase-mode .controls {
+      display: none;
+    }
+    .app.phrase-mode #phraseScreen {
+      display: block;
+    }
+    body.phrase-mode .cartbar,
+    body.phrase-mode .scroll-top-btn {
+      display: none !important;
+    }
+    .phrase-screen {
+      padding: 10px 12px 28px;
+    }
+    .phrase-intro {
+      background: #f0f7ff;
+      border: 1px solid #d0e4fa;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #1864ab;
+      font-weight: 600;
+    }
+    .phrase-section {
+      margin-top: 18px;
+    }
+    .phrase-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #343a40;
+      letter-spacing: -0.3px;
+    }
+    .phrase-sec-head .ph-emoji {
+      font-size: 15px;
+    }
+    .phrase-sec-head .ph-sec-hint {
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #adb5bd;
+      letter-spacing: -0.2px;
+    }
+    .phrase-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      padding: 10px 12px 11px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: transform 0.12s, box-shadow 0.12s;
+      font-family: inherit;
+    }
+    .phrase-card:active {
+      transform: scale(0.985);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+    .phrase-ko {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #868e96;
+      letter-spacing: -0.2px;
+    }
+    .phrase-jp {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      color: #1a1d20;
+      margin: 3px 0 2px;
+      line-height: 1.3;
+      letter-spacing: -0.2px;
+      padding-right: 44px;
+    }
+    .phrase-read {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1c7ed6;
+      letter-spacing: -0.1px;
+    }
+    .phrase-card .ph-zoom {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #adb5bd;
+      border: 1px solid #e9ecef;
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+    .phrase-foot {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #adb5bd;
+      line-height: 1.6;
+    }
+
+    /* ── 큰 글씨 확대 모달 (점원에게 보여주기) ── */
+    .zoom-pop {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) scale(0.98);
+      width: 100%;
+      max-width: 480px;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      opacity: 0;
+      transition: opacity 0.16s, transform 0.16s;
+    }
+    .zoom-pop.show {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .zoom-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #868e96;
+      border-bottom: 1px solid var(--line);
+    }
+    .zoom-x {
+      border: none;
+      background: #f1f3f5;
+      color: #495057;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: none;
+    }
+    .zoom-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px 18px;
+      text-align: center;
+      overflow-y: auto;
+    }
+    .zoom-jp {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.5px;
+      color: #111;
+      word-break: keep-all;
+    }
+    .zoom-read {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1c7ed6;
+      letter-spacing: -0.2px;
+    }
+    .zoom-ko {
+      font-size: 15px;
+      font-weight: 700;
+      color: #868e96;
+      letter-spacing: -0.3px;
+    }
+    .zoom-close {
+      margin: 0 16px 20px;
+      padding: 14px 0;
+      border: none;
+      border-radius: 13px;
+      background: #1a1d20;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
   </style>
 </head>
 <body>
   <div class="app" id="app">
     <div class="topbar" id="topbar">
+      <div class="screen-switch" id="screenSwitch" role="tablist" aria-label="화면 전환">
+        <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛒 쇼핑 리스트</button>
+        <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
+      </div>
       <div class="topbar-head">
         <div class="title">
-          🇯🇵 일본 편의점 쇼핑
+          <span id="titleText">🇯🇵 일본 편의점 쇼핑</span>
           <span class="count-badge" id="totalCount">0종</span>
         </div>
         <div class="controls">
@@ -1404,7 +1703,9 @@
     </div>
 
     <div class="store-tabs" id="storeTabs"></div>
+    <div class="filter-bar" id="filterBar" role="group" aria-label="배지 필터"></div>
     <div id="content"></div>
+    <div id="phraseScreen"></div>
   </div>
 
   <button class="cartbar empty" id="cartBar" onclick="openCart()" aria-label="장바구니 열기">
@@ -1432,6 +1733,19 @@
       </div>
       <button class="sheet-done" onclick="closeCart()">닫기</button>
     </div>
+  </div>
+
+  <div class="zoom-pop" id="zoomPop" role="dialog" aria-modal="true" aria-label="점원에게 크게 보여주기">
+    <div class="zoom-head">
+      <span>점원에게 이 화면을 보여주세요</span>
+      <button class="zoom-x" onclick="closeZoom()" aria-label="닫기">✕</button>
+    </div>
+    <div class="zoom-body" onclick="closeZoom()">
+      <div class="zoom-jp" id="zoomJp"></div>
+      <div class="zoom-read" id="zoomRead"></div>
+      <div class="zoom-ko" id="zoomKo"></div>
+    </div>
+    <button class="zoom-close" onclick="closeZoom()">닫기</button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -1486,7 +1800,7 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 70종 카탈로그 (2026-12-02 기준 세후 가격)
+    // 82종 카탈로그 (2026-12-02 기준 세후 가격)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량1위",
@@ -1683,6 +1997,44 @@
         desc: "같은 랭킹 2위. 슈거 글레이즈가 사각사각 씹히는 초코 도넛",
         keys: ["도넛", "초코도넛", "ドーナツ"] },
 
+      /* ── 2026-12-02 추가: 전국구·12월 신상 12종 (총 82종) ── */
+      { id: "72", name: "이탈리아 밤 초코생산도", store: "7-ELEVEN", img: "images/italia-chestnut-choco-sand.png", price: 280, tag: "일본트위터추천",
+        desc: "이탈리아산 밤 페이스트 휩크림을 케이크 시트로 샌드. 관동·긴키 한정",
+        keys: ["이탈리아 밤", "밤 생산도", "イタリア栗", "チョコ生サンド"] },
+      { id: "73", name: "돈베이 오아게풍 아이스", store: "7-ELEVEN", img: "images/donbei-oage-ice.png", price: 246, tag: "12월 신상",
+        desc: "돈베이 50주년 기념 아이스. 부순 유부 식감에 단짠 바닐라, 12/8 발매",
+        keys: ["돈베이 아이스", "おあげ風アイス", "どん兵衛"] },
+      { id: "74", name: "초코파이 3개입", store: "7-ELEVEN", img: "images/seven-choco-pie-3pcs.png", price: 192, tag: "12월 신상",
+        desc: "코코아 파이에 생크림 초코크림. 3개입 12/8 발매",
+        keys: ["초코파이", "チョコパイ"] },
+      { id: "75", name: "츠나마요 오니기리", store: "7-ELEVEN", img: "images/tsunamayo-onigiri.png", price: 196, tag: "판매량1위",
+        desc: "오니기리협회 조사 주요 4개사 통년 1위 속재료. 실패 없는 주먹밥",
+        keys: ["츠나마요", "참치마요", "ツナマヨ"] },
+      { id: "76", name: "크랜베리 화이트초콜릿 스콘", store: "LAWSON", img: "images/lawson-cranberry-scone.png", price: 246, tag: "12월 신상",
+        desc: "크랜베리와 화이트초콜릿 스콘 4개입. 12/1 발매",
+        keys: ["스콘", "スコーン", "크랜베리"] },
+      { id: "77", name: "초코 크림 츄로키", store: "FamilyMart", img: "images/famima-choco-churro.png", price: 198, tag: "12월 신상",
+        desc: "겉 초코 코팅, 속 초코크림 츄로. 12/1 초코 축제 신상",
+        keys: ["츄로키", "추로스", "チュロッキー"] },
+      { id: "78", name: "자가리코 샐러드", store: "공통", img: "images/jagariko-salad.png", price: 213, tag: "스테디",
+        desc: "일본 감자스틱 대표템. 짭짤담백해 이동 중 간식으로 최고",
+        keys: ["자가리코", "쟈가리코", "じゃがりこ"] },
+      { id: "79", name: "블랙썬더 한입 사이즈", store: "공통", img: "images/black-thunder-bite.png", price: 129, tag: "스테디",
+        desc: "쿠키·비스킷을 초코로 감싼 국민 초코바. 2026.8 리뉴얼",
+        keys: ["블랙썬더", "블랙썬다", "ブラックサンダー"] },
+      { id: "80", name: "삿포로 이치방 미소라멘", store: "공통", img: "images/sapporo-ichiban-miso.png", price: 146, tag: "스테디",
+        desc: "봉지라면 스테디. 숙소에서 물만 끓이면 삿포로 미소 완성",
+        keys: ["삿포로 이치방", "삿포로이치방", "サッポロ一番"] },
+      { id: "81", name: "야키소바 UFO", store: "공통", img: "images/ufo-yakisoba.png", price: 267, tag: "스테디",
+        desc: "굵은 면에 진한 소스. 일본 컵야키소바의 기준",
+        keys: ["UFO", "야키소바", "焼そば"] },
+      { id: "82", name: "에셀 슈퍼컵 초바닐라", store: "공통", img: "images/essel-supercup-vanilla.png", price: 194, tag: "스테디",
+        desc: "진한 바닐라에 가격도 착한 일본 대표 컵 아이스",
+        keys: ["에셀", "슈퍼컵", "エッセル"] },
+      { id: "83", name: "키트캇 3개입", store: "공통", img: "images/kitkat-3pcs.png", price: 162, tag: "스테디",
+        desc: "일본 한정 맛 고르는 재미. 3개입이라 나눠 먹기 좋아요",
+        keys: ["킷캇", "키트캣", "キットカット"] },
+
       /* ── 공통 11 ── */
       { id: "20", name: "알포트", store: "공통", img: "images/alfort.jpg", price: 236, tag: "스테디",
         desc: "범선 초콜릿 비스킷. 커피랑 같이 먹는 스테디 간식",
@@ -1723,6 +2075,8 @@
     let items = [];
     let view = "grid";        // grid | list
     let tab = "전체";         // 전체 | LAWSON | 7-ELEVEN | FamilyMart | 공통
+    let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
+    let screen = "shop";      // shop | phrase
     let sortByName = true;
     let editMode = false;
     let query = "";
@@ -2100,6 +2454,9 @@
     function updateTopH() {
       const h = document.getElementById("topbar").offsetHeight;
       document.documentElement.style.setProperty("--top-h", h + "px");
+      const tabs = document.getElementById("storeTabs");
+      const th = tabs && tabs.offsetHeight ? tabs.offsetHeight : 0;
+      document.documentElement.style.setProperty("--tabs-h", th + "px");
     }
 
     function renderTabs() {
@@ -2111,6 +2468,149 @@
           : `<span class="tab-text">${t.id === "전체" ? "전체" : "공통"}</span>`;
         return `<button class="tab ${tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')" aria-label="${t.label} ${count}개">${inner}</button>`;
       }).join("");
+    }
+
+    // ---- 배지 필터 칩바 ----
+    const TAG_ORDER = [
+      "판매량1위", "인기 1위", "12월 신상",
+      "한국쓰레드추천", "일본쓰레드추천", "한국트위터추천", "일본트위터추천",
+      "한국커뮤추천", "일본커뮤추천", "스테디", "품절대란", "한정 콜라보", "45주년 한정"
+    ];
+    const TAG_COLORS = {
+      "판매량1위": "#b8860b", "인기 1위": "#f08c00", "12월 신상": "#e8590c",
+      "한국쓰레드추천": "#2f9e44", "일본쓰레드추천": "#0ca678",
+      "한국트위터추천": "#1971c2", "일본트위터추천": "#7048e8",
+      "한국커뮤추천": "#364fc7", "일본커뮤추천": "#1098ad",
+      "스테디": "#868e96", "품절대란": "#c92a2a", "한정 콜라보": "#d6336c", "45주년 한정": "#b8860b"
+    };
+
+    function catalogTags() {
+      const present = [];
+      for (const p of CATALOG) if (p.tag && present.indexOf(p.tag) < 0) present.push(p.tag);
+      const ordered = TAG_ORDER.filter(t => present.indexOf(t) >= 0);
+      return ordered.concat(present.filter(t => ordered.indexOf(t) < 0));
+    }
+
+    function renderBadgeFilter() {
+      const parts = ['<button class="fchip active" data-tag=""><span class="fchip-label">전체</span><span class="n">0</span></button>'];
+      for (const t of catalogTags()) {
+        parts.push(`<button class="fchip" data-tag="${t}"><span class="dot" style="background:${TAG_COLORS[t] || "#adb5bd"}"></span><span class="fchip-label">${t}</span><span class="n">0</span></button>`);
+      }
+      document.getElementById("filterBar").innerHTML = parts.join("");
+    }
+
+    // 같은 칩을 한 번 더 누르면 '전체'로 돌아간다
+    function setBadge(tag) {
+      badgeTag = (tag === badgeTag) ? "" : tag;
+      render();
+      if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function updateFilterBar() {
+      const bar = document.getElementById("filterBar");
+      if (!bar) return;
+      const q = norm(query);
+      const base = items.filter(i =>
+        (tab === "전체" || i.store === tab) &&
+        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q))
+      );
+      bar.querySelectorAll(".fchip").forEach(chip => {
+        const t = chip.dataset.tag || "";
+        const n = t ? base.filter(i => i.tag === t).length : base.length;
+        chip.classList.toggle("active", t === badgeTag);
+        chip.classList.toggle("zero", !!t && n === 0);
+        const ns = chip.querySelector(".n");
+        if (ns) ns.textContent = n;
+      });
+    }
+
+    // ---- 화면 전환: 쇼핑 리스트 ⇄ 일본어 회화 ----
+    function setScreen(id) {
+      screen = id === "phrase" ? "phrase" : "shop";
+      const phrase = screen === "phrase";
+      closeZoom();
+      document.getElementById("app").classList.toggle("phrase-mode", phrase);
+      document.body.classList.toggle("phrase-mode", phrase);
+      document.querySelectorAll("#screenSwitch button").forEach(b => {
+        b.classList.toggle("active", b.dataset.screen === screen);
+      });
+      document.getElementById("titleText").textContent = phrase ? "🗣️ 편의점 일본어 회화" : "🇯🇵 일본 편의점 쇼핑";
+      document.getElementById("totalCount").style.display = phrase ? "none" : "";
+      if (phrase) {
+        closeCart();
+        closeRate();
+        renderPhraseScreen();
+      }
+      updateTopH();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    // ---- 일본어 회화 문장 ----
+    const PHRASES = [
+      { emoji: "🔍", title: "찾기 · 재고", hint: "가게 안에서", items: [
+        { ko: "이거 있나요?", jp: "これ、ありますか？", read: "코레, 아리마스카?" },
+        { ko: "어디에 있나요?", jp: "どこにありますか？", read: "도코니 아리마스카?" },
+        { ko: "다른 맛도 있나요?", jp: "他の味もありますか？", read: "호카노 아지모 아리마스카?" }
+      ] },
+      { emoji: "♨️", title: "데우기 · 봉투 · 수저", hint: "계산대에서", items: [
+        { ko: "데워주세요", jp: "温めてください", read: "아타타메테 구다사이" },
+        { ko: "봉투 주세요", jp: "袋をお願いします", read: "후쿠로오 오네가이시마스" },
+        { ko: "젓가락 주세요", jp: "お箸をお願いします", read: "오하시오 오네가이시마스" },
+        { ko: "숟가락 주세요", jp: "スプーンをお願いします", read: "스푼오 오네가이시마스" },
+        { ko: "포크 주세요", jp: "フォークをお願いします", read: "포쿠오 오네가이시마스" }
+      ] },
+      { emoji: "🍗", title: "카운터 주문", hint: "튀김 · 커피 · 오뎅", items: [
+        { ko: "가라아게쿤 레귤러 하나 주세요", jp: "からあげクン レギュラーを1つください", read: "가라아게쿤 레귤러오 히토쓰 구다사이" },
+        { ko: "파미치키 하나 주세요", jp: "ファミチキを1つください", read: "파미치키오 히토쓰 구다사이" },
+        { ko: "나나치키 하나 주세요", jp: "ななチキを1つください", read: "나나치키오 히토쓰 구다사이" },
+        { ko: "아이스커피 레귤러 하나 주세요", jp: "アイスコーヒーのRを1つください", read: "아이스코히노 아루오 히토쓰 구다사이" },
+        { ko: "오뎅 무, 계란 하나씩 주세요", jp: "おでんの大根と玉子を1つずつください", read: "오뎅노 다이콘토 타마고오 히토쓰즈쓰 구다사이" }
+      ] },
+      { emoji: "💳", title: "결제 · 영수증", hint: "마지막 계산", items: [
+        { ko: "카드로 계산할게요", jp: "カードで払います", read: "카도데 하라이마스" },
+        { ko: "교통카드(스이카 등)로 할게요", jp: "交通系ICで払います", read: "코츠케이 아이시데 하라이마스" },
+        { ko: "포인트 카드 없어요", jp: "ポイントカードはありません", read: "포인토 카도와 아리마센" },
+        { ko: "영수증 주세요", jp: "レシートをお願いします", read: "레시토오 오네가이시마스" }
+      ] }
+    ];
+
+    function renderPhraseScreen() {
+      let html = `<div class="phrase-screen">
+        <div class="phrase-intro">💡 카드를 누르면 <b>큰 글씨</b>로 바뀌어 점원에게 그대로 보여줄 수 있어요.</div>`;
+      PHRASES.forEach((sec, si) => {
+        html += `<section class="phrase-section">
+          <div class="phrase-sec-head"><span class="ph-emoji">${sec.emoji}</span>${sec.title}<span class="ph-sec-hint">${sec.hint}</span></div>`;
+        sec.items.forEach((it, pi) => {
+          html += `<button class="phrase-card" onclick="openZoom(${si}, ${pi})" aria-label="${it.jp} — 크게 보기">
+            <span class="phrase-ko">${it.ko}</span>
+            <span class="phrase-jp">${it.jp}</span>
+            <span class="phrase-read">${it.read}</span>
+            <span class="ph-zoom">⤢ 크게</span>
+          </button>`;
+        });
+        html += `</section>`;
+      });
+      html += `<div class="phrase-foot">화면을 <b>오른쪽으로 밀면</b> 쇼핑 리스트로 돌아가요.</div></div>`;
+      document.getElementById("phraseScreen").innerHTML = html;
+    }
+
+    // ---- 점원에게 크게 보여주기 ----
+    function openZoom(si, pi) {
+      const sec = PHRASES[si];
+      if (!sec || !sec.items[pi]) return;
+      const it = sec.items[pi];
+      document.getElementById("zoomJp").textContent = it.jp;
+      document.getElementById("zoomRead").textContent = it.read;
+      document.getElementById("zoomKo").textContent = it.ko;
+      document.getElementById("zoomPop").classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeZoom() {
+      const pop = document.getElementById("zoomPop");
+      if (!pop.classList.contains("show")) return;
+      pop.classList.remove("show");
+      document.body.style.overflow = "";
     }
 
     function badgeHtml(tag) {
@@ -2197,9 +2697,10 @@
       const content = document.getElementById("content");
       const q = norm(query);
 
-      let visible = q
-        ? items.slice()
-        : items.filter(i => tab === "전체" || i.store === tab);
+      // 편의점 탭 + 배지 필터 + 검색어를 함께 적용
+      let visible = items.slice();
+      if (tab !== "전체") visible = visible.filter(i => i.store === tab);
+      if (badgeTag) visible = visible.filter(i => i.tag === badgeTag);
       if (q) {
         visible = visible.filter(i => norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q));
       }
@@ -2209,8 +2710,9 @@
         purchasedCount ? `${items.length}종 · ${purchasedCount} 구매` : `${items.length}종`;
 
       if (!visible.length) {
-        content.innerHTML = `<div class="empty"><b>${q ? "검색 결과가 없어요" : "상품이 없어요"}</b><br>${
-          q ? `'${query}' 대신 위 입력창의 <b>추가</b>를 누르면 새 상품으로 넣을 수 있어요.` : "위 입력창에서 상품을 추가해 보세요."
+        const cond = [tab !== "전체" ? tab : "", badgeTag, query ? `'${query}'` : ""].filter(Boolean).join(" + ");
+        content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
+          cond ? `${cond} 조합을 바꾸거나 <b>전체</b> 배지를 눌러 보세요.` : "위 입력창에서 상품을 추가해 보세요."
         }</div>`;
       } else {
         let html = "";
@@ -2228,6 +2730,7 @@
       }
 
       renderTabs();
+      updateFilterBar();
       renderCartBar();
       renderRateBar();
       updateTopH();
@@ -2531,10 +3034,44 @@
     }, { passive: true });
     window.addEventListener("resize", updateTopH);
 
+    // ---- 배지 칩 · 키보드 · 스와이프 ----
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const chip = e.target.closest(".fchip");
+      if (!chip) return;
+      setBadge(chip.dataset.tag || "");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeZoom();
+    });
+
+    // 쇼핑 리스트 ⇄ 일본어 회화: 손가락으로 옆 화면 넘기기
+    let swipeX = 0, swipeY = 0, swipeT = 0;
+    document.getElementById("app").addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) { swipeX = 0; return; }
+      swipeX = e.touches[0].clientX;
+      swipeY = e.touches[0].clientY;
+      swipeT = Date.now();
+    }, { passive: true });
+    document.getElementById("app").addEventListener("touchend", e => {
+      if (!swipeX) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipeX;
+      const dy = t.clientY - swipeY;
+      const dt = Date.now() - swipeT;
+      swipeX = 0;
+      // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
+      if (e.target.closest && e.target.closest(".store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, input, select")) return;
+      if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
+      if (dx < 0 && screen === "shop") setScreen("phrase");
+      else if (dx > 0 && screen === "phrase") setScreen("shop");
+    }, { passive: true });
+
     // ---- 시작 ----
     loadRateCache();
     items = loadItems();
     save();
+    renderBadgeFilter();
     render();
     refreshRate();  // 접속 시 환율 조회(실패하면 저장값/기본값 유지)
     setInterval(() => {
