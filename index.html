@@ -307,6 +307,14 @@
       color: #868e96;
       line-height: 1.4;
     }
+    .rate-pop .rate-note {
+      margin: -4px 1px 11px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #adb5bd;
+      line-height: 1.55;
+      letter-spacing: -0.1px;
+    }
     .rate-btn {
       width: 100%;
       height: 40px;
@@ -1339,7 +1347,7 @@
         <button class="add-btn" onclick="addItem()">추가</button>
       </div>
 
-      <button class="rate-bar" id="rateBar" onclick="openRate()" aria-label="엔화 환율 보기·변경">
+      <button class="rate-bar" id="rateBar" onclick="openRate()" aria-label="엔화 환율 보기·변경 (무료 환율 API · 하루 1회 갱신)">
         <span class="rate-fx">💴</span>
         <span class="rate-main" id="rateMain">100엔 = 830원</span>
         <span class="rate-tag stale" id="rateTag">환율 확인 중</span>
@@ -1391,15 +1399,19 @@
       <div class="rn-value" id="rpValue">100엔 = 830원</div>
       <div class="rn-meta" id="rpMeta"></div>
     </div>
-    <button class="rate-btn" id="rpRefresh" onclick="ratePopRefresh()">↻ 실시간 환율 새로고침</button>
+    <div class="rate-note">
+      무료 환율 API라 값은 하루 1번만 바뀌어요<br />
+      하나은행 고시·환전 환율과는 다를 수 있어요
+    </div>
+    <button class="rate-btn" id="rpRefresh" onclick="ratePopRefresh()">↻ 환율 새로고침</button>
     <div class="rate-manual">
-      <label for="rpInput">직접 입력 · 100엔당 원 (환전한 고정 환율)</label>
+      <label for="rpInput">직접 입력 · 100엔당 원 (하나은행 고시·환전 환율)</label>
       <div class="rate-manual-row">
         <input type="number" id="rpInput" inputmode="decimal" step="0.1" placeholder="예: 835" />
         <button onclick="applyManualRate()">적용</button>
       </div>
     </div>
-    <button class="rate-reset" id="rpReset" onclick="resetAutoRate()">자동 실시간 환율로 되돌리기</button>
+    <button class="rate-reset" id="rpReset" onclick="resetAutoRate()">자동 환율로 되돌리기 (하루 1회 갱신)</button>
   </div>
 
   <input type="file" id="imgPicker" accept="image/*" style="display:none" />
@@ -1412,7 +1424,7 @@
 
     let rate100 = DEFAULT_RATE100;          // 100엔당 원
     let rateMode = "auto";                  // auto | manual
-    let rateSource = "기본값";               // 실시간 | 저장된 환율 | 기본값
+    let rateSource = "기본값";               // 실시간(무료 API·하루 1회 갱신) | 저장된 환율 | 기본값 | 수동
     let rateUpdatedAt = null;               // 마지막으로 환율을 확보한 시각(ms)
     let rateFetching = false;
 
@@ -1752,10 +1764,11 @@
 
       const tag = document.getElementById("rateTag");
       const manual = rateMode === "manual";
-      let label = manual ? "직접 입력" : rateSource;
+      const live = !manual && rateSource === "실시간";   // 무료 환율 API 값 (하루 1회 갱신)
+      let label = manual ? "직접 입력" : live ? "일 1회 갱신" : rateSource;
       if (rateFetching && !manual) label = "환율 확인 중";
       tag.textContent = label;
-      tag.className = "rate-tag" + (manual ? " manual" : (label === "실시간" ? "" : " stale"));
+      tag.className = "rate-tag" + (manual ? " manual" : live ? "" : " stale");
 
       const time = document.getElementById("rateTime");
       time.textContent = rateFetching && !manual ? "" : rateTimeLabel();
@@ -1796,7 +1809,7 @@
       if (document.getElementById("sheet").classList.contains("show")) renderSheet();
       if (!silent) {
         showToast(fresh
-          ? `실시간 환율 불러왔어요 · 100엔 = ${fmtRate(rate100)}원`
+          ? `환율 새로고침 완료 · 100엔 = ${fmtRate(rate100)}원`
           : "환율을 못 불러와 저장된 환율로 계산해요");
       }
     }
@@ -1808,7 +1821,7 @@
       const desc = manual
         ? "직접 입력한 환율로 계산 중"
         : rateSource === "실시간"
-          ? "실시간 환율 · 자동 갱신"
+          ? "무료 환율 API · 하루 1회 갱신"
           : rateSource === "저장된 환율"
             ? "저장된 환율로 계산 중 (오프라인)"
             : "기본값으로 계산 중";
@@ -1821,7 +1834,7 @@
       document.getElementById("rpReset").style.display = manual ? "block" : "none";
       const btn = document.getElementById("rpRefresh");
       btn.disabled = false;
-      btn.textContent = manual ? "↻ 실시간 환율 불러오기" : "↻ 실시간 환율 새로고침";
+      btn.textContent = manual ? "↻ 자동 환율 불러오기" : "↻ 환율 새로고침";
     }
 
     function openRate() {
@@ -2330,7 +2343,7 @@
     items = loadItems();
     save();
     render();
-    refreshRate();  // 접속 시 실시간 조회(실패하면 저장값/기본값 유지)
+    refreshRate();  // 접속 시 환율 조회(실패하면 저장값/기본값 유지)
     setInterval(() => {
       if (rateMode === "auto" && document.visibilityState === "visible") refreshRate();
     }, RATE_TTL);
