@@ -488,23 +488,43 @@
       line-height: 1.1;
       white-space: nowrap;
     }
-    .tag-theqoo {
-      color: #f03e3e;
-      background: #fff;
-      border: 1px solid #ffa8a8;
+    /* 한국커뮤추천 — 코랄/오렌지 */
+    .tag-kr {
+      color: #fff;
+      background: #ff6b35;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
     }
+    /* 일본커뮤추천 — 인디고/블루 */
+    .tag-jp {
+      color: #fff;
+      background: #3b5bdb;
+    }
+    /* 판매량1위 — 골드/앰버 */
+    .tag-rank {
+      color: #4a3200;
+      background: linear-gradient(135deg, #ffd43b 0%, #f5b700 100%);
+      box-shadow: inset 0 0 0 1px rgba(120, 80, 0, 0.14);
+    }
+    /* 12월 신상 — 그린 */
     .tag-new {
       color: #fff;
       background: #12b886;
+    }
+    /* 인기 1위 — 핑크 */
+    .tag-popular {
+      color: #fff;
+      background: #e64980;
     }
     .tag-soldout {
       color: #fff;
       background: #ff6b6b;
     }
+    /* 스테디 — 그레이 */
     .tag-steady {
       color: #495057;
       background: #e9ecef;
     }
+    /* 한정·기타 — 바이올렛 */
     .tag-limit {
       color: #fff;
       background: #7950f2;
@@ -537,7 +557,7 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 8px;
-      background: #fff;
+      background: #f7f8fa;   /* 흰색 누끼 상품도 배경과 구분되게 */
       display: flex;
       align-items: center;
       justify-content: center;
@@ -647,8 +667,8 @@
       width: 92px;
       height: 92px;
       border-radius: 10px;
-      background: #fff;
-      border: 1px solid #f4f6f8;
+      background: #f7f8fa;   /* 흰색 누끼 상품도 배경과 구분되게 */
+      border: 1px solid #f1f3f5;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1428,8 +1448,9 @@
     let rateUpdatedAt = null;               // 마지막으로 환율을 확보한 시각(ms)
     let rateFetching = false;
 
-    const STORAGE_KEY = "conbini_items_v3";
-    const LEGACY_KEYS = ["conbini_items_v2", "conbini_items_v1"];
+    const STORAGE_KEY = "conbini_items_v4";
+    const LEGACY_KEYS = ["conbini_items_v3", "conbini_items_v2", "conbini_items_v1"];
+    const DELETED_KEY = "conbini_deleted_v1";   // 사용자가 지운 카탈로그 id (되살아나지 않게)
 
     const STORES = [
       { id: "LAWSON", label: "LAWSON", logo: "images/logo-lawson.svg" },
@@ -1438,11 +1459,11 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 42종 카탈로그 (2026-12 기준 세후 가격)
+    // 58종 카탈로그 (2026-12-02 기준 세후 가격)
     const CATALOG = [
-      /* ── LAWSON 10 ── */
-      { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "스테디",
-        desc: "5조각 갓 튀긴 닭다리살. 데워 먹으면 편의점 치킨의 정답",
+      /* ── LAWSON 17 ── */
+      { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량1위",
+        desc: "5조각 갓 튀긴 닭다리살. 로손 매출 1위·시즈오카 점포당 판매 1위",  /* 2025 로손 오리지널 매출 1~3위 독점, 2026.7 시즈오카 판매 1위 */
         keys: ["가라아게", "까라아게", "からあげクン"] },
       { id: "2", name: "프리미엄 롤케이크", store: "LAWSON", img: "images/rollcake.png", price: 214, tag: "스테디",
         desc: "생크림 100%에 폭신 시트. 5억 개 팔린 로손 대표 디저트",
@@ -1462,17 +1483,40 @@
       { id: "7", name: "모찌푸요 생초콜릿", store: "LAWSON", img: "images/mozipuyo.png", price: 157, tag: "12월 신상",
         desc: "157엔의 가성비. 쫀득 코코아 반죽 안에 생초콜릿",
         keys: ["모찌푸요", "모찌뿌요", "もちぷよ"] },
-      { id: "25", name: "모찌리 크레이프 생초코", store: "LAWSON", img: "images/lawson_mocchiri_crepe.png", price: 214, tag: "더쿠 추천",
+      { id: "25", name: "모찌리 크레이프 생초코", store: "LAWSON", img: "images/lawson_mocchiri_crepe.png", price: 214, tag: "한국커뮤추천",
         desc: "쫀득 크레이프에 생초코+밀크크림 2층, 리뉴얼 버전",
         keys: ["모찌리 크레이프", "생초코 크레이프", "クレープ"] },
-      { id: "26", name: "모찌롤", store: "LAWSON", img: "images/lawson_mochi_roll.png", price: 354, tag: "더쿠 추천",
+      { id: "26", name: "모찌롤", store: "LAWSON", img: "images/lawson_mochi_roll.png", price: 354, tag: "한국커뮤추천",
         desc: "롤케이크 싫어해도 맛있다는 그 롤. 6조각이라 나눠 먹기 좋아요",
         keys: ["모찌 식감 롤", "もち食感ロール"] },
-      { id: "27", name: "L치키 레귤러", store: "LAWSON", img: "images/lawson_lchiki.png", price: 248, tag: "더쿠 추천",
+      { id: "27", name: "L치키 레귤러", store: "LAWSON", img: "images/lawson_lchiki.png", price: 248, tag: "한국커뮤추천",
         desc: "흑후추 간이 확 오는 로손 대표 후라이드. 파미치키와 비교 필수",
         keys: ["L치키", "엘치키", "Lチキ"] },
 
-      /* ── 7-ELEVEN 12 ── */
+      /* ── 2026-12-02 추가: LAWSON ── */
+      { id: "46", name: "바스치 바스크 치즈케이크", store: "LAWSON", img: "images/lawson-basque-cheesecake.png", price: 324, tag: "한국커뮤추천",
+        desc: "겉은 진하게 탄, 속은 촉촉. 카페 부럽지 않은 로손 인기 디저트",
+        keys: ["바스크", "바스치", "バスチー"] },
+      { id: "47", name: "메론빵", store: "LAWSON", img: "images/lawson-melonpan.png", price: 149, tag: "한국커뮤추천",
+        desc: "일본 편의점 빵 입문용. 149엔에 이 정도면 실패 없어요",
+        keys: ["메론빵", "メロンパン"] },
+      { id: "48", name: "모찌푸요 밀크크림", store: "LAWSON", img: "images/lawson-mochipuyo-milkcream.png", price: 127, tag: "한국커뮤추천",
+        desc: "생초코 버전보다 담백. 홋카이도 생크림 넣은 우유 크림",
+        keys: ["모찌푸요", "모찌뿌요", "もちぷよ"] },
+      { id: "51", name: "팡과 에스프레소 프렌치토스트", store: "LAWSON", img: "images/lawson-bread-espresso-frenchtoast.png", price: 203, tag: "일본커뮤추천",
+        desc: "도쿄 인기 베이커리 콜라보. 겉은 바삭 속은 촉촉, 203엔",
+        keys: ["프렌치토스트", "パンとエスプレッソと"] },
+      { id: "52", name: "두바이초코 샌드", store: "LAWSON", img: "images/lawson-dubai-choco-sand.png", price: 322, tag: "일본커뮤추천",
+        desc: "피스타치오+카다이프 씹는 맛. SNS 품절 대란 났던 그 맛",
+        keys: ["두바이", "ドバイチョコ"] },
+      { id: "53", name: "밀크레프 초코", store: "LAWSON", img: "images/lawson-millecrepe-choco.png", price: 275, tag: "일본커뮤추천",
+        desc: "얇은 크레이프 수십 겹에 진한 초코. 12월 신작 중 가장 진한 맛",
+        keys: ["밀크레프", "ミルクレープ"] },
+      { id: "54", name: "하치텐도 크로칸슈", store: "LAWSON", img: "images/lawson-hattendo-croquant.png", price: 257, tag: "일본커뮤추천",
+        desc: "하카타 크림빵집 하치텐도 감수. 아몬드 향 바삭한 슈에 커스터드 가득",
+        keys: ["하치텐도", "크로칸슈", "クロッカンシュー"] },
+
+      /* ── 7-ELEVEN 18 ── */
       { id: "8", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", price: 289, tag: "스테디",
         desc: "은의부도 콜라보. 파삭한 시리얼 비스킷에 밀크초코, 3개입",
         keys: ["슈가버터", "シュガーバター"] },
@@ -1491,31 +1535,51 @@
       { id: "13", name: "다마고 스푸레 4개입", store: "7-ELEVEN", img: "images/tamago_souffle.png", price: 313, tag: "스테디",
         desc: "계란 향 솔솔한 스푸레에 카스타드 휩. 4개라 나눠 먹기 딱",
         keys: ["다마고 스푸레", "타마고 스푸레", "たまごスフレ"] },
-      { id: "28", name: "타마고산도", store: "7-ELEVEN", img: "images/seven_tamago_sand.png", price: 300, tag: "더쿠 추천",
+      { id: "28", name: "타마고산도", store: "7-ELEVEN", img: "images/seven_tamago_sand.png", price: 300, tag: "한국커뮤추천",
         desc: "부드러운 식빵에 계란 필링 가득. 여행 아침 대용으로 최고",
         keys: ["계란 샌드위치", "타마고 샌드", "たまごサンド"] },
-      { id: "29", name: "카릿토 대학芋", store: "7-ELEVEN", img: "images/seven_daigakuimo.png", price: 235, tag: "더쿠 추천",
+      { id: "29", name: "카릿토 대학芋", store: "7-ELEVEN", img: "images/seven_daigakuimo.png", price: 235, tag: "한국커뮤추천",
         desc: "고구마 맛탕은 세븐. 냉동이라 반쯤 녹여 먹으면 겉바속촉",
         keys: ["대학芋", "대학이모", "고구마맛탕", "大学いも"] },
-      { id: "30", name: "몽고탄멘 나카모토", store: "7-ELEVEN", img: "images/seven_mongolian.png", price: 259, tag: "더쿠 추천",
+      { id: "30", name: "몽고탄멘 나카모토", store: "7-ELEVEN", img: "images/seven_mongolian.png", price: 259, tag: "한국커뮤추천",
         desc: "한국인이 사랑하는 그 컵라면. 매콤 미소+두부까지 재현",
         keys: ["몽고탄멘", "나카모토", "蒙古タンメン"] },
-      { id: "31", name: "치즈타라", store: "7-ELEVEN", img: "images/seven_cheetara.png", price: 138, tag: "더쿠 추천",
+      { id: "31", name: "치즈타라", store: "7-ELEVEN", img: "images/seven_cheetara.png", price: 138, tag: "한국커뮤추천",
         desc: "짭조름 쫀득한 치즈 안주. 사케·맥주 옆에 두면 위험",
         keys: ["치즈 타라", "チータラ"] },
-      { id: "32", name: "낫토마키", store: "7-ELEVEN", img: "images/seven_nattomaki.png", price: 213, tag: "더쿠 추천",
+      { id: "32", name: "낫토마키", store: "7-ELEVEN", img: "images/seven_nattomaki.png", price: 213, tag: "한국커뮤추천",
         desc: "편의점 3대장 낫또김밥. 낫토 좋아하면 무조건 사세요",
         keys: ["낫또김밥", "낫토김밥", "納豆巻"] },
-      { id: "33", name: "시로쿠마 연유", store: "7-ELEVEN", img: "images/seven_shirokuma.png", price: 397, tag: "더쿠 추천",
+      { id: "33", name: "시로쿠마 연유", store: "7-ELEVEN", img: "images/seven_shirokuma.png", price: 397, tag: "한국커뮤추천",
         desc: "연유 얼음+과일 컵 디저트. 없으면 비통하다는 그 시로쿠마",
         keys: ["시로쿠마", "白くま"] },
 
-      /* ── FamilyMart 9 ── */
+      /* ── 2026-12-02 추가: 7-ELEVEN ── */
+      { id: "43", name: "찹쌀 붕어빵 초코", store: "7-ELEVEN", img: "images/seven-shiromochi-taiyaki-choco.png", price: 181, tag: "한국커뮤추천",
+        desc: "차갑게 먹는 쫀득 붕어빵. 초코크림 가득, 세븐 디저트 원픽",
+        keys: ["붕어빵", "타이야키", "しろもちたい焼き"] },
+      { id: "44", name: "명란 오니기리", store: "7-ELEVEN", img: "images/seven-mentaiko-onigiri.png", price: 214, tag: "한국커뮤추천",
+        desc: "짭조름 살짝 매콤한 명란. 한국인 입맛에 가장 안전한 주먹밥",
+        keys: ["명란", "멘타이코", "辛子明太子"] },
+      { id: "45", name: "금의 치즈함박", store: "7-ELEVEN", img: "images/seven-gold-cheese-hamburg.png", price: 430, tag: "한국커뮤추천",
+        desc: "전자레인지 3분이면 완성. 치즈소스 듬뿍 금(金) 라인 함박",
+        keys: ["금의함박", "황금햄버그", "金のチーズハンバーグ"] },
+      { id: "57", name: "스텔라 쿠키 아이스", store: "7-ELEVEN", img: "images/seven-stella-cookie-ice.png", price: 376, tag: "일본커뮤추천",
+        desc: "쿠키 통째로 들어간 컵 아이스. 그대로 먹어도, 초코소스 추가해도",
+        keys: ["스텔라", "ステラクッキー"] },
+      { id: "58", name: "하겐다즈 마차 쇼콜라 타르트", store: "7-ELEVEN", img: "images/seven-hagendazs-matcha-tart.png", price: 475, tag: "일본커뮤추천",
+        desc: "세븐 한정. 진한 말차+라즈베리+타르트쿠키, 하트 초콜릿까지",
+        keys: ["하겐다즈", "スペシャリテ", "抹茶ショコラタルト"] },
+      { id: "59", name: "나나치키", store: "7-ELEVEN", img: "images/seven-nanachiki.png", price: 251, tag: "판매량1위",
+        desc: "ID레시트 구매데이터 핫스낵 1위 · 세븐 대표 치킨",  /* 핫스낵 구매자율 31.4%(2025 겨울) */
+        keys: ["나나치키", "나나치킨", "ななチキ"] },
+
+      /* ── FamilyMart 12 ── */
       { id: "14", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", price: 360, tag: "스테디",
         desc: "치즈 수플레+카스타드 푸딩 2층. 패미마 디저트의 원조",
         keys: ["스프레 푸린", "スフレ・プリン", "슈플레"] },
-      { id: "15", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", price: 248, tag: "스테디",
-        desc: "뼈 없는 닭다리살 튀김. 일본 편의점 치킨의 기준",
+      { id: "15", name: "파미치키", store: "FamilyMart", img: "images/famichiki.jpg", price: 248, tag: "판매량1위",
+        desc: "뼈 없는 닭다리살 튀김. 패미마 매출 No.1 대표 상품",  /* 패밀리마트 공식 보도자료 2026.7.7 */
         keys: ["패미치키", "ファミチキ"] },
       { id: "16", name: "사쿠토 삼각 치즈케이크", store: "FamilyMart", img: "images/triangle_cheese.png", price: 278, tag: "품절대란",
         desc: "쿠키로 감싼 한 손 치즈케이크. 지금 품절 대란 중",
@@ -1529,15 +1593,26 @@
       { id: "19", name: "모찌모찌 쇼콜라 크레페", store: "FamilyMart", img: "images/mochimochi_crepe.png", price: 278, tag: "12월 신상",
         desc: "쫀득 초코 크레이프에 초코크림+파삭 초콜릿",
         keys: ["모찌모찌", "쇼콜라 크레페", "もちもちショコラ"] },
-      { id: "34", name: "이모켄피", store: "FamilyMart", img: "images/fm_imokenpi.png", price: 158, tag: "더쿠 추천",
+      { id: "34", name: "이모켄피", store: "FamilyMart", img: "images/fm_imokenpi.png", price: 158, tag: "한국커뮤추천",
         desc: "국산 고구마로 만든 쫀득 고구마스틱. 안주 겸 간식",
         keys: ["이모켄피", "고구마스틱", "いもけんぴ"] },
-      { id: "35", name: "스트로베리 프라페", store: "FamilyMart", img: "images/fm_strawberry_frappe.png", price: 380, tag: "더쿠 추천",
+      { id: "35", name: "스트로베리 프라페", store: "FamilyMart", img: "images/fm_strawberry_frappe.png", price: 380, tag: "한국커뮤추천",
         desc: "매장에서 갈아 주는 딸기 프라페. '마시고 싶은 맛' 1위",
         keys: ["프라페", "ストロベリーフラッペ"] },
-      { id: "36", name: "몽블랑 타르트", store: "FamilyMart", img: "images/fm_montblanc_tart.png", price: 278, tag: "더쿠 추천",
+      { id: "36", name: "몽블랑 타르트", store: "FamilyMart", img: "images/fm_montblanc_tart.png", price: 278, tag: "한국커뮤추천",
         desc: "이탈리아산 밤 페이스트 듬뿍. 가을·겨울 한정 디저트",
         keys: ["몽블랑", "モンブラン"] },
+
+      /* ── 2026-12-02 추가: FamilyMart ── */
+      { id: "49", name: "크림 타이야키", store: "FamilyMart", img: "images/famima-cream-taiyaki.png", price: 178, tag: "한국커뮤추천",
+        desc: "패밀리마트 붕어빵은 커스터드. 차갑게 먹으면 더 쫀득",
+        keys: ["크림타이야키", "붕어빵", "クリームたい焼き"] },
+      { id: "55", name: "생초코 푹신 샌드", store: "FamilyMart", img: "images/famima-rawchoco-sand.png", price: 248, tag: "일본커뮤추천",
+        desc: "초코 코팅 사이에 생초코+휩. 12월 초코 기획전 신작",
+        keys: ["생초코", "ふんわりサンド"] },
+      { id: "56", name: "6층 오페라케이크", store: "FamilyMart", img: "images/famima-opera-cake.png", price: 378, tag: "일본커뮤추천",
+        desc: "6겹 초코·헤이즐넛·솔트캬라멜. 378엔에 이 층수는 반칙",
+        keys: ["오페라", "オペラケーキ"] },
 
       /* ── 공통 11 ── */
       { id: "20", name: "알포트", store: "공통", img: "images/alfort.jpg", price: 236, tag: "스테디",
@@ -1555,22 +1630,22 @@
       { id: "24", name: "유키미다이후쿠 러브베리", store: "공통", img: "images/yukimi_loveberry.png", price: 226, tag: "12월 신상",
         desc: "12/7 발매 하트 모찌. 딸기+라즈베리 새콤달콤",
         keys: ["러브베리", "ラブベリー"] },
-      { id: "37", name: "오이시 우유 450ml", store: "공통", img: "images/common_oishii_milk.png", price: 195, tag: "더쿠 추천",
+      { id: "37", name: "오이시 우유 450ml", store: "공통", img: "images/common_oishii_milk.png", price: 195, tag: "한국커뮤추천",
         desc: "메이지 오이시이 우유. 디저트랑 같이 마시면 딱",
         keys: ["오이시", "おいしい牛乳"] },
-      { id: "38", name: "타카치호 목장 카페오레", store: "공통", img: "images/common_takachiho_cafeole.png", price: 198, tag: "더쿠 추천",
+      { id: "38", name: "타카치호 목장 카페오레", store: "공통", img: "images/common_takachiho_cafeole.png", price: 198, tag: "한국커뮤추천",
         desc: "생유 72%+유기농 커피. 목에 걸리지 않는 부드러운 카페오레",
         keys: ["타카치호", "카페오레", "カフェ・オ・レ"] },
-      { id: "39", name: "아이스노미 포도&머스캣", store: "공통", img: "images/common_ice_no_mi.png", price: 183, tag: "더쿠 추천",
+      { id: "39", name: "아이스노미 포도&머스캣", store: "공통", img: "images/common_ice_no_mi.png", price: 183, tag: "한국커뮤추천",
         desc: "구슬 아이스크림. 샴페인·탄산에 넣어 먹는 재미",
         keys: ["아이스노미", "アイスの実"] },
-      { id: "40", name: "피노", store: "공통", img: "images/common_pino.png", price: 205, tag: "더쿠 추천",
+      { id: "40", name: "피노", store: "공통", img: "images/common_pino.png", price: 205, tag: "한국커뮤추천",
         desc: "한입 초코 아이스 6알. 편의점 아이스 필수템",
         keys: ["ピノ", "피노"] },
-      { id: "41", name: "하겐다즈 미니컵 그린티", store: "공통", img: "images/common_hagendazs_greentea.png", price: 372, tag: "더쿠 추천",
+      { id: "41", name: "하겐다즈 미니컵 그린티", store: "공통", img: "images/common_hagendazs_greentea.png", price: 372, tag: "한국커뮤추천",
         desc: "한국에 없는 일본 한정 녹차 맛. 진하고 쌉싸름",
         keys: ["하겐다즈", "グリーンティー"] },
-      { id: "42", name: "돈베이 키츠네 우동", store: "공통", img: "images/common_donbei_kitsune.png", price: 267, tag: "더쿠 추천",
+      { id: "42", name: "돈베이 키츠네 우동", store: "공통", img: "images/common_donbei_kitsune.png", price: 267, tag: "한국커뮤추천",
         desc: "유부 든 컵우동. 여행자 후기 '사온 컵라면 1등'",
         keys: ["돈베이", "유부우동", "どん兵衛"] }
     ].map(p => Object.assign({}, p));
@@ -1627,6 +1702,69 @@
       return item;
     }
 
+    function isUserImage(src) {
+      // 사용자가 직접 넣은 사진(data: URL·blob)은 카탈로그 이미지로 덮어쓰지 않는다
+      return typeof src === "string" && /^(data:|blob:)/.test(src);
+    }
+
+    function loadDeletedIds() {
+      try {
+        const a = JSON.parse(localStorage.getItem(DELETED_KEY) || "[]");
+        return Array.isArray(a) ? a.map(String) : [];
+      } catch (e) { return []; }
+    }
+
+    function markDeleted(id) {
+      const list = loadDeletedIds();
+      if (list.indexOf(String(id)) < 0) list.push(String(id));
+      try { localStorage.setItem(DELETED_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    // 저장값을 항목 형태로 보정 (v1~v3의 checked → purchased)
+    function normalizeSaved(raw) {
+      return raw.filter(o => o && o.name).map(o => {
+        const c = classifyProduct(o.name);
+        return {
+          id: o.id || ("u" + Math.random().toString(36).slice(2, 8)),
+          name: o.name,
+          store: o.store || (c ? c.store : "공통"),
+          img: o.img || (c ? c.img : null),
+          price: typeof o.price === "number" ? o.price : (c ? c.price : 0),
+          tag: o.tag || (c ? c.tag : "직접 추가"),
+          desc: typeof o.desc === "string" ? o.desc : (c ? c.desc : ""),
+          qty: typeof o.qty === "number" ? o.qty : 0,
+          purchased: typeof o.purchased === "boolean" ? o.purchased : !!o.checked
+        };
+      });
+    }
+
+    // 카탈로그 최신 tag·desc·price·img를 기존 항목에 덮어쓰고, 없던 신상품은 새로 붙인다.
+    // 구매 체크·수량·직접 넣은 사진·직접 추가한 상품은 그대로 둔다.
+    function mergeCatalog(list) {
+      const out = list.map(it => Object.assign({}, it));
+      const byKey = new Map();
+      out.forEach(it => { const k = keyOf(it.name); if (!byKey.has(k)) byKey.set(k, it); });
+      const byId = new Map(out.map(it => [String(it.id), it]));
+      const deleted = new Set(loadDeletedIds());
+
+      for (const p of CATALOG) {
+        const hit = byKey.get(keyOf(p.name)) || byId.get(String(p.id));
+        if (hit) {
+          hit.tag = p.tag;
+          hit.desc = p.desc;
+          hit.price = p.price;
+          if (!isUserImage(hit.img)) hit.img = p.img;
+          if (!hit.store) hit.store = p.store;
+        } else if (!deleted.has(String(p.id))) {
+          out.push({
+            id: p.id, name: p.name, store: p.store, img: p.img,
+            price: p.price, tag: p.tag, desc: p.desc, qty: 0, purchased: false
+          });
+        }
+      }
+      return out;
+    }
+
     // 같은 이름이 두 번 들어가면(옛 저장값 + 새 카탈로그) 하나로 합친다
     function dedupe(list) {
       const seen = new Map();
@@ -1652,51 +1790,23 @@
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length) {
-            return dedupe(parsed.map(fillFromCatalog));
+            return dedupe(mergeCatalog(normalizeSaved(parsed)));
           }
         } catch (e) {}
       }
 
-      const base = makeDefaultItems();
-      let legacy = null;
+      // v3 이하 저장값 → 카탈로그 최신값과 합치기
       for (const k of LEGACY_KEYS) {
         const raw = localStorage.getItem(k);
-        if (raw) { legacy = raw; break; }
+        if (!raw) continue;
+        try {
+          const old = JSON.parse(raw);
+          if (Array.isArray(old) && old.length) {
+            return dedupe(mergeCatalog(normalizeSaved(old)));
+          }
+        } catch (e) {}
       }
-      if (!legacy) return base;
-
-      try {
-        const old = JSON.parse(legacy);
-        if (!Array.isArray(old) || !old.length) return base;
-        const oldById = new Map(old.map(it => [String(it.id), it]));
-        const oldByKey = new Map(old.map(it => [keyOf(it.name), it]));
-        base.forEach(it => {
-          const prev = oldByKey.get(keyOf(it.name)) || oldById.get(String(it.id));
-          if (prev) {
-            it.purchased = !!prev.checked;
-            if (prev.qty) it.qty = prev.qty;
-            if (prev.img) it.img = prev.img;
-          }
-        });
-        const baseKeys = new Set(base.map(it => keyOf(it.name)));
-        old.forEach(it => {
-          if (!baseKeys.has(keyOf(it.name))) {
-            const c = classifyProduct(it.name);
-            base.push({
-              id: it.id || ("u" + Math.random().toString(36).slice(2, 8)),
-              name: it.name,
-              store: it.store || (c ? c.store : "공통"),
-              img: it.img || (c ? c.img : null),
-              price: c ? c.price : 0,
-              tag: c ? c.tag : "직접 추가",
-              desc: c ? c.desc : "",
-              qty: typeof it.qty === "number" ? it.qty : 0,
-              purchased: !!it.checked
-            });
-          }
-        });
-      } catch (e) {}
-      return dedupe(base);
+      return makeDefaultItems();
     }
 
     function save() {
@@ -1931,7 +2041,10 @@
     function badgeHtml(tag) {
       if (!tag) return "";
       let cls = "tag-limit";
-      if (tag.indexOf("더쿠") >= 0) cls = "tag-theqoo";
+      if (tag.indexOf("한국") >= 0) cls = "tag-kr";
+      else if (tag.indexOf("일본") >= 0) cls = "tag-jp";
+      else if (tag.indexOf("판매량") >= 0) cls = "tag-rank";
+      else if (tag.indexOf("인기") >= 0) cls = "tag-popular";
       else if (tag.indexOf("신상") >= 0) cls = "tag-new";
       else if (tag.indexOf("품절") >= 0) cls = "tag-soldout";
       else if (tag.indexOf("스테디") >= 0) cls = "tag-steady";
@@ -2142,6 +2255,8 @@
       const item = items.find(i => i.id === id);
       if (!item) return;
       if (!confirm(`'${item.name}'을(를) 목록에서 지울까요?`)) return;
+      const cat = CATALOG.find(p => keyOf(p.name) === keyOf(item.name)) || CATALOG.find(p => p.id === String(item.id));
+      if (cat) markDeleted(cat.id);   // 다음에 열어도 카탈로그에서 되살아나지 않게
       items = items.filter(i => i.id !== id);
       save();
       render();
