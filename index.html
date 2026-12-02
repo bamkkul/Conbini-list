@@ -531,6 +531,31 @@
       color: #fff;
       background: #7950f2;
     }
+    /* SNS 추천(쓰레드·트위터) — 알약형 + 흰 테두리로 기존 배지와 한눈에 구분 */
+    .tag-sns {
+      border-radius: 999px;
+      padding-left: 7px;
+      padding-right: 7px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+    /* 쓰레드 계열 — 쿨톤(딥틸·딥퍼플) */
+    .tag-th-kr {
+      color: #fff;
+      background: #0e7490;
+    }
+    .tag-th-jp {
+      color: #fff;
+      background: #5b21b6;
+    }
+    /* 트위터(X) 계열 — 딥레드·차콜 */
+    .tag-tw-kr {
+      color: #fff;
+      background: #b91c1c;
+    }
+    .tag-tw-jp {
+      color: #fff;
+      background: #1f2937;
+    }
 
     /* ── 3열 카드 그리드 (B마트형) ── */
     .grid3 {
@@ -1461,9 +1486,9 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 58종 카탈로그 (2026-12-02 기준 세후 가격)
+    // 70종 카탈로그 (2026-12-02 기준 세후 가격)
     const CATALOG = [
-      /* ── LAWSON 17 ── */
+      /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량1위",
         desc: "5조각 갓 튀긴 닭다리살. 로손 매출 1위·시즈오카 점포당 판매 1위",  /* 2025 로손 오리지널 매출 1~3위 독점, 2026.7 시즈오카 판매 1위 */
         keys: ["가라아게", "까라아게", "からあげクン"] },
@@ -1518,7 +1543,12 @@
         desc: "하카타 크림빵집 하치텐도 감수. 아몬드 향 바삭한 슈에 커스터드 가득",
         keys: ["하치텐도", "크로칸슈", "クロッカンシュー"] },
 
-      /* ── 7-ELEVEN 18 ── */
+      /* ── 2026-12-02 추가: 쓰레드·트위터 추천(일본) ── */
+      { id: "64", name: "모리나가 야키푸린 아이스", store: "LAWSON", img: "images/lawson-yaki-pudding-ice.png", price: 268, tag: "일본쓰레드추천",
+        desc: "야키푸린 맛 그대로 옮긴 첫 컵 아이스. 재현도 높다는 후기",
+        keys: ["야키푸린", "푸린", "焼プリンアイス"] },
+
+      /* ── 7-ELEVEN 24 ── */
       { id: "8", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", price: 289, tag: "스테디",
         desc: "은의부도 콜라보. 파삭한 시리얼 비스킷에 밀크초코, 3개입",
         keys: ["슈가버터", "シュガーバター"] },
@@ -1576,7 +1606,27 @@
         desc: "ID레시트 구매데이터 핫스낵 1위 · 세븐 대표 치킨",  /* 핫스낵 구매자율 31.4%(2025 겨울) */
         keys: ["나나치키", "나나치킨", "ななチキ"] },
 
-      /* ── FamilyMart 12 ── */
+      /* ── 2026-12-02 추가: 쓰레드·트위터 추천 ── */
+      { id: "60", name: "초코생산도", store: "7-ELEVEN", img: "images/seven-choco-nama-sand.png", price: 237, tag: "한국쓰레드추천",
+        desc: "케이크 시트에 휩크림 샌드해 초코 코팅. 생초코파이보다 낫다는 후기",
+        keys: ["초코생산도", "초코 생산도", "チョコ生サンド"] },
+      { id: "61", name: "세븐 오뎅 (무)", store: "7-ELEVEN", img: "images/seven-oden-daikon.png", price: 130, tag: "한국쓰레드추천",
+        desc: "겨울 오뎅 기본템. 맛이 깊게 밴 무 하나, 컵에 담아 국물까지",
+        keys: ["오뎅", "오뎅무", "おでん", "味しみ大根"] },
+      { id: "62", name: "음용 돈베이 다시캔", store: "7-ELEVEN", img: "images/seven-nomu-donbei.png", price: 170, tag: "일본쓰레드추천",
+        desc: "돈베이 50주년 마시는 다시. 190ml 핫드링크, 면 없이 국물만",
+        keys: ["돈베이", "음용돈베이", "出汁缶", "飲むどん兵衛"] },
+      { id: "63", name: "타쿠미차 모나카 호지차", store: "7-ELEVEN", img: "images/seven-takumi-hojicha-monaka.png", price: 343, tag: "일본쓰레드추천",
+        desc: "우지 호지차 아이스에 팥앙금, 모나카로 감싼 화과자풍 아이스",
+        keys: ["모나카", "호지차", "타쿠미차", "匠茶最中"] },
+      { id: "66", name: "프루츠믹스 스무디", store: "7-ELEVEN", img: "images/seven-fruits-mix-smoothie.png", price: 320, tag: "한국트위터추천",
+        desc: "과일 아이스큐브를 매장에서 갈아 만드는 생스무디. 머신 있는 점포만 판매",
+        keys: ["스무디", "스무지", "フルーツミックススムージー"] },
+      { id: "67", name: "초코 랑그드샤", store: "7-ELEVEN", img: "images/seven-choco-langue.png", price: 213, tag: "한국트위터추천",
+        desc: "시로이코이비토 따라 만든 세븐 자체 브랜드. 8개입 갓성비 과자",
+        keys: ["랑그드샤", "랑드샤", "ラングドシャ"] },
+
+      /* ── FamilyMart 17 ── */
       { id: "14", name: "수플레푸딩", store: "FamilyMart", img: "images/souffle.jpg", price: 360, tag: "스테디",
         desc: "치즈 수플레+카스타드 푸딩 2층. 패미마 디저트의 원조",
         keys: ["스프레 푸린", "スフレ・プリン", "슈플레"] },
@@ -1615,6 +1665,23 @@
       { id: "56", name: "6층 오페라케이크", store: "FamilyMart", img: "images/famima-opera-cake.png", price: 378, tag: "일본커뮤추천",
         desc: "6겹 초코·헤이즐넛·솔트캬라멜. 378엔에 이 층수는 반칙",
         keys: ["오페라", "オペラケーキ"] },
+
+      /* ── 2026-12-02 추가: 쓰레드·트위터 추천 ── */
+      { id: "65", name: "스파이시 치킨", store: "FamilyMart", img: "images/fm-spicy-chicken.png", price: 220, tag: "한국트위터추천",
+        desc: "파미치키보다 매콤한 쪽. 매운맛 당길 때 이거",
+        keys: ["스파이시치킨", "스파이시 치킨", "スパイシーチキン"] },
+      { id: "68", name: "더블 크림 샌드", store: "FamilyMart", img: "images/fm-double-cream-sand.png", price: 198, tag: "한국트위터추천",
+        desc: "폭신 스펀지에 휩크림+커스터드 두 겹. 둘 다 좋아하면 이거",
+        keys: ["더블크림", "더블 크림 샌드", "ダブルクリームサンド"] },
+      { id: "69", name: "야키오니기리 소불고기", store: "FamilyMart", img: "images/fm-yakiomusubi-gyuyakiniku.png", price: 258, tag: "일본트위터추천",
+        desc: "속에 소불고기 든 야키오니기리. 전자레인지에 데우면 더 고소",
+        keys: ["야키오니기리", "소불고기", "焼おむすび", "牛焼肉"] },
+      { id: "70", name: "고롯토 초코 브라우니", store: "FamilyMart", img: "images/fm-choco-brownie.png", price: 240, tag: "일본트위터추천",
+        desc: "패미마 초코 축제 랭킹 1위. 부서지는 브라우니에 큼직 초코",
+        keys: ["브라우니", "고롯토", "ブラウニー"] },
+      { id: "71", name: "샤릿토 초코 도넛", store: "FamilyMart", img: "images/fm-choco-donut.png", price: 160, tag: "일본트위터추천",
+        desc: "같은 랭킹 2위. 슈거 글레이즈가 사각사각 씹히는 초코 도넛",
+        keys: ["도넛", "초코도넛", "ドーナツ"] },
 
       /* ── 공통 11 ── */
       { id: "20", name: "알포트", store: "공통", img: "images/alfort.jpg", price: 236, tag: "스테디",
@@ -2049,7 +2116,10 @@
     function badgeHtml(tag) {
       if (!tag) return "";
       let cls = "tag-limit";
-      if (tag.indexOf("한국") >= 0) cls = "tag-kr";
+      const isKr = tag.indexOf("한국") >= 0;
+      if (tag.indexOf("쓰레드") >= 0) cls = "tag-sns " + (isKr ? "tag-th-kr" : "tag-th-jp");
+      else if (tag.indexOf("트위터") >= 0) cls = "tag-sns " + (isKr ? "tag-tw-kr" : "tag-tw-jp");
+      else if (isKr) cls = "tag-kr";
       else if (tag.indexOf("일본") >= 0) cls = "tag-jp";
       else if (tag.indexOf("판매량") >= 0) cls = "tag-rank";
       else if (tag.indexOf("인기") >= 0) cls = "tag-popular";
