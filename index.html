@@ -1802,7 +1802,7 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 82종 카탈로그 (2026-12-02 기준 세후 가격)
+    // 98종 카탈로그 (2026-12-08 기준 세후 가격)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량1위",
@@ -2070,7 +2070,57 @@
         keys: ["하겐다즈", "グリーンティー"] },
       { id: "42", name: "돈베이 키츠네 우동", store: "공통", img: "images/common_donbei_kitsune.png", price: 267, tag: "한국커뮤추천",
         desc: "유부 든 컵우동. 여행자 후기 '사온 컵라면 1등'",
-        keys: ["돈베이", "유부우동", "どん兵衛"] }
+        keys: ["돈베이", "유부우동", "どん兵衛"] },
+
+      /* ── 2026-12-08 추가: 12월 신상·콜라보 16종 (총 98종) ── */
+      { id: "84", name: "고디바 도우블 쇼콜라 타르트", store: "LAWSON", img: "images/lawson-godiva-choco-tart.png", price: 430, tag: "한정 콜라보",
+        desc: "고디바 100주년 콜라보. 쇼콜라 테리누+초코 소스+쇼콜라 크림 3층 타르트",
+        keys: ["고디바", "GODIVA", "도우블", "タルト"] },
+      { id: "85", name: "고디바 퐁당 쇼콜라 피낭시에", store: "LAWSON", img: "images/lawson-godiva-fondant-financier.png", price: 419, tag: "한정 콜라보",
+        desc: "촉촉 피낭시에 위에 생초코 크림+흘러내리는 초코 소스",
+        keys: ["고디바", "GODIVA", "피낭시에", "フィナンシェ"] },
+      { id: "86", name: "고디바 프티 노엘 쇼콜라", store: "LAWSON", img: "images/lawson-godiva-petit-noel.png", price: 599, tag: "한정 콜라보",
+        desc: "크리스마스 미니 케이크. 초코 무스·밀크초코 무스·화이트초코 크림 층층이",
+        keys: ["고디바", "GODIVA", "노엘", "プティノエル"] },
+      { id: "87", name: "홍차 시폰케이크 (복숭아 크림)", store: "LAWSON", img: "images/lawson-tea-chiffon-peach.png", price: 235, tag: "12월 신상",
+        desc: "홍차 향 폭신 시폰에 복숭아 크림 듬뿍. 235엔 가성비 디저트",
+        keys: ["시폰", "홍차", "シフォンケーキ"] },
+      { id: "88", name: "버터모찌 4개입", store: "LAWSON", img: "images/lawson-butter-mochi-4pcs.png", price: 246, tag: "12월 신상",
+        desc: "겉은 노릇, 속은 쫀득. 버터 향 모찌 4개입, 커피·우유랑 잘 맞아요",
+        keys: ["버터모찌", "バターもち"] },
+      { id: "89", name: "마제마제 스위츠 크리스마스 피스타치오&딸기", store: "7-ELEVEN", img: "images/seven-mazemaze-xmas.png", price: 398, tag: "12월 신상",
+        desc: "빨대로 섞어 먹는 컵 디저트. 피스타치오 휩+딸기 와라비모찌+밀크라테",
+        keys: ["마제마제", "피스타치오", "まぜまぜスイーツ"] },
+      { id: "90", name: "크림 범벅 커스터드 슈", store: "7-ELEVEN", img: "images/seven-cream-custard-shu.png", price: 398, tag: "12월 신상",
+        desc: "슈 안에 커스터드슈를 통째로 넣고 크림 범벅. 배덕 431kcal",
+        keys: ["커스터드슈", "크림범벅", "カスタードシュー"] },
+      { id: "91", name: "닌니쿠 오시 샌드 오니기리 프라이드치킨", store: "7-ELEVEN", img: "images/seven-garlic-chicken-onigiri.png", price: 321, tag: "12월 신상",
+        desc: "마늘·후추 향 후라이드치킨에 가릭마요. 밥 반찬 없이도 든든",
+        keys: ["프라이드치킨 오니기리", "마늘 오니기리", "にんにく推し"] },
+      { id: "92", name: "치이카와 배덕 라멘", store: "7-ELEVEN", img: "images/seven-chiikawa-haitoku-ramen.jpg", price: 496, tag: "한정 콜라보",
+        desc: "치이카와 12종 콜라보. 돈코츠 쇼유 라멘, 전자레인지 데워 먹는 컴팩트 컵",
+        keys: ["치이카와", "라멘", "背徳ラーメン"] },
+      { id: "93", name: "피에르 에르메 앙솔로지 커피 에클레르", store: "FamilyMart", img: "images/famima-herme-coffee-eclair.png", price: 260, tag: "한정 콜라보",
+        desc: "피에르 에르메 앙솔로지 6탄. 시리즈 첫 에클레르에 커피칩 토핑",
+        keys: ["피에르에르메", "에클레르", "エクレア"] },
+      { id: "94", name: "차갑게 먹는 촉촉 초코 바움쿠헨", store: "FamilyMart", img: "images/famima-choco-baumkuchen.png", price: 218, tag: "12월 신상",
+        desc: "초코 축제 한정. 촉촉 초코 바움에 초코 코팅, 차갑게 먹으면 더 진해요",
+        keys: ["바움쿠헨", "バウム", "チョコバウム"] },
+      { id: "95", name: "딸기 쇼트케이크", store: "FamilyMart", img: "images/famima-strawberry-shortcake.png", price: 520, tag: "12월 신상",
+        desc: "생딸기 반쪽 올린 쇼트케이크. 홀케이크 대신 1인용으로 딱",
+        keys: ["쇼트케이크", "딸기케이크", "ショートケーキ"] },
+      { id: "96", name: "쥬와토로 메이플 멜론빵", store: "FamilyMart", img: "images/famima-maple-melonpan.png", price: 178, tag: "12월 신상",
+        desc: "메이플 시럽이 쥬와~ 하고 스며든 메론빵. 178엔",
+        keys: ["메론빵", "메이플", "メロンパン"] },
+      { id: "97", name: "차갑게 먹는 토로케루 크림빵 밀크티", store: "FamilyMart", img: "images/famima-milktea-cream-pan.png", price: 298, tag: "12월 신상",
+        desc: "하치텐도 크림빵 밀크티판. 밀크 크림+밀크티 크림 2층, 패미마 한정",
+        keys: ["크림빵", "밀크티", "くりーむパン"] },
+      { id: "98", name: "라이온 커피 와플", store: "FamilyMart", img: "images/famima-lion-coffee-waffle.png", price: 223, tag: "한정 콜라보",
+        desc: "라이온커피 콜라보 와플. 아라비카 커피 향 진한 패미마 한정",
+        keys: ["라이온커피", "와플", "ワッフル"] },
+      { id: "99", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "내 픽",
+        desc: "직접 먹고 반한 요거트. 귤·백도·파인애플·포도 대왕 과육이 진한 생유 요거트에",
+        keys: ["후르츠 샐러드", "요거트", "フルーツサラダヨーグルト"] }
     ].map(p => Object.assign({}, p));
 
     // ---- 상태 ----
@@ -2474,11 +2524,12 @@
 
     // ---- 배지 필터 칩바 ----
     const TAG_ORDER = [
-      "판매량1위", "인기 1위", "12월 신상",
+      "내 픽", "판매량1위", "인기 1위", "12월 신상",
       "한국쓰레드추천", "일본쓰레드추천", "한국트위터추천", "일본트위터추천",
       "한국커뮤추천", "일본커뮤추천", "스테디", "품절대란", "한정 콜라보", "45주년 한정"
     ];
     const TAG_COLORS = {
+      "내 픽": "#e64980",
       "판매량1위": "#b8860b", "인기 1위": "#f08c00", "12월 신상": "#e8590c",
       "한국쓰레드추천": "#2f9e44", "일본쓰레드추천": "#0ca678",
       "한국트위터추천": "#1971c2", "일본트위터추천": "#7048e8",
