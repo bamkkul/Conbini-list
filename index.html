@@ -491,7 +491,7 @@
       white-space: nowrap;
     }
     /* 통합 배지 4종 — 모양은 같게, 색으로만 구분 */
-    /* 내 픽 — 핑크 */
+    /* 먹어본 추천템 — 핑크 */
     .tag-pick {
       color: #fff;
       background: #e64980;
@@ -1411,6 +1411,26 @@
     .fchip.zero:not(.active) {
       opacity: 0.42;
     }
+    /* 좁은 화면: '전체 + 4개'가 한 줄에 들어오도록 칩을 조금 조인다 */
+    @media (max-width: 520px) {
+      .filter-bar {
+        gap: 4px;
+        padding: 7px 8px 8px;
+      }
+      .fchip {
+        font-size: 9.5px;
+        letter-spacing: -0.4px;
+        padding: 4px 6px;
+        gap: 4px;
+      }
+      .fchip .dot {
+        width: 4px;
+        height: 4px;
+      }
+      .fchip .n {
+        font-size: 8.5px;
+      }
+    }
 
     /* ── 일본어 회화 화면 ── */
     #phraseScreen {
@@ -1758,7 +1778,7 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 98종 카탈로그 (2026-12-08 기준 세후 가격)
+    // 110종 카탈로그 (2026-12-08 기준 세후 가격) — 12/8 신상 12종 추가
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2074,9 +2094,45 @@
       { id: "98", name: "라이온 커피 와플", store: "FamilyMart", img: "images/famima-lion-coffee-waffle.png", price: 223, tag: "신상·콜라보",
         desc: "라이온커피 콜라보 와플. 아라비카 커피 향 진한 패미마 한정",
         keys: ["라이온커피", "와플", "ワッフル"] },
-      { id: "99", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "내 픽",
+      { id: "99", name: "홋카이도 유업 후르츠 샐러드 요거트", store: "공통", img: "images/common-hokunyu-fruit-yogurt.png", price: 266, tag: "먹어본 추천템",
         desc: "직접 먹고 반한 요거트. 귤·백도·파인애플·포도 대왕 과육이 진한 생유 요거트에",
-        keys: ["후르츠 샐러드", "요거트", "フルーツサラダヨーグルト"] }
+        keys: ["후르츠 샐러드", "요거트", "フルーツサラダヨーグルト"] },
+      { id: "100", name: "하겐다즈 컵 쥬와토 이치고", store: "7-ELEVEN", img: "images/seven-hagendazs-juwa-ichigo.png", price: 460, tag: "신상·콜라보",
+        desc: "12/8 신작. 과육·과즙 32% 딸기 아이스에 진한 딸기소스를 접어 넣었어요",
+        keys: ["하겐다즈", "딸기", "じゅわっと苺", "ハーゲンダッツ"] },
+      { id: "101", name: "코쿠코이 비프시츄 콜로케", store: "7-ELEVEN", img: "images/seven-beef-stew-croquette.png", price: 167, tag: "신상·콜라보",
+        desc: "포동보 육수로 끓인 비프시츄가 콜로케 속에서 흘러나와요. 12/8 신작",
+        keys: ["비프시츄", "콜로케", "コロッケ", "ビーフシチュー"] },
+      { id: "102", name: "닌니쿠오시 1타마분 하이토쿠 페페론치노", store: "7-ELEVEN", img: "images/seven-garlic-peperoncino.png", price: 630, tag: "신상·콜라보",
+        desc: "마늘 한 통을 통째로 쓴 배덕 파스타. 834kcal, 마늘 4종 식감",
+        keys: ["페페론치노", "마늘", "ペペロンチーノ", "にんにく"] },
+      { id: "103", name: "닌니쿠오시 스타미나 돈야키니쿠동", store: "7-ELEVEN", img: "images/seven-garlic-pork-don.png", price: 648, tag: "신상·콜라보",
+        desc: "간장다레 돼지구이에 통마늘 토핑. 마늘 좋아하면 밥도둑 12/8 신작",
+        keys: ["돈야키니쿠동", "덮밥", "豚焼肉丼", "スタミナ"] },
+      { id: "104", name: "7프리미엄 토쿠모리 노코 G계 마제소바", store: "7-ELEVEN", img: "images/seven-g-series-mazesoba.png", price: 698, tag: "신상·콜라보",
+        desc: "냉동인데 G계 그대로. 마늘·등지방 진한 타레에 와시와시 면, 대용량",
+        keys: ["마제소바", "G계", "まぜそば", "特盛り"] },
+      { id: "105", name: "시폿토리 식감 케이크도넛 말차크림", store: "7-ELEVEN", img: "images/seven-matcha-cake-donut.png", price: 178, tag: "신상·콜라보",
+        desc: "말차 반죽+말차크림+말차코팅 3중. 촉촉한 케이크 도넛, 192엔",
+        keys: ["말차도넛", "케이크도넛", "抹茶", "ケーキドーナツ"] },
+      { id: "106", name: "나카마데 시미테루 초코라스크", store: "LAWSON", img: "images/lawson-choco-rusk.jpg", price: 218, tag: "신상·콜라보",
+        desc: "속까지 초코가 스며든 한입 러스크. 커피 옆에 두면 순삭",
+        keys: ["초코라스크", "라스크", "チョコラスク", "ラスク"] },
+      { id: "107", name: "초코가케 시미초코콘", store: "LAWSON", img: "images/lawson-shimi-choco-corn.jpg", price: 248, tag: "신상·콜라보",
+        desc: "초코 입힌 시미콘. 바삭하다 쫀득하게 초코가 배어든 과자",
+        keys: ["시미초코콘", "초코콘", "しみチョココーン"] },
+      { id: "108", name: "우즈마키 롤케이크 카페모카", store: "LAWSON", img: "images/lawson-cafe-mocha-roll.png", price: 171, tag: "신상·콜라보",
+        desc: "커피 향 폴폴 나는 카페모카 롤. 크림 2종이 나선으로 들어 있어요",
+        keys: ["롤케이크", "카페모카", "ロールケーキ", "うずまき"] },
+      { id: "109", name: "코우바시 밀크프랑스", store: "LAWSON", img: "images/lawson-milk-france.png", price: 171, tag: "신상·콜라보",
+        desc: "겉은 바삭한 프랑스빵, 속은 밀크크림 가득. 우유랑 먹으면 딱",
+        keys: ["밀크프랑스", "프랑스빵", "ミルクフランス"] },
+      { id: "110", name: "노무 하치미츠노도아메 (마시는 목캔디)", store: "LAWSON", img: "images/lawson-drink-honey-candy.png", price: 198, tag: "신상·콜라보",
+        desc: "로손 한정. 국산 카린+국산 꿀로 만든 마시는 허니 목캔디 200g",
+        keys: ["목캔디", "허니", "はちみつのど飴", "飲む"] },
+      { id: "111", name: "파미치키 흑트러플맛", store: "FamilyMart", img: "images/famima-famichiki-truffle.png", price: 249, tag: "신상·콜라보",
+        desc: "크리스마스 한정. 이탈리아산 흑트러플 파우더 입힌 프리미엄 파미치키, 268엔",
+        keys: ["파미치키", "트러플", "ファミチキ", "黒トリュフ"] }
     ].map(p => Object.assign({}, p));
 
     // ---- 상태 ----
@@ -2481,7 +2537,7 @@
     // ---- 배지 필터 칩바 ----
     // 상품 배지는 크게 4종으로 통합 — 칩바는 '전체' + 4개
     const BADGES = [
-      { name: "내 픽", cls: "tag-pick", color: "#e64980" },
+      { name: "먹어본 추천템", cls: "tag-pick", color: "#e64980" },
       { name: "판매량·인기 1위", cls: "tag-rank", color: "#e8a300" },
       { name: "신상·콜라보", cls: "tag-new", color: "#12b886" },
       { name: "SNS·커뮤추천", cls: "tag-sns", color: "#3b5bdb" }
@@ -2489,10 +2545,11 @@
 
     // 옛 배지 이름(한·일 커뮤추천, 쓰레드·트위터추천, 판매량1위, 인기 1위, 12월 신상, 한정 콜라보, 품절대란, 45주년 한정 …)과
     // 이미 저장된 localStorage 값도 통합 배지 4종으로 읽는다. '스테디'와 직접 추가한 상품은 배지 없이 둔다.
+    // 옛 이름 '내 픽'은 '먹어본 추천템'으로 읽어, 기기에 남아 있는 저장값도 그대로 이어지게 한다.
     function badgeName(tag) {
       const t = String(tag || "");
       if (!t) return "";
-      if (t === "내 픽") return "내 픽";
+      if (t === "먹어본 추천템" || t === "내 픽") return "먹어본 추천템";
       if (t.indexOf("커뮤") >= 0 || t.indexOf("쓰레드") >= 0 || t.indexOf("트위터") >= 0) return "SNS·커뮤추천";
       if (t.indexOf("판매량") >= 0 || t.indexOf("인기") >= 0 || t.indexOf("품절") >= 0) return "판매량·인기 1위";
       if (t.indexOf("신상") >= 0 || t.indexOf("콜라보") >= 0 || t.indexOf("한정") >= 0) return "신상·콜라보";
