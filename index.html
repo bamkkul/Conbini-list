@@ -1775,7 +1775,7 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 110종 카탈로그 (2026-12-08 기준 세후 가격) — 12/8 신상 12종 추가
+    // 122종 카탈로그 (2026-12-09 기준 세후 가격) — 12/9 신상·화제 12종 추가
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2129,7 +2129,45 @@
         keys: ["목캔디", "허니", "はちみつのど飴", "飲む"] },
       { id: "111", name: "파미치키 흑트러플맛", store: "FamilyMart", img: "images/famima-famichiki-truffle.png", price: 249, tag: "신상·콜라보",
         desc: "크리스마스 한정. 이탈리아산 흑트러플 파우더 입힌 프리미엄 파미치키, 268엔",
-        keys: ["파미치키", "트러플", "ファミチキ", "黒トリュフ"] }
+        keys: ["파미치키", "트러플", "ファミチキ", "黒トリュフ"] },
+
+      /* ── 2026-12-09 추가: 12/9 신상 3종 + 12/8 화제템 9종 (총 122종) ── */
+      { id: "112", name: "코쿠미 비프시츄 롤", store: "7-ELEVEN", img: "images/seven-beef-stew-roll.png", price: 356, tag: "신상·콜라보",
+        desc: "12/9 신작. 진한 비프시츄에 감자·소고기·치즈 2종 올려 구운 롤빵. 데워 먹으면 더 진해요",
+        keys: ["비프시츄", "ビーフシチュー", "赤ワイン", "ロール"] },
+      { id: "113", name: "브리토 타코스미트 살사치즈", store: "7-ELEVEN", img: "images/seven-taco-burrito.png", price: 311, tag: "신상·콜라보",
+        desc: "12/9 신작. 매콤 타코스미트+살사소스+치즈를 밀어 넣은 브리토, 전국 판매",
+        keys: ["브리토", "타코스", "ブリトー", "タコス"] },
+      { id: "114", name: "후르츠 믹스 샌드", store: "7-ELEVEN", img: "images/seven-fruit-mix-sand.png", price: 419, tag: "신상·콜라보",
+        desc: "12/9 신작. 황도·백도·귤·파인애플 4종 과육 가득, 디저트로도 먹는 과일 샌드",
+        keys: ["후르츠 샌드", "과일 샌드", "フルーツミックスサンド", "フルーツサンド"] },
+      { id: "115", name: "BE:FIRST 코쿠미 미소 아부라소바", store: "FamilyMart", img: "images/famima-miso-aburasoba.png", price: 646, tag: "신상·콜라보",
+        desc: "BE:FIRST SHUNTO 감수. 2종 미소+돈코츠 타레에 마늘·고명 가득, 후기 갈린 진한 맛",
+        keys: ["미소 아부라소바", "아부라소바", "味噌油そば", "BE:FIRST"] },
+      { id: "116", name: "극지 흑돈만 코가시조유", store: "FamilyMart", img: "images/famima-kurobutaman-kogashi-shoyu.png", price: 250, tag: "신상·콜라보",
+        desc: "국산 흑돈 100% 만두에 고가시 간장소스 넣은 3중 구조. 겨울 한정, 12/8 발매",
+        keys: ["흑돈만", "쿠로부타만", "黒豚まん", "焦がし醤油"] },
+      { id: "117", name: "모리나가 W치즈케이크 아이스", store: "FamilyMart", img: "images/famima-w-cheesecake-ice.png", price: 330, tag: "신상·콜라보",
+        desc: "구운 치즈케이크+레어 치즈케이크 2층에 쿠키크런치. 패미마 한정·수량한정",
+        keys: ["치즈케이크 아이스", "Wチーズケーキ", "森永"] },
+      { id: "118", name: "클램차우더 스프 파스타", store: "FamilyMart", img: "images/famima-clam-chowder-pasta.png", price: 550, tag: "신상·콜라보",
+        desc: "바지락 진하게 우린 클램차우더에 파스타를 말아 넣은 겨울 컵 파스타",
+        keys: ["클램차우더", "스프 파스타", "クラムチャウダー", "スープパスタ"] },
+      { id: "119", name: "칼비 포테토칩 밀도 하니머스터드맛", store: "FamilyMart", img: "images/famima-honey-mustard-chips.png", price: 198, tag: "신상·콜라보",
+        desc: "꿀 단맛에 머스터드 알싸함이 겹치는 진한 시즈닝 감자칩. 수량한정, 198엔",
+        keys: ["허니머스터드", "감자칩", "ハニーマスタード", "カルビー"] },
+      { id: "120", name: "배덕 메이플&버터&밀크", store: "LAWSON", img: "images/lawson-haitoku-maple-milk.png", price: 238, tag: "SNS·커뮤추천",
+        desc: "메이플·버터·밀크를 한 컵에 담은 180ml. 로손 X 캠페인에 '마시고 싶다' 반응 폭발",
+        keys: ["메이플 버터 밀크", "메이플", "背徳のメープル", "メープル"] },
+      { id: "121", name: "폭지 배덕 유소바", store: "LAWSON", img: "images/lawson-haitoku-aburasoba.png", price: 324, tag: "SNS·커뮤추천",
+        desc: "기름을 더 때려 넣은 790kcal 컵 유소바. '부부카'보다 등지방 많다는 로손 한정",
+        keys: ["배덕 유소바", "유소바", "油そば", "爆脂", "明星"] },
+      { id: "122", name: "감자칩 금단의 갈릭버터맛", store: "LAWSON", img: "images/lawson-garlic-butter-chips.png", price: 214, tag: "SNS·커뮤추천",
+        desc: "로손 한정. 갈릭·버터를 진하게 배어들게 한 감자칩 47g, 214엔",
+        keys: ["갈릭버터", "ガーリックバター", "山芳"] },
+      { id: "123", name: "베이컨 치즈 리스 에피", store: "LAWSON", img: "images/lawson-wreath-epi.png", price: 214, tag: "신상·콜라보",
+        desc: "크리스마스 리스 모양으로 꽈배기처럼 꼰 에피. 베이컨·치즈가 사이사이, 12/8 발매",
+        keys: ["리스 에피", "에피", "リースエピ", "エピ"] }
     ].map(p => Object.assign({}, p));
 
     // ---- 상태 ----
