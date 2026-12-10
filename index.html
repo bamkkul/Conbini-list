@@ -1775,7 +1775,7 @@
       { id: "공통", label: "공통", logo: null }
     ];
 
-    // 122종 카탈로그 (2026-12-09 기준 세후 가격) — 12/9 신상·화제 12종 추가
+    // 127종 카탈로그 (2026-12-11 기준 세후 가격) — 12/10~11 시점 화제·미반영 5종 추가
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2167,7 +2167,24 @@
         keys: ["갈릭버터", "ガーリックバター", "山芳"] },
       { id: "123", name: "베이컨 치즈 리스 에피", store: "LAWSON", img: "images/lawson-wreath-epi.png", price: 214, tag: "신상·콜라보",
         desc: "크리스마스 리스 모양으로 꽈배기처럼 꼰 에피. 베이컨·치즈가 사이사이, 12/8 발매",
-        keys: ["리스 에피", "에피", "リースエピ", "エピ"] }
+        keys: ["리스 에피", "에피", "リースエピ", "エピ"] },
+
+      /* ── 2026-12-11 추가: 12/8 발매·12/10까지 화제 이어진 미반영 5종 (총 127종) ── */
+      { id: "124", name: "마카롱 아이스 화이트초코", store: "7-ELEVEN", img: "images/seven-macaron-ice-white-choco.png", price: 321, tag: "SNS·커뮤추천",
+        desc: "마카롱 아이스 시리즈 첫 화이트초코. 화이트 생초코소스 넣은 아이스를 마카롱으로 샌드, 12/8 발매",
+        keys: ["마카롱 아이스", "마카롱아이스", "マカロンアイス", "ホワイトチョコ"] },
+      { id: "125", name: "세븐프리미엄 피스타치오 초코프레첼", store: "7-ELEVEN", img: "images/seven-pistachio-choco-pretzel.png", price: 300, tag: "신상·콜라보",
+        desc: "쇼콜라티에 츠치야 코지 감수. 짭짤한 프레첼에 진한 피스타치오 초콜릿을 입힌 12/8 신작",
+        keys: ["초코 프레첼", "프레첼", "ピスタチオ", "プレッツェル"] },
+      { id: "126", name: "이카타코 오코노미 스틱", store: "LAWSON", img: "images/lawson-ika-tako-okonomi-stick.png", price: 225, tag: "SNS·커뮤추천",
+        desc: "홍생강·가쓰오부시·아오사 들어간 해산물 오코노미야키맛 어묵 스틱. 57kcal라 안주로 인기",
+        keys: ["오코노미 스틱", "이카타코", "いかたこ", "お好みスティック"] },
+      { id: "127", name: "증량 라멘소 콘도르 돼지라멘", store: "FamilyMart", img: "images/famima-extra-ton-ramen.png", price: 698, tag: "신상·콜라보",
+        desc: "라멘소 역사를 새기다 감수. 차슈 1.5배 증량 한정판, 1,118kcal 궁극의 돼지 라멘",
+        keys: ["돼지라멘", "豚ラーメン", "ラーメン荘", "増量"] },
+      { id: "128", name: "가리가리군 리치 초코초코초코칩", store: "공통", img: "images/garigari-rich-choco-choco-chocochip.png", price: 194, tag: "SNS·커뮤추천",
+        desc: "리치 20주년 마지막, 3년 만 부활. 초코칩 200% 증량해 한입마다 초코가 씹히는 맛",
+        keys: ["가리가리군", "가리가리", "ガリガリ君", "チョコチョコ"] }
     ].map(p => Object.assign({}, p));
 
     // ---- 상태 ----
