@@ -3592,7 +3592,7 @@
         if (!list.length) continue;
         const logoOrName = store.logo
           ? `<img src="${store.logo}" alt="${store.label}" />`
-          : `<span class="cs-name">${store.id === "OMIYAGE" ? "🎁 오미야게" : "공통"}</span>`;
+          : `<span class="cs-name">${store.id === "OMIYAGE" ? "✈️ 오미야게" : "공통"}</span>`;
         const storeQty = list.reduce((s, i) => s + i.qty, 0);
         html += `<div class="cart-store">${logoOrName}<span class="cs-count">${storeQty}개</span></div>`;
         html += list.map(i => `
