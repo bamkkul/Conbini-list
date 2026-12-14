@@ -1708,11 +1708,14 @@
       border-radius: 18px 18px 0 0;
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
       transform: translateY(102%);
-      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+      visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.24s;
       overflow: hidden;
     }
     .detail.show {
       transform: translateY(0);
+      visibility: visible;
+      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0s;
     }
     body.detail-open {
       overflow: hidden;
@@ -1976,7 +1979,7 @@
   </div>
 
   <div class="detail-backdrop" id="detailBackdrop" onclick="closeDetail()"></div>
-  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="상품 상세">
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-hidden="true" aria-label="상품 상세">
     <div class="detail-head">
       <b id="detailTitle">상품 정보</b>
       <button class="detail-x" onclick="closeDetail()" aria-label="닫기">✕</button>
@@ -3292,6 +3295,7 @@
       renderDetail();
       document.getElementById("detailBackdrop").classList.add("show");
       document.getElementById("detail").classList.add("show");
+      document.getElementById("detail").setAttribute("aria-hidden", "false");
       document.body.classList.add("detail-open");
     }
 
@@ -3299,6 +3303,7 @@
       detailId = null;
       document.getElementById("detailBackdrop").classList.remove("show");
       document.getElementById("detail").classList.remove("show");
+      document.getElementById("detail").setAttribute("aria-hidden", "true");
       document.body.classList.remove("detail-open");
     }
 
