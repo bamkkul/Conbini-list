@@ -513,6 +513,11 @@
       color: #fff;
       background: #3b5bdb;
     }
+    /* 오미야게 추천템 — 퍼플 */
+    .tag-omiyage {
+      color: #fff;
+      background: linear-gradient(135deg, #845ef7 0%, #6741d9 100%);
+    }
 
     /* ── 3열 카드 그리드 (B마트형) ── */
     .grid3 {
@@ -766,9 +771,11 @@
     }
 
     /* 구매 완료 상태 */
-    .card.purchased .thumb,
+    .card.purchased .thumb img,
+    .card.purchased .thumb .no-img,
     .card.purchased .card-name,
-    .row.purchased .row-thumb,
+    .row.purchased .row-thumb img,
+    .row.purchased .row-thumb .no-img,
     .row.purchased .row-info {
       opacity: 0.4;
     }
@@ -795,6 +802,41 @@
     }
     .card.purchased .qty-chip,
     .row.purchased .qty-chip {
+      display: none;
+    }
+
+    /* 구매완료 체크 — 사진 위 작은 버튼(사진 클릭은 상세 모달) */
+    .check-toggle {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      z-index: 4;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1.5px solid #d3dae2;
+      background: rgba(255, 255, 255, 0.94);
+      color: #b6bfc9;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: all 0.15s;
+    }
+    .check-toggle.on {
+      background: #2b8a3e;
+      border-color: #2b8a3e;
+      color: #fff;
+    }
+    .check-toggle:active {
+      transform: scale(0.9);
+    }
+    .app.edit-mode .check-toggle {
       display: none;
     }
 
@@ -1636,6 +1678,216 @@
       cursor: pointer;
       font-family: inherit;
     }
+
+    /* ── 상품 상세 모달 (사진 확대 + 맛 평가·묘사) ── */
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 22, 25, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+    }
+    .detail-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .detail {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 61;
+      max-width: 480px;
+      margin: 0 auto;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+      transform: translateY(102%);
+      transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+      overflow: hidden;
+    }
+    .detail.show {
+      transform: translateY(0);
+    }
+    body.detail-open {
+      overflow: hidden;
+    }
+    .detail-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 14px 11px;
+      border-bottom: 1px solid var(--line);
+    }
+    .detail-head b {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #1a1d20;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .detail-x {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: #f1f3f5;
+      color: #495057;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+    .detail-body {
+      overflow-y: auto;
+      padding: 14px 16px 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .detail-photo {
+      width: 100%;
+      height: 260px;
+      border-radius: 14px;
+      background: #f7f8fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .detail-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .detail-noimg {
+      color: var(--gray);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .detail-metaline {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .detail-store {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #495057;
+      background: #f1f3f5;
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    .detail-name {
+      margin-top: 8px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      line-height: 1.3;
+      color: #141618;
+      word-break: keep-all;
+    }
+    .detail-price {
+      margin-top: 7px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .detail-price b {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #1a1d20;
+    }
+    .detail-won {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gray);
+    }
+    .detail-desc {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 11px;
+      background: #f8f9fb;
+      border: 1px solid #eef0f3;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #495057;
+      letter-spacing: -0.35px;
+      word-break: keep-all;
+    }
+    .detail-qty {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    .detail-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .detail-add {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .detail-add:active {
+      transform: scale(0.98);
+    }
+    .detail-buy {
+      flex: 0 0 auto;
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid #cfd8e3;
+      border-radius: 12px;
+      background: #fff;
+      color: #495057;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .detail-buy.on {
+      border-color: #2b8a3e;
+      background: #ebfbee;
+      color: #2b8a3e;
+    }
+    .detail-close-btn {
+      margin-top: 10px;
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 12px;
+      background: #f1f3f5;
+      color: #495057;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
   </style>
 </head>
 <body>
@@ -1723,6 +1975,15 @@
     <button class="zoom-close" onclick="closeZoom()">닫기</button>
   </div>
 
+  <div class="detail-backdrop" id="detailBackdrop" onclick="closeDetail()"></div>
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="상품 상세">
+    <div class="detail-head">
+      <b id="detailTitle">상품 정보</b>
+      <button class="detail-x" onclick="closeDetail()" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <div class="rate-backdrop" id="rateBackdrop" onclick="closeRate()"></div>
@@ -1772,10 +2033,11 @@
       { id: "LAWSON", label: "LAWSON", logo: "images/logo-lawson.svg" },
       { id: "7-ELEVEN", label: "7-ELEVEN", logo: "images/logo-seven.svg" },
       { id: "FamilyMart", label: "FamilyMart", logo: "images/logo-famima.svg" },
-      { id: "공통", label: "공통", logo: null }
+      { id: "공통", label: "공통", logo: null, tabText: "공통", headerText: "공통" },
+      { id: "OMIYAGE", label: "오미야게", logo: null, tabText: "🎁 오미야게", headerText: "🎁 오미야게 추천템" }
     ];
 
-    // 131종 카탈로그 (2026-12-13 기준 세후 가격) — 12/11~13 시점 화제·미반영 4종 추가
+    // 144종 카탈로그 (2026-12-14 기준 세후 가격) — 12/14 신규 발매 5종 + 오미야게 추천템 8종
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2198,7 +2460,50 @@
         keys: ["마늘 볶음밥", "볶음밥", "にんにくマシマシ炒飯", "チャーハン"] },
       { id: "132", name: "5종 치즈 진한 치즈 도리아", store: "FamilyMart", img: "images/famima-five-cheese-doria.png", price: 538, tag: "SNS·커뮤추천",
         desc: "고다·모차렐라·스테펜·체다·파르메산 5종 치즈를 노른자와 함께 구운 도리아. 진한 치즈 맛으로 후기 몰린 한 끼템",
-        keys: ["치즈 도리아", "도리아", "5種チーズ", "チーズドリア"] }
+        keys: ["치즈 도리아", "도리아", "5種チーズ", "チーズドリア"] },
+
+      /* ── 2026-12-14 추가: 12/14(월) 신규 발매 5종 — 12/13(토)은 신규 식품 0건이었다 (총 136종) ── */
+      { id: "133", name: "포테토칩 콘소메펀치 365%", store: "공통", img: "images/calbee-consomme-punch-365.png", price: 289, tag: "신상·콜라보",
+        desc: "컨소메 풍미를 365%로 끌어올린 82g·449kcal. 컴비니 전용 수량한정, 12/14 발매 당일 '맛 진하다' 후기 폭발",
+        keys: ["콘소메펀치", "콘소메", "365", "コンソメパンチ"] },
+      { id: "134", name: "포테토칩 시아와세버터 365%", store: "공통", img: "images/calbee-shiawase-butter-365.png", price: 289, tag: "신상·콜라보",
+        desc: "버터 배합 365% 증량판. 버터·꿀·파슬리·마스카르포네 4가지 맛이 더 진해진 82g·452kcal",
+        keys: ["시아와세 버터", "행복버터", "しあわせバタ", "365"] },
+      { id: "135", name: "컵누들 도미노피자 칠리토마토", store: "공통", img: "images/cupnoodle-domino-pizza-chilitomato.png", price: 267, tag: "신상·콜라보",
+        desc: "도미노 '델럭스' 맛 재현. 구운 치즈 향 칠리토마토 스프에 이탈리안 소시지풍 미트를 넣은 81g·390kcal, 뚜껑 안쪽 피자 1,000엔 할인 쿠폰 추첨",
+        keys: ["도미노", "칠리토마토", "チリトマト", "ドミノ・ピザ"] },
+      { id: "136", name: "타라미 겨울 소냐에 꿀레몬 젤리", store: "7-ELEVEN", img: "images/tarami-fuyu-no-sonyae-jelly.png", price: 232, tag: "신상·콜라보",
+        desc: "겨울 한정 고양이 캐릭터 '소냐에' 콜라보 젤리. 꿀레몬맛 152kcal에 비타민C 하루 권장량 1/8",
+        keys: ["타라미", "소냐에", "ゼリー", "冬のそにゃえ", "たらみ"] },
+      { id: "137", name: "세븐프리미엄골드 金의 생초콜릿", store: "7-ELEVEN", img: "images/seven-gold-nama-choco.png", price: 537, tag: "신상·콜라보",
+        desc: "파티스리 '테오브로마' 츠치야 코지 셰프 감수. 프루티한 카카오 향과 부드러운 입안 녹음, 12/14 전국 발매",
+        keys: ["생초콜릿", "금의 생초콜릿", "生チョコレート", "金の生チョコ"] },
+
+      /* ── 2026-12-14 추가: 오미야게(선물용) 추천템 8종 — 공식 가격 기준 (총 144종) ── */
+      { id: "138", name: "시로이 코이비토 12매", store: "OMIYAGE", img: "images/omiya-shiroi-koibito.png", price: 1144, tag: "오미야게 추천템",
+        desc: "홋카이도 대표 오미야게. 전용 블렌드 초콜릿을 산뜻한 랑그드샤로 샌드한 12매입 · 삿포로·신치토세공항·돈키호테",
+        keys: ["시로이 코이비토", "하얀연인", "白い恋人", "石屋製菓"] },
+      { id: "139", name: "루타오 도블 프롬아주", store: "OMIYAGE", img: "images/omiya-letao-double-fromage.png", price: 2376, tag: "오미야게 추천템",
+        desc: "오타루 치즈케이크. 베이크드+레어 2층이 입안에서 하나로 녹는 지름 12cm · 냉동 판매라 해동 뒤 48시간 안에 먹어야 해 마지막 날 선물용",
+        keys: ["루타오", "도블 프롬아주", "ドゥーブルフロマージュ", "ルタオ"] },
+      { id: "140", name: "하토 사브레 8매", store: "OMIYAGE", img: "images/omiya-hato-sable.png", price: 1220, tag: "오미야게 추천템",
+        desc: "가마쿠라 명물 비둘기 모양 버터 사브레 8매입. 유통기한 약 30일이라 오미야게로 가장 안전한 축 · 가마쿠라·도쿄역·하네다",
+        keys: ["하토 사브레", "비둘기 사브레", "鳩サブレー", "豊島屋"] },
+      { id: "141", name: "도쿄바나나 35주년 더블 바나나 8개", store: "OMIYAGE", img: "images/omiya-tokyo-banana.png", price: 1404, tag: "오미야게 추천템",
+        desc: "35주년 한정 2층 버전. 바나나 카스타드에 톡톡 터지는 바나나 콩피튀르를 더한 8개입 · 하네다공항·도쿄역",
+        keys: ["도쿄바나나", "도쿄 바나나", "東京ばな奈", "ダブルバナナ"] },
+      { id: "142", name: "하기노츠키 6개", store: "OMIYAGE", img: "images/omiya-hagi-no-tsuki.png", price: 1590, tag: "오미야게 추천템",
+        desc: "센다이 명물. 카스테라로 감싼 듬뿍 커스터드 크림 6개입, 유통기한 14일 · 센다이역·센다이공항",
+        keys: ["하기노츠키", "萩の月", "菓匠三全"] },
+      { id: "143", name: "마마도오루 10개", store: "OMIYAGE", img: "images/omiya-mamadoru.png", price: 1500, tag: "오미야게 추천템",
+        desc: "후쿠시마 명물. 버터 반죽에 밀크맛 앙금을 넣은 10개입, 하나에 135엔꼴 · 도쿄역·후쿠시마",
+        keys: ["마마도오루", "ままどおる", "三万石"] },
+      { id: "144", name: "멘베이 16봉", store: "OMIYAGE", img: "images/omiya-menbei.png", price: 1600, tag: "오미야게 추천템",
+        desc: "후쿠오카 명물 명란 센베이. 2매×16봉, 매콤짭짤해 술안주로도 인기 · 하카타역·후쿠오카공항·돈키호테",
+        keys: ["멘베이", "めんべい", "福太郎"] },
+      { id: "145", name: "모미지 만주 8개", store: "OMIYAGE", img: "images/omiya-momiji-manju.png", price: 1320, tag: "오미야게 추천템",
+        desc: "히로시마 명물 단풍잎 만주. 홋카이도산 팥 앙금을 카스테라 반죽으로 구운 8개입, 유통기한 20일 · 히로시마역·미야지마",
+        keys: ["모미지 만주", "もみじ饅頭", "にしき堂"] }
     ].map(p => Object.assign({}, p));
 
     // ---- 상태 ----
@@ -2595,7 +2900,7 @@
         const count = t.id === "전체" ? items.length : items.filter(i => i.store === t.id).length;
         const inner = t.logo
           ? `<img src="${t.logo}" alt="${t.label}" />`
-          : `<span class="tab-text">${t.id === "전체" ? "전체" : "공통"}</span>`;
+          : `<span class="tab-text">${t.tabText || (t.id === "전체" ? "전체" : "공통")}</span>`;
         return `<button class="tab ${tab === t.id ? "active" : ""}" onclick="setTab('${t.id}')" aria-label="${t.label} ${count}개">${inner}</button>`;
       }).join("");
     }
@@ -2606,7 +2911,8 @@
       { name: "먹어본 추천템", cls: "tag-pick", color: "#e64980" },
       { name: "판매량·인기 1위", cls: "tag-rank", color: "#e8a300" },
       { name: "신상·콜라보", cls: "tag-new", color: "#12b886" },
-      { name: "SNS·커뮤추천", cls: "tag-sns", color: "#3b5bdb" }
+      { name: "SNS·커뮤추천", cls: "tag-sns", color: "#3b5bdb" },
+      { name: "오미야게 추천템", cls: "tag-omiyage", color: "#7048e8", chip: "🎁 오미야게" }
     ];
 
     // 옛 배지 이름(한·일 커뮤추천, 쓰레드·트위터추천, 판매량1위, 인기 1위, 12월 신상, 한정 콜라보, 품절대란, 45주년 한정 …)과
@@ -2616,6 +2922,7 @@
       const t = String(tag || "");
       if (!t) return "";
       if (t === "먹어본 추천템" || t === "내 픽") return "먹어본 추천템";
+      if (t.indexOf("오미야게") >= 0) return "오미야게 추천템";
       if (t.indexOf("커뮤") >= 0 || t.indexOf("쓰레드") >= 0 || t.indexOf("트위터") >= 0) return "SNS·커뮤추천";
       if (t.indexOf("판매량") >= 0 || t.indexOf("인기") >= 0 || t.indexOf("품절") >= 0) return "판매량·인기 1위";
       if (t.indexOf("신상") >= 0 || t.indexOf("콜라보") >= 0 || t.indexOf("한정") >= 0) return "신상·콜라보";
@@ -2629,7 +2936,7 @@
     function renderBadgeFilter() {
       const parts = ['<button class="fchip active" data-tag=""><span class="fchip-label">전체</span><span class="n">0</span></button>'];
       for (const b of BADGES) {
-        parts.push(`<button class="fchip" data-tag="${b.name}"><span class="dot" style="background:${b.color}"></span><span class="fchip-label">${b.name}</span><span class="n">0</span></button>`);
+        parts.push(`<button class="fchip" data-tag="${b.name}"><span class="dot" style="background:${b.color}"></span><span class="fchip-label">${b.chip || b.name}</span><span class="n">0</span></button>`);
       }
       document.getElementById("filterBar").innerHTML = parts.join("");
     }
@@ -2757,7 +3064,7 @@
     function storeHeader(store, list) {
       const logoHtml = store.logo
         ? `<img class="store-logo-img ${store.id === "7-ELEVEN" ? "store-logo-solo" : ""}" src="${store.logo}" alt="${store.label}" />`
-        : `<div class="logo-common">공통</div>`;
+        : `<div class="logo-common">${store.headerText || "공통"}</div>`;
       return `<div class="store-header">${logoHtml}<span class="store-count">${list.length}</span></div>`;
     }
 
@@ -2767,9 +3074,9 @@
         : `<div class="no-img"><span class="cam">📷</span><span>사진 넣기</span></div>`;
       return `
         <div class="${cls}" onclick="handleThumbClick(event, '${item.id}')">
-          <span class="check-badge">✓</span>
           ${item.qty > 0 ? `<span class="qty-chip">${item.qty}</span>` : ""}
           ${img}
+          <span class="check-toggle ${item.purchased ? "on" : ""}" onclick="buyToggle(event, '${item.id}')" role="button" tabindex="0" aria-label="${item.name} 구매 완료 체크">✓</span>
         </div>`;
     }
 
@@ -2783,7 +3090,7 @@
       const added = item.qty > 0;
       const label = added ? (item.qty > 1 ? item.qty : "✓") : "+";
       return `
-        <div class="card ${item.purchased ? "purchased" : ""}" onclick="togglePurchased('${item.id}')">
+        <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
           ${badgeHtml(item.tag)}
           ${thumbHtml(item, "thumb")}
@@ -2800,7 +3107,7 @@
     function listRow(item) {
       const added = item.qty > 0;
       return `
-        <div class="row ${item.purchased ? "purchased" : ""}" onclick="togglePurchased('${item.id}')">
+        <div class="row ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
           ${thumbHtml(item, "row-thumb")}
           <div class="row-info">
@@ -2950,9 +3257,97 @@
     }
 
     function handleThumbClick(e, id) {
-      if (!editMode) return;
+      if (editMode) {
+        e.stopPropagation();
+        pendingImageItemId = id;
+        document.getElementById("imgPicker").click();
+        return;
+      }
+      // 사진을 누르면 구매완료 토글 대신 크게 보는 상세 모달을 연다
       e.stopPropagation();
-      pendingImageItemId = id;
+      openDetail(id);
+    }
+
+    // 카드·행 본문 클릭 → 상세 모달 (버튼·셀렉트는 각자 동작)
+    function cardClick(e, id) {
+      if (editMode) return;
+      if (e.target.closest("button, select, .check-toggle, .del-btn, .add-circle, .add-pill, .move-select")) return;
+      openDetail(id);
+    }
+
+    // 사진 위 작은 체크 버튼 → 구매완료 토글
+    function buyToggle(e, id) {
+      e.stopPropagation();
+      if (editMode) return;
+      togglePurchased(id);
+    }
+
+    // ---- 상품 상세 모달 ----
+    let detailId = null;
+
+    function openDetail(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      detailId = id;
+      renderDetail();
+      document.getElementById("detailBackdrop").classList.add("show");
+      document.getElementById("detail").classList.add("show");
+      document.body.classList.add("detail-open");
+    }
+
+    function closeDetail() {
+      detailId = null;
+      document.getElementById("detailBackdrop").classList.remove("show");
+      document.getElementById("detail").classList.remove("show");
+      document.body.classList.remove("detail-open");
+    }
+
+    function renderDetail() {
+      const item = items.find(i => i.id === detailId);
+      if (!item) { closeDetail(); return; }
+      const store = STORES.find(s => s.id === item.store);
+      const storeName = store
+        ? (store.id === "OMIYAGE" ? "🎁 오미야게" : store.label)
+        : item.store;
+      document.getElementById("detailTitle").textContent = item.name;
+      const img = item.img
+        ? `<img src="${item.img}" alt="${item.name}" />`
+        : `<div class="detail-noimg">📷 사진 없음</div>`;
+      const won = item.price
+        ? `<span class="detail-won">약 ${wonRounded(item.price).toLocaleString("ko-KR")}원</span>`
+        : "";
+      const addLabel = item.qty > 0 ? "🛒 한 개 더 담기" : "🛒 장바구니 담기";
+      document.getElementById("detailBody").innerHTML = `
+        <div class="detail-photo" onclick="detailPickImage(event)">${img}</div>
+        <div class="detail-metaline"><span class="detail-store">${storeName}</span>${badgeHtml(item.tag)}</div>
+        <div class="detail-name">${item.name}</div>
+        <div class="detail-price"><b>${item.price ? yen(item.price) : "가격 미정"}</b>${won}</div>
+        ${item.desc ? `<div class="detail-desc">${item.desc}</div>` : ""}
+        ${item.qty > 0 ? `<div class="detail-qty">장바구니에 ${item.qty}개 담겨 있어요</div>` : ""}
+        <div class="detail-actions">
+          <button class="detail-add" onclick="detailAdd()">${addLabel}</button>
+          <button class="detail-buy ${item.purchased ? "on" : ""}" onclick="detailToggleBought()">${item.purchased ? "✓ 구매완료 해제" : "✓ 구매완료"}</button>
+        </div>
+        <button class="detail-close-btn" onclick="closeDetail()">닫기</button>`;
+    }
+
+    function detailAdd() {
+      if (!detailId) return;
+      addToCart(detailId);
+      renderDetail();
+    }
+
+    function detailToggleBought() {
+      if (!detailId) return;
+      togglePurchased(detailId);
+      renderDetail();
+    }
+
+    // 편집 모드에서 사진을 눌러 내 사진으로 바꾸기
+    function detailPickImage(e) {
+      if (!editMode || !detailId) return;
+      e.stopPropagation();
+      pendingImageItemId = detailId;
       document.getElementById("imgPicker").click();
     }
 
@@ -3131,7 +3526,7 @@
         if (!list.length) continue;
         const logoOrName = store.logo
           ? `<img src="${store.logo}" alt="${store.label}" />`
-          : `<span class="cs-name">공통</span>`;
+          : `<span class="cs-name">${store.id === "OMIYAGE" ? "🎁 오미야게" : "공통"}</span>`;
         const storeQty = list.reduce((s, i) => s + i.qty, 0);
         html += `<div class="cart-store">${logoOrName}<span class="cs-count">${storeQty}개</span></div>`;
         html += list.map(i => `
@@ -3167,7 +3562,7 @@
     });
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeZoom();
+      if (e.key === "Escape") { closeDetail(); closeZoom(); }
     });
 
     // 쇼핑 리스트 ⇄ 일본어 회화: 손가락으로 옆 화면 넘기기
@@ -3186,7 +3581,7 @@
       const dt = Date.now() - swipeT;
       swipeX = 0;
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
-      if (e.target.closest && e.target.closest(".store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, input, select")) return;
+      if (e.target.closest && e.target.closest(".store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
       if (dx < 0 && screen === "shop") setScreen("phrase");
       else if (dx > 0 && screen === "phrase") setScreen("shop");
