@@ -1366,7 +1366,7 @@
       display: flex;
     }
 
-    /* ── 화면 전환 (쇼핑 리스트 | 일본어 회화) ── */
+    /* ── 화면 전환 (상품 | 오미야게 | 일본어 회화) ── */
     .screen-switch {
       display: flex;
       gap: 3px;
@@ -1380,10 +1380,10 @@
       border: none;
       background: transparent;
       border-radius: 9px;
-      padding: 7px 4px;
-      font-size: 12px;
+      padding: 7px 2px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.45px;
       color: #6b7684;
       cursor: pointer;
       transition: all 0.15s;
@@ -1897,7 +1897,8 @@
   <div class="app" id="app">
     <div class="topbar" id="topbar">
       <div class="screen-switch" id="screenSwitch" role="tablist" aria-label="화면 전환">
-        <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛒 쇼핑 리스트</button>
+        <button class="active" data-screen="shop" onclick="setScreen('shop')" role="tab">🛍️ 상품</button>
+        <button data-screen="omiyage" onclick="setScreen('omiyage')" role="tab">✈️ 오미야게</button>
         <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
       </div>
       <div class="topbar-head">
@@ -2032,15 +2033,18 @@
     const LEGACY_KEYS = ["conbini_items_v3", "conbini_items_v2", "conbini_items_v1"];
     const DELETED_KEY = "conbini_deleted_v1";   // 사용자가 지운 카탈로그 id (되살아나지 않게)
 
+    // 상품 화면의 편의점 탭 — 지역·공항 오미야게(OMIYAGE)는 별도 화면으로 빠졌다
     const STORES = [
       { id: "LAWSON", label: "LAWSON", logo: "images/logo-lawson.svg" },
       { id: "7-ELEVEN", label: "7-ELEVEN", logo: "images/logo-seven.svg" },
       { id: "FamilyMart", label: "FamilyMart", logo: "images/logo-famima.svg" },
-      { id: "공통", label: "공통", logo: null, tabText: "공통", headerText: "공통" },
-      { id: "OMIYAGE", label: "오미야게", logo: null, tabText: "🎁 오미야게", headerText: "🎁 오미야게 추천템" }
+      { id: "공통", label: "공통", logo: null, tabText: "공통", headerText: "공통" }
     ];
 
-    // 144종 카탈로그 (2026-12-14 기준 세후 가격) — 12/14 신규 발매 5종 + 오미야게 추천템 8종
+    // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
+    const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
+
+    // 144종 카탈로그 (2026-12-14 기준 세후 가격) — 12/14 신규 5종 + 편의점 오미야게 8종
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2103,9 +2107,9 @@
         keys: ["야키푸린", "푸린", "焼プリンアイス"] },
 
       /* ── 7-ELEVEN 24 ── */
-      { id: "8", name: "슈가버터샌드트리", store: "7-ELEVEN", img: "images/sugarbutter.jpg", price: 289, tag: "스테디",
-        desc: "은의부도 콜라보. 파삭한 시리얼 비스킷에 밀크초코, 3개입",
-        keys: ["슈가버터", "シュガーバター"] },
+      { id: "8", name: "슈가버터의 나무 샌드", store: "7-ELEVEN", img: "images/sugarbutter.jpg", price: 300, tag: "오미야게 추천템",
+        desc: "편의점 오미야게의 대표주자. 은의부도와 공동개발한 7종 시리얼 생지를 슈가버터로 구워 밀키 초콜릿을 샌드한 3개입 · 전국 세븐일레븐",
+        keys: ["슈가버터", "슈가버터의 나무", "슈가버터샌드트리", "シュガーバター"] },
       { id: "9", name: "미니 카마쿠라", store: "7-ELEVEN", img: "images/kamakura.png", price: 518, tag: "신상·콜라보",
         desc: "크리스마스 케이크를 한 입 사이즈로. 바바로아+딸기+생크림",
         keys: ["카마쿠라", "かまくら"] },
@@ -2482,7 +2486,35 @@
         desc: "파티스리 '테오브로마' 츠치야 코지 셰프 감수. 프루티한 카카오 향과 부드러운 입안 녹음, 12/14 전국 발매",
         keys: ["생초콜릿", "금의 생초콜릿", "生チョコレート", "金の生チョコ"] },
 
-      /* ── 2026-12-14 추가: 오미야게(선물용) 추천템 8종 — 공식 가격 기준 (총 144종) ── */
+      /* ── 2026-12-14 추가: 편의점 매대에서 사는 오미야게·선물용 구움과자 8종 — 공식 상품 페이지 기준 (편의점 144종) ── */
+      { id: "146", name: "케이크&비스킷 믹스 (5종 구움과자)", store: "7-ELEVEN", img: "images/sej-cake-biscuit-mix.jpg", price: 430, tag: "오미야게 추천템",
+        desc: "세븐 공식 '나눠 주는 과자(配り菓子)' 추천 세트. 쇼트브레드 쿠키·초코 쿠키·마들렌·초코크랜베리 쿠키·머랭 5종 125g · 전국",
+        keys: ["케이크&비스킷", "케이크 앤 비스킷", "ケーキ＆ビスケットミックス", "詰め合わせ"] },
+      { id: "147", name: "금의 사치스러운 피낭시에", store: "7-ELEVEN", img: "images/sej-gold-financier.png", price: 203, tag: "오미야게 추천템",
+        desc: "세븐프리미엄골드 라인. 마카다미아 설탕·아몬드 60% 반죽을 태운 버터 향 가득 구운 1개 · 금·흑 패키지가 선물 같아요",
+        keys: ["금의 피낭시에", "피낭시에", "金の贅沢フィナンシェ", "フィナンシェ"] },
+      { id: "148", name: "초코칩&초코청크 쿠키 2매", store: "LAWSON", img: "images/lawson-choco-chunk-cookie.png", price: 258, tag: "오미야게 추천템",
+        desc: "로손 L★★★ 프리미엄 쿠키. 초코칩과 큼직한 초코청크를 아낌없이 넣은 2매입, 1매 72kcal",
+        keys: ["초코청크 쿠키", "초코칩 쿠키", "チョコチップとチョコチャンクのクッキー"] },
+      { id: "149", name: "버터 향 촉촉 레이즌 샌드", store: "LAWSON", img: "images/lawson-raisin-sand.png", price: 228, tag: "오미야게 추천템",
+        desc: "홋카이도 버터 샌드 감성. 촉촉한 쿠키에 럼레이즌 버터크림을 샌드한 1개(알코올 함유) · 커피·차 선물로 무난해요",
+        keys: ["레이즌 샌드", "레즌 샌드", "レーズンサンド"] },
+      { id: "150", name: "버터 향 촉촉 피낭시에", store: "LAWSON", img: "images/lawson-butter-financier.png", price: 178, tag: "오미야게 추천템",
+        desc: "유럽산 버터로 구운 로손 스테디 구움과자, 1개 118kcal. 낱개지만 몇 개씩 모으면 선물 세트가 돼요",
+        keys: ["피낭시에", "フィナンシェ"] },
+      { id: "151", name: "태운 버터 사치스러운 피낭시에", store: "FamilyMart", img: "images/famima-kogashi-financier.png", price: 185, tag: "오미야게 추천템",
+        desc: "프랑스산 발효버터를 졸인 태운(焦がし)버터와 볶은 아몬드 파우더로 구운 패미마 'ファミマルSWEETS PREMIUM' 피낭시에",
+        keys: ["태운 버터 피낭시에", "피낭시에", "焦がしバター", "贅沢フィナンシェ"] },
+      { id: "152", name: "코다와리 마들렌", store: "FamilyMart", img: "images/famima-madeleine.png", price: 165, tag: "오미야게 추천템",
+        desc: "프랑스산 발효버터로 사각사각하게 구운 조개 모양 마들렌. 커피·차와 잘 맞아 사무실 선물로도 좋아요",
+        keys: ["마들렌", "マドレーヌ"] },
+      { id: "153", name: "코다와리 플로랑탕", store: "FamilyMart", img: "images/famima-florentin.png", price: 200, tag: "오미야게 추천템",
+        desc: "발효버터 반죽에 아몬드를 깔고 캐러멜을 발라 구운 아몬드 과자. 낱개 포장이라 나눠 주기 좋아요",
+        keys: ["플로랑탕", "플로렌탄", "フロランタン"] }
+    ].map(p => Object.assign({}, p));
+
+    // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 8종 (편의점 매대 상품 아님)
+    const OMIYAGE_CATALOG = [
       { id: "138", name: "시로이 코이비토 12매", store: "OMIYAGE", img: "images/omiya-shiroi-koibito.png", price: 1144, tag: "오미야게 추천템",
         desc: "홋카이도 대표 오미야게. 전용 블렌드 초콜릿을 산뜻한 랑그드샤로 샌드한 12매입 · 삿포로·신치토세공항·돈키호테",
         keys: ["시로이 코이비토", "하얀연인", "白い恋人", "石屋製菓"] },
@@ -2509,12 +2541,15 @@
         keys: ["모미지 만주", "もみじ饅頭", "にしき堂"] }
     ].map(p => Object.assign({}, p));
 
+    // 상품·오미야게 두 카탈로그를 함께 보는 곳(중복 확인·검색·기본 목록)에서 쓴다
+    const ALL_CATALOG = CATALOG.concat(OMIYAGE_CATALOG);
+
     // ---- 상태 ----
     let items = [];
     let view = "grid";        // grid | list
     let tab = "전체";         // 전체 | LAWSON | 7-ELEVEN | FamilyMart | 공통
     let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
-    let screen = "shop";      // shop | phrase
+    let screen = "shop";      // shop | omiyage | phrase
     let sortByName = true;
     let editMode = false;
     let query = "";
@@ -2542,7 +2577,7 @@
 
     // ---- 저장/불러오기 ----
     function makeDefaultItems() {
-      return CATALOG.map(p => ({
+      return ALL_CATALOG.map(p => ({
         id: p.id, name: p.name, store: p.store, img: p.img,
         price: p.price, tag: p.tag, desc: p.desc,
         qty: 0, purchased: false
@@ -2551,7 +2586,7 @@
 
     function fillFromCatalog(item) {
       const k = keyOf(item.name);
-      const hit = CATALOG.find(p => keyOf(p.name) === k) || CATALOG.find(p => p.id === item.id);
+      const hit = ALL_CATALOG.find(p => keyOf(p.name) === k) || ALL_CATALOG.find(p => p.id === item.id);
       if (hit) {
         if (!item.price) item.price = hit.price;
         if (!item.tag) item.tag = hit.tag;
@@ -2608,7 +2643,7 @@
       const byId = new Map(out.map(it => [String(it.id), it]));
       const deleted = new Set(loadDeletedIds());
 
-      for (const p of CATALOG) {
+      for (const p of ALL_CATALOG) {
         const hit = byId.get(String(p.id)) || byKey.get(keyOf(p.name));
         if (hit) {
           hit.tag = p.tag;
@@ -2876,7 +2911,7 @@
       const n = norm(rawName);
       if (!n) return null;
       let best = null, bestLen = 0;
-      for (const p of CATALOG) {
+      for (const p of ALL_CATALOG) {
         const words = [p.name].concat(p.keys || []);
         for (const w of words) {
           const k = norm(w);
@@ -2898,9 +2933,18 @@
     }
 
     function renderTabs() {
+      const wrap = document.getElementById("storeTabs");
+      // 오미야게·일본어 화면에는 편의점 탭이 없다
+      if (screen !== "shop") {
+        wrap.style.display = "none";
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.style.display = "";
+      const shopItems = items.filter(i => i.store !== OMIYAGE_STORE.id);
       const tabs = [{ id: "전체", label: "전체", logo: null }].concat(STORES);
-      document.getElementById("storeTabs").innerHTML = tabs.map(t => {
-        const count = t.id === "전체" ? items.length : items.filter(i => i.store === t.id).length;
+      wrap.innerHTML = tabs.map(t => {
+        const count = t.id === "전체" ? shopItems.length : shopItems.filter(i => i.store === t.id).length;
         const inner = t.logo
           ? `<img src="${t.logo}" alt="${t.label}" />`
           : `<span class="tab-text">${t.tabText || (t.id === "전체" ? "전체" : "공통")}</span>`;
@@ -2915,7 +2959,7 @@
       { name: "판매량·인기 1위", cls: "tag-rank", color: "#e8a300" },
       { name: "신상·콜라보", cls: "tag-new", color: "#12b886" },
       { name: "SNS·커뮤추천", cls: "tag-sns", color: "#3b5bdb" },
-      { name: "오미야게 추천템", cls: "tag-omiyage", color: "#7048e8", chip: "🎁 오미야게" }
+      { name: "오미야게 추천템", cls: "tag-omiyage", color: "#7048e8", chip: "🎁 편의점 오미야게" }
     ];
 
     // 옛 배지 이름(한·일 커뮤추천, 쓰레드·트위터추천, 판매량1위, 인기 1위, 12월 신상, 한정 콜라보, 품절대란, 45주년 한정 …)과
@@ -2954,8 +2998,11 @@
     function updateFilterBar() {
       const bar = document.getElementById("filterBar");
       if (!bar) return;
+      if (screen !== "shop") { bar.style.display = "none"; return; }
+      bar.style.display = "";
       const q = norm(query);
       const base = items.filter(i =>
+        i.store !== OMIYAGE_STORE.id &&
         (tab === "전체" || i.store === tab) &&
         (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q))
       );
@@ -2969,9 +3016,9 @@
       });
     }
 
-    // ---- 화면 전환: 쇼핑 리스트 ⇄ 일본어 회화 ----
+    // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ----
     function setScreen(id) {
-      screen = id === "phrase" ? "phrase" : "shop";
+      screen = (id === "phrase" || id === "omiyage") ? id : "shop";
       const phrase = screen === "phrase";
       closeZoom();
       document.getElementById("app").classList.toggle("phrase-mode", phrase);
@@ -2979,12 +3026,19 @@
       document.querySelectorAll("#screenSwitch button").forEach(b => {
         b.classList.toggle("active", b.dataset.screen === screen);
       });
-      document.getElementById("titleText").textContent = phrase ? "🗣️ 편의점 일본어 회화" : "🇯🇵 일본 편의점 쇼핑";
+      const titles = {
+        shop: "🇯🇵 일본 편의점 쇼핑",
+        omiyage: "✈️ 지역·공항 오미야게",
+        phrase: "🗣️ 편의점 일본어 회화"
+      };
+      document.getElementById("titleText").textContent = titles[screen];
       document.getElementById("totalCount").style.display = phrase ? "none" : "";
       if (phrase) {
         closeCart();
         closeRate();
         renderPhraseScreen();
+      } else {
+        render();
       }
       updateTopH();
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -3035,7 +3089,7 @@
         });
         html += `</section>`;
       });
-      html += `<div class="phrase-foot">화면을 <b>오른쪽으로 밀면</b> 쇼핑 리스트로 돌아가요.</div></div>`;
+      html += `<div class="phrase-foot">화면을 <b>오른쪽으로 밀면</b> 상품·오미야게 화면으로 돌아가요.</div></div>`;
       document.getElementById("phraseScreen").innerHTML = html;
     }
 
@@ -3084,6 +3138,8 @@
     }
 
     function moveSelect(item) {
+      // 지역·공항 오미야게는 별도 화면 상품이라 여기서 편의점으로 옮기지 않는다
+      if (item.store === OMIYAGE_STORE.id) return "";
       return `<select class="move-select" onclick="event.stopPropagation()" onchange="changeStore(event, '${item.id}', this.value)">
         ${STORES.map(s => `<option value="${s.id}" ${s.id === item.store ? "selected" : ""}>${s.label}</option>`).join("")}
       </select>`;
@@ -3095,7 +3151,7 @@
       return `
         <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
-          ${badgeHtml(item.tag)}
+          ${screen === "shop" ? badgeHtml(item.tag) : ""}
           ${thumbHtml(item, "thumb")}
           <div class="card-name">${item.name}</div>
           <div class="card-bottom">
@@ -3115,7 +3171,7 @@
           ${thumbHtml(item, "row-thumb")}
           <div class="row-info">
             <div class="row-name">${item.name}</div>
-            ${badgeHtml(item.tag)}
+            ${screen === "shop" ? badgeHtml(item.tag) : ""}
             ${item.desc ? `<div class="row-desc">${item.desc}</div>` : ""}
             <div class="row-bottom">
               <div class="price">${item.price ? yen(item.price) : "가격 미정"}</div>
@@ -3131,27 +3187,32 @@
     function render() {
       const content = document.getElementById("content");
       const q = norm(query);
+      const onOmiyage = screen === "omiyage";
 
-      // 편의점 탭 + 배지 필터 + 검색어를 함께 적용
-      let visible = items.slice();
-      if (tab !== "전체") visible = visible.filter(i => i.store === tab);
-      if (badgeTag) visible = visible.filter(i => badgeName(i.tag) === badgeTag);
+      // 화면별 모집단 → (상품 화면만) 편의점 탭·배지 필터 → 검색어를 차례대로 적용
+      const pool = items.filter(i => onOmiyage ? i.store === OMIYAGE_STORE.id : i.store !== OMIYAGE_STORE.id);
+      let visible = pool.slice();
+      if (!onOmiyage) {
+        if (tab !== "전체") visible = visible.filter(i => i.store === tab);
+        if (badgeTag) visible = visible.filter(i => badgeName(i.tag) === badgeTag);
+      }
       if (q) {
         visible = visible.filter(i => norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q));
       }
 
-      const purchasedCount = items.filter(i => i.purchased).length;
+      const purchasedCount = pool.filter(i => i.purchased).length;
       document.getElementById("totalCount").textContent =
-        purchasedCount ? `${items.length}종 · ${purchasedCount} 구매` : `${items.length}종`;
+        purchasedCount ? `${pool.length}종 · ${purchasedCount} 구매` : `${pool.length}종`;
 
       if (!visible.length) {
-        const cond = [tab !== "전체" ? tab : "", badgeTag, query ? `'${query}'` : ""].filter(Boolean).join(" + ");
+        const cond = [!onOmiyage && tab !== "전체" ? tab : "", !onOmiyage ? badgeTag : "", query ? `'${query}'` : ""].filter(Boolean).join(" + ");
         content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
           cond ? `${cond} 조합을 바꾸거나 <b>전체</b> 배지를 눌러 보세요.` : "위 입력창에서 상품을 추가해 보세요."
         }</div>`;
       } else {
         let html = "";
-        for (const store of STORES) {
+        const sections = onOmiyage ? [OMIYAGE_STORE] : STORES;
+        for (const store of sections) {
           let list = visible.filter(i => i.store === store.id);
           if (!list.length) continue;
           if (sortByName) list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
@@ -3310,9 +3371,9 @@
     function renderDetail() {
       const item = items.find(i => i.id === detailId);
       if (!item) { closeDetail(); return; }
-      const store = STORES.find(s => s.id === item.store);
+      const store = STORES.find(s => s.id === item.store) || (item.store === OMIYAGE_STORE.id ? OMIYAGE_STORE : null);
       const storeName = store
-        ? (store.id === "OMIYAGE" ? "🎁 오미야게" : store.label)
+        ? (store.id === OMIYAGE_STORE.id ? "✈️ 지역·공항 오미야게" : store.label)
         : item.store;
       document.getElementById("detailTitle").textContent = item.name;
       const img = item.img
@@ -3361,7 +3422,7 @@
       const item = items.find(i => i.id === id);
       if (!item) return;
       if (!confirm(`'${item.name}'을(를) 목록에서 지울까요?`)) return;
-      const cat = CATALOG.find(p => keyOf(p.name) === keyOf(item.name)) || CATALOG.find(p => p.id === String(item.id));
+      const cat = ALL_CATALOG.find(p => keyOf(p.name) === keyOf(item.name)) || ALL_CATALOG.find(p => p.id === String(item.id));
       if (cat) markDeleted(cat.id);   // 다음에 열어도 카탈로그에서 되살아나지 않게
       items = items.filter(i => i.id !== id);
       save();
@@ -3526,7 +3587,7 @@
       }
 
       let html = `<div class="sheet-hint">왼쪽 동그라미는 <b>구매 완료</b>, − ＋는 수량, <b>×</b>는 장바구니에서 빼기예요.</div>`;
-      for (const store of STORES) {
+      for (const store of STORES.concat([OMIYAGE_STORE])) {
         const list = inCart.filter(i => i.store === store.id);
         if (!list.length) continue;
         const logoOrName = store.logo
@@ -3588,8 +3649,10 @@
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
       if (e.target.closest && e.target.closest(".store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
-      if (dx < 0 && screen === "shop") setScreen("phrase");
-      else if (dx > 0 && screen === "phrase") setScreen("shop");
+      const order = ["shop", "omiyage", "phrase"];
+      const idx = order.indexOf(screen);
+      if (dx < 0 && idx < order.length - 1) setScreen(order[idx + 1]);
+      else if (dx > 0 && idx > 0) setScreen(order[idx - 1]);
     }, { passive: true });
 
     // ---- 시작 ----
