@@ -1395,6 +1395,59 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
     }
 
+    /* ── 상품 세부 탭 (전체 | ✨ 신상템 | ⭐ 스테디템) ── */
+    .subtabs {
+      display: flex;
+      gap: 2px;
+      margin: -2px 0 9px;
+      border-bottom: 1px solid var(--line);
+    }
+    .subtab {
+      flex: 1 1 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: none;
+      background: none;
+      padding: 6px 2px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.45px;
+      color: #868e96;
+      cursor: pointer;
+      line-height: 1.1;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .subtab .subtab-n {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #adb5bd;
+      background: #f1f3f5;
+      border-radius: 999px;
+      padding: 1.5px 5px;
+      line-height: 1.25;
+    }
+    .subtab.active {
+      color: #1a1d20;
+    }
+    .subtab.active .subtab-n {
+      color: #1864ab;
+      background: #e7f2ff;
+    }
+    .subtab.active::after {
+      content: "";
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--blue);
+    }
+
     /* ── 배지 필터 칩바 ── */
     .filter-bar {
       position: sticky;
@@ -1476,6 +1529,7 @@
       display: none;
     }
     .app.phrase-mode #content,
+    .app.phrase-mode .subtabs,
     .app.phrase-mode .store-tabs,
     .app.phrase-mode .filter-bar,
     .app.phrase-mode .input-row,
@@ -1901,6 +1955,7 @@
         <button data-screen="omiyage" onclick="setScreen('omiyage')" role="tab">✈️ 오미야게</button>
         <button data-screen="phrase" onclick="setScreen('phrase')" role="tab">🗣️ 일본어 회화</button>
       </div>
+      <div class="subtabs" id="subTabs" role="tablist" aria-label="상품 세부 탭"></div>
       <div class="topbar-head">
         <div class="title">
           <span id="titleText">🇯🇵 일본 편의점 쇼핑</span>
@@ -2599,6 +2654,7 @@
     let view = "grid";        // grid | list
     let tab = "전체";         // 전체 | LAWSON | 7-ELEVEN | FamilyMart | 공통
     let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
+    let kindTab = "전체";      // 전체 | new(신상템) | steady(스테디템)
     let screen = "shop";      // shop | omiyage | phrase
     let sortByName = true;
     let editMode = false;
@@ -3002,6 +3058,72 @@
       }).join("");
     }
 
+    // ---- 세부 탭: ✨ 신상템 / ⭐ 스테디템 ----
+    // 나누는 기준
+    //   · 배지가 '신상·콜라보'인 상품 → ✨ 신상템
+    //   · 배지가 다른 커뮤추천이어도 설명에 발매일(12/x)·신작·한정·콜라보·감수·부활·주년·첫 출시가
+    //     적힌 2026년 12월 신제품 → ✨ 신상템 (아래 목록)
+    //   · 그 밖의 상시 판매·인기 1위·SNS·커뮤추천·먹어본 추천템·편의점 오미야게·스테디 → ⭐ 스테디템
+    // 두 탭은 겹치지 않고, 편의점 상품 160종이 전부 둘 중 하나에 들어간다.
+    const NEW_ITEM_IDS = new Set([
+      "36",  // 몽블랑 타르트 — 가을·겨울 한정
+      "51",  // 팡과 에스프레소 프렌치토스트 — 도쿄 베이커리 콜라보
+      "53",  // 밀크레프 초코 — 12월 신작
+      "54",  // 하치텐도 크로칸슈 — 하치텐도 감수
+      "55",  // 생초코 푹신 샌드 — 12월 초코 기획전 신작
+      "58",  // 하겐다즈 마차 쇼콜라 타르트 — 세븐 한정
+      "62",  // 음용 돈베이 다시캔 — 돈베이 50주년
+      "64",  // 모리나가 야키푸린 아이스 — 첫 컵 아이스
+      "72",  // 이탈리아 밤 초코생산도 — 관동·긴키 한정
+      "120", // 배덕 메이플&버터&밀크 — 로손 X 캠페인
+      "121", // 폭지 배덕 유소바 — 로손 한정
+      "122", // 감자칩 금단의 갈릭버터맛 — 로손 한정
+      "124", // 마카롱 아이스 화이트초코 — 12/8 발매
+      "126", // 이카타코 오코노미 스틱 — 12/8 발매분 신제품
+      "128", // 가리가리군 리치 초코초코초코칩 — 리치 20주년·3년 만 부활
+      "130", // 쫀득 반죽 치즈 군고구마 모찌 — 12/8 발매분 중 이번 주 화제
+      "132", // 5종 치즈 진한 치즈 도리아 — 12/8 발매분 중 화제
+      "156", "157", "158", "160"  // 12/15 전국 발매
+    ]);
+
+    const KINDS = [
+      { id: "전체", label: "전체", emoji: "" },
+      { id: "new", label: "신상템", emoji: "✨" },
+      { id: "steady", label: "스테디템", emoji: "⭐" }
+    ];
+
+    function itemKind(item) {
+      if (badgeName(item.tag) === "신상·콜라보") return "new";
+      if (NEW_ITEM_IDS.has(String(item.id))) return "new";
+      return "steady";
+    }
+
+    function kindLabel(id) {
+      const k = KINDS.find(x => x.id === id);
+      return k ? (k.emoji ? k.emoji + " " + k.label : k.label) : "";
+    }
+
+    function renderSubtabs() {
+      const wrap = document.getElementById("subTabs");
+      if (!wrap) return;
+      // 오미야게·일본어 화면에서는 세부 탭을 감춘다
+      if (screen !== "shop") {
+        wrap.style.display = "none";
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.style.display = "";
+      const shopItems = items.filter(i => i.store !== OMIYAGE_STORE.id);
+      const nNew = shopItems.filter(i => itemKind(i) === "new").length;
+      const counts = { "전체": shopItems.length, new: nNew, steady: shopItems.length - nNew };
+      wrap.innerHTML = KINDS.map(k => `
+        <button class="subtab ${kindTab === k.id ? "active" : ""}" role="tab" aria-selected="${kindTab === k.id}"
+          onclick="setKind('${k.id}')" aria-label="${k.label} ${counts[k.id]}종">
+          <span class="subtab-label">${k.emoji ? k.emoji + " " : ""}${k.label}</span>
+          <span class="subtab-n">${counts[k.id]}</span>
+        </button>`).join("");
+    }
+
     // ---- 배지 필터 칩바 ----
     // 상품 배지는 크게 4종으로 통합 — 칩바는 '전체' + 4개
     const BADGES = [
@@ -3053,6 +3175,7 @@
       const q = norm(query);
       const base = items.filter(i =>
         i.store !== OMIYAGE_STORE.id &&
+        (kindTab === "전체" || itemKind(i) === kindTab) &&
         (tab === "전체" || i.store === tab) &&
         (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q))
       );
@@ -3243,6 +3366,7 @@
       const pool = items.filter(i => onOmiyage ? i.store === OMIYAGE_STORE.id : i.store !== OMIYAGE_STORE.id);
       let visible = pool.slice();
       if (!onOmiyage) {
+        if (kindTab !== "전체") visible = visible.filter(i => itemKind(i) === kindTab);
         if (tab !== "전체") visible = visible.filter(i => i.store === tab);
         if (badgeTag) visible = visible.filter(i => badgeName(i.tag) === badgeTag);
       }
@@ -3255,10 +3379,20 @@
         purchasedCount ? `${pool.length}종 · ${purchasedCount} 구매` : `${pool.length}종`;
 
       if (!visible.length) {
-        const cond = [!onOmiyage && tab !== "전체" ? tab : "", !onOmiyage ? badgeTag : "", query ? `'${query}'` : ""].filter(Boolean).join(" + ");
+        const cond = [
+          !onOmiyage && kindTab !== "전체" ? kindLabel(kindTab) : "",
+          !onOmiyage && tab !== "전체" ? tab : "",
+          !onOmiyage ? badgeTag : "",
+          query ? `'${query}'` : ""
+        ].filter(Boolean).join(" + ");
+        let hint = "";
+        if (!onOmiyage && badgeTag) {
+          if (kindTab === "steady" && badgeTag === "신상·콜라보") hint = "<br>‘신상·콜라보’ 배지 상품은 <b>✨ 신상템</b> 탭에 모여 있어요.";
+          else if (kindTab === "new" && badgeTag !== "신상·콜라보") hint = `<br>‘${badgeTag}’ 배지 상품은 <b>⭐ 스테디템</b> 탭에 많아요.`;
+        }
         content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
-          cond ? `${cond} 조합을 바꾸거나 <b>전체</b> 배지를 눌러 보세요.` : "위 입력창에서 상품을 추가해 보세요."
-        }</div>`;
+          cond ? `${cond} 조합을 바꾸거나 <b>전체</b> 탭·배지를 눌러 보세요.` : "위 입력창에서 상품을 추가해 보세요."
+        }${hint}</div>`;
       } else {
         let html = "";
         const sections = onOmiyage ? [OMIYAGE_STORE] : STORES;
@@ -3275,6 +3409,7 @@
         content.innerHTML = html;
       }
 
+      renderSubtabs();
       renderTabs();
       updateFilterBar();
       renderCartBar();
@@ -3303,6 +3438,12 @@
     }
 
     // ---- 동작 ----
+    function setKind(id) {
+      kindTab = (id === "new" || id === "steady") ? id : "전체";
+      render();
+      if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
     function setTab(id) {
       tab = id;
       render();
@@ -3697,7 +3838,7 @@
       const dt = Date.now() - swipeT;
       swipeX = 0;
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
-      if (e.target.closest && e.target.closest(".store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
+      if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
       const order = ["shop", "omiyage", "phrase"];
       const idx = order.indexOf(screen);
