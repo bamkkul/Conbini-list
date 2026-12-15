@@ -3390,8 +3390,9 @@
           if (kindTab === "steady" && badgeTag === "신상·콜라보") hint = "<br>‘신상·콜라보’ 배지 상품은 <b>✨ 신상템</b> 탭에 모여 있어요.";
           else if (kindTab === "new" && badgeTag !== "신상·콜라보") hint = `<br>‘${badgeTag}’ 배지 상품은 <b>⭐ 스테디템</b> 탭에 많아요.`;
         }
+        const tail = onOmiyage ? "검색어를 지워 보세요." : "<b>전체</b> 탭·배지를 눌러 보세요.";
         content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
-          cond ? `${cond} 조합을 바꾸거나 <b>전체</b> 탭·배지를 눌러 보세요.` : "위 입력창에서 상품을 추가해 보세요."
+          cond ? `${cond} 조합을 바꾸거나 ${tail}` : "위 입력창에서 상품을 추가해 보세요."
         }${hint}</div>`;
       } else {
         let html = "";
