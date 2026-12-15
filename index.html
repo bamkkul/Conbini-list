@@ -2044,7 +2044,7 @@
     // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
     const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
 
-    // 144종 카탈로그 (2026-12-14 기준 세후 가격) — 12/14 신규 5종 + 편의점 오미야게 8종
+    // 160종 카탈로그 (2026-12-16 기준 세후 가격) — 12/15 정기 발매 신규 16종 + 오미야게 8종
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2510,7 +2510,57 @@
         keys: ["마들렌", "マドレーヌ"] },
       { id: "153", name: "코다와리 플로랑탕", store: "FamilyMart", img: "images/famima-florentin.png", price: 200, tag: "오미야게 추천템",
         desc: "발효버터 반죽에 아몬드를 깔고 캐러멜을 발라 구운 아몬드 과자. 낱개 포장이라 나눠 주기 좋아요",
-        keys: ["플로랑탕", "플로렌탄", "フロランタン"] }
+        keys: ["플로랑탕", "플로렌탄", "フロランタン"] },
+
+      /* ── 2026-12-16 추가: 12/15(화) 정기 발매분 16종 — 3사 공식 상품 페이지·보도자료 기준 (편의점 160종) ── */
+      { id: "154", name: "세븐 프리미엄 모리나가 생캐러멜 크레이프", store: "7-ELEVEN", img: "images/seven-morinaga-nama-caramel-crepe.jpg", price: 322, tag: "신상·콜라보",
+        desc: "모리나가 밀크캐러멜 맛을 그대로 옮긴 생캐러멜 소스 크레이프. 냉동이라 바로 먹으면 딱딱하고, 1~2분 두면 촉촉해지며 캐러멜이 흘러요 · 273kcal · 12/15 전국",
+        keys: ["생캐러멜 크레이프", "캐러멜 크레이프", "森永製菓監修", "生キャラメルクレープ", "ミルクキャラメル"] },
+      { id: "155", name: "세븐 프리미엄 모리나가 생초코 롤크레이프", store: "7-ELEVEN", img: "images/seven-morinaga-nama-choco-roll-crepe.jpg", price: 322, tag: "신상·콜라보",
+        desc: "모리나가 다스(DARS) 맛 생초코를 가득 넣은 냉동 롤크레이프. 초코가 당길 때 고르는 쪽이에요, 266kcal · 12/15 전국",
+        keys: ["생초코 롤크레이프", "롤크레이프", "生チョコロールクレープ", "ダース"] },
+      { id: "156", name: "토로케루 농후 생초콜릿", store: "7-ELEVEN", img: "images/seven-torokeru-nama-choco.jpg", price: 486, tag: "SNS·커뮤추천",
+        desc: "카카오 향 진한 한입 생초콜릿이 컵에 담겨 나와요. 별 모양 포크로 찍어 먹는 재미, 입에서 사르르 녹는 식감 · 308kcal · 12/15 전국",
+        keys: ["생초콜릿", "토로케루", "とろける濃厚生チョコ", "生チョコ"] },
+      { id: "157", name: "모리나가 하얀 파리파리 샌드", store: "7-ELEVEN", img: "images/morinaga-shiroi-paripari-sand.jpg", price: 238, tag: "SNS·커뮤추천",
+        desc: "바삭한 쿠키 사이에 화이트초콜릿 아이스를 끼운 아이스 샌드. 달지 않은 화이트초콜릿이라 커피 없이도 잘 넘어가요 · 12/15 전국",
+        keys: ["하얀 파리파리 샌드", "파리파리 샌드", "白いパリパリサンド", "森永製菓"] },
+      { id: "158", name: "스페이스 베로베로바 콜라&소다", store: "7-ELEVEN", img: "images/seven-space-beroberoba-cola-soda.jpg", price: 214, tag: "SNS·커뮤추천",
+        desc: "혀 모양 아이스바 '베로베로바'의 우주 콘셉트판. 콜라 맛과 소다 맛이 위아래로 겹쳐 있어 한 입에 두 맛이 나요 · 12/15 전국",
+        keys: ["베로베로바", "콜라 소다", "スペースベロベロバー", "ベロベロバー"] },
+      { id: "159", name: "세븐 프리미엄 골드 이이다 상점 미소 라멘", store: "7-ELEVEN", img: "images/seven-gold-iidashoten-miso-ramen.jpg", price: 354, tag: "신상·콜라보",
+        desc: "유가와라 줄 서는 라멘집 '이이다 상점' 감독 컵라면. 미소 여러 종을 배합하고 돼지·닭 육즙과 양파 향을 살린 진한 국물, 뜨거운 물 5분 · 486kcal · 12/15 전국",
+        keys: ["이이다 상점", "미소 라멘", "飯田商店", "味噌らぁ麺"] },
+      { id: "160", name: "금단의 치즈 비빔밥 오니기리 2개입", store: "7-ELEVEN", img: "images/seven-cheese-bibimbap-onigiri.jpg", price: 365, tag: "SNS·커뮤추천",
+        desc: "늘어나는 모차렐라 치즈에 고추장 2종을 넣은 냉동 비빔밥 주먹밥. 전자레인지에 데워 먹는 2개입, 194kcal · 12/15 전국",
+        keys: ["비빔밥 오니기리", "치즈 비빔밥", "禁断のチーズビビンバおにぎり", "ビビンバ"] },
+      { id: "161", name: "Uchi Café × Mrs. GREEN APPLE 노엘 프로마주", store: "LAWSON", img: "images/lawson-mrsgreenapple-noel-fromage.jpg", price: 527, tag: "신상·콜라보",
+        desc: "미세스 그린 애플 멤버가 고른 크리스마스 치즈케이크. 치즈층 2겹에 크럼블·슈거파우더를 올리고 트리 픽까지 꽂았어요 · 271kcal · 12/15 (내추럴 로손 제외)",
+        keys: ["노엘 프로마주", "노엘프로마주", "ノエルフロマージュ", "Mrs. GREEN APPLE"] },
+      { id: "162", name: "Uchi Café × Mrs. GREEN APPLE 모치식감 롤 (티라미수)", store: "LAWSON", img: "images/lawson-mrsgreenapple-mochi-roll-tiramisu.jpg", price: 441, tag: "신상·콜라보",
+        desc: "줄무늬 모찌 생지에 커피크림·마스카르포네 크림·커피젤리를 넣은 6개입 롤. 촉촉한 티라미수 맛, 487kcal · 12/15 (오키나와·내추럴 로손 제외)",
+        keys: ["모치식감 롤", "모찌식감 롤", "もち食感ロール", "ティラミス"] },
+      { id: "163", name: "가라아게쿤 바질&갈릭맛", store: "LAWSON", img: "images/lawson-karaagekun-basil-garlic.jpg", price: 298, tag: "신상·콜라보",
+        desc: "미세스 그린 애플 멤버가 고른 크리스마스 고기 요리 콘셉트. 바질·갈릭으로 버무린 5개입, 240kcal · 12/15 (내추럴 로손 제외)",
+        keys: ["가라아게쿤 바질", "바질 갈릭", "からあげクン", "バジル＆ガーリック"] },
+      { id: "164", name: "고디바 감독 프리미엄 비프 카레", store: "LAWSON", img: "images/lawson-godiva-premium-beef-curry.jpg", price: 994, tag: "신상·콜라보",
+        desc: "고디바가 감독한 편의점 카레. 큼직한 비프가 들어간 진한 데미 소스에 밥까지 한 팩, 562kcal · 12/15",
+        keys: ["고디바 카레", "프리미엄 비프 카레", "ゴディバ監修", "プレミアムビーフカレー"] },
+      { id: "165", name: "클런키 초코 데니시", store: "FamilyMart", img: "images/famima-crunchy-choco-danish.jpg", price: 198, tag: "신상·콜라보",
+        desc: "롯데 클런키와 과자빵 첫 콜라보. 초코 데니시에 초코크림을 짜고 코팅한 뒤 퍼프초코까지 올렸어요 · 12/15 (오키나와는 12/14·가격 다름)",
+        keys: ["클런키 데니시", "클런키", "クランキーチョコデニッシュ", "CRUNKY"] },
+      { id: "166", name: "클런키 초코 크로와상 도넛", store: "FamilyMart", img: "images/famima-crunchy-choco-croissant-donut.jpg", price: 198, tag: "신상·콜라보",
+        desc: "크로와상 도넛에 초코크림·클런치·퍼프초코를 샌드하고 초코 코팅. 오도독 씹히는 식감이 포인트 · 12/15 (오키나와 제외)",
+        keys: ["클런키 크로와상", "크로와상 도넛", "クランキーチョコクロワッサンドーナツ"] },
+      { id: "167", name: "클런키 초코 케이크 샌드", store: "FamilyMart", img: "images/famima-crunchy-choco-cake-sand.jpg", price: 228, tag: "신상·콜라보",
+        desc: "코코아 생지에 밀크크림과 퍼프초코를 끼워 초코 코팅한 케이크 샌드. 수량한정이라 보이면 먼저 담아 두세요 · 297kcal · 12/15 (홋카이도·오키나와 제외)",
+        keys: ["클런키 케이크 샌드", "초코 케이크 샌드", "クランキーチョコケーキサンド"] },
+      { id: "168", name: "롯데 클런키 화이트 얌미츠키 포테이토", store: "FamilyMart", img: "images/famima-crunchy-white-potato.jpg", price: 275, tag: "신상·콜라보",
+        desc: "포테이토퍼프에 화이트초콜릿과 꿀, 소금·후추까지 더한 단짠 초콜릿. 패밀리마트 선행 수량한정 · 12/15 전국",
+        keys: ["얌미츠키 포테이토", "클런키 포테이토", "クランキーホワイトやみつきポテト"] },
+      { id: "169", name: "피에르 에르메 앙솔로지 초콜릿&베리 케이크", store: "FamilyMart", img: "images/famima-pierre-herme-choco-berry-cake.jpg", price: 528, tag: "신상·콜라보",
+        desc: "피에르 에르메 앙솔로지가 감독한 홀리데이 케이크. 진한 초콜릿 무스와 상큼한 베리, 골드 트레이까지 수량한정 · 12/15 전국",
+        keys: ["피에르 에르메 케이크", "초콜릿 베리", "ピエール・エルメ", "チョコレート＆ベリー"] }
     ].map(p => Object.assign({}, p));
 
     // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 8종 (편의점 매대 상품 아님)
