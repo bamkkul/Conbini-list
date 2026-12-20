@@ -1532,6 +1532,138 @@
       }
     }
 
+    /* ── 오미야게 지역 필터 칩바 ── */
+    .region-bar {
+      position: sticky;
+      top: calc(var(--top-h) + var(--tabs-h, 0px));
+      z-index: 24;
+      display: none;
+      gap: 5px;
+      padding: 7px 9px 8px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .region-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .rchip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid #e5e8ec;
+      border-radius: 999px;
+      background: #fff;
+      color: #495057;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      padding: 5px 9px;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .rchip .n {
+      font-size: 9px;
+      font-weight: 800;
+      color: #adb5bd;
+    }
+    .rchip.active {
+      background: #5f3dc4;
+      border-color: #5f3dc4;
+      color: #fff;
+    }
+    .rchip.active .n {
+      color: rgba(255, 255, 255, 0.72);
+    }
+    @media (max-width: 430px) {
+      .rchip {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+      .rchip .n {
+        display: none;
+      }
+    }
+
+    /* 오미야게 지역 헤더 + 지역 배지 */
+    .region-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 12px 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #f8f9fb;
+      border: 1px solid #eef0f3;
+      border-left-width: 4px;
+    }
+    .region-head .rh-emoji {
+      font-size: 13px;
+      line-height: 1;
+    }
+    .region-head .rh-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.35px;
+      color: #343a40;
+    }
+    .region-head .rh-count {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      color: #868e96;
+      background: #fff;
+      border: 1px solid #e9ecef;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .region-head.rh-hokkaido { border-left-color: #339af0; }
+    .region-head.rh-kanto { border-left-color: #7950f2; }
+    .region-head.rh-chubu { border-left-color: #12b886; }
+    .region-head.rh-kansai { border-left-color: #fd7e14; }
+    .region-head.rh-kyushu { border-left-color: #40c057; }
+    .region-head.rh-other { border-left-color: #868e96; }
+
+    .rbadge {
+      display: inline-block;
+      font-size: 8.8px;
+      font-weight: 800;
+      letter-spacing: -0.25px;
+      padding: 2.5px 5.5px;
+      border-radius: 5px;
+      line-height: 1.1;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .rbadge.r-hokkaido { background: #e7f5ff; color: #1864ab; border-color: #c5e0f8; }
+    .rbadge.r-kanto { background: #f3f0ff; color: #6741d9; border-color: #dcd6fb; }
+    .rbadge.r-chubu { background: #e6fcf5; color: #0b7285; border-color: #b2f2e6; }
+    .rbadge.r-kansai { background: #fff4e6; color: #d9480f; border-color: #ffd8a8; }
+    .rbadge.r-kyushu { background: #ebfbee; color: #2b8a3e; border-color: #c3ebd0; }
+    .rbadge.r-other { background: #f1f3f5; color: #495057; border-color: #dee2e6; }
+    .card > .rbadge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      max-width: calc(100% - 12px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-region {
+      margin-top: 5px;
+    }
+    .row-region .rbadge {
+      font-size: 9.5px;
+      padding: 3px 6px;
+    }
+
     /* ── 일본어 회화 화면 ── */
     #phraseScreen {
       display: none;
@@ -1540,6 +1672,7 @@
     .app.phrase-mode .subtabs,
     .app.phrase-mode .store-tabs,
     .app.phrase-mode .filter-bar,
+    .app.phrase-mode .region-bar,
     .app.phrase-mode .input-row,
     .app.phrase-mode .rate-bar,
     .app.phrase-mode .controls {
@@ -1547,6 +1680,10 @@
     }
     .app.phrase-mode #phraseScreen {
       display: block;
+    }
+    .app.phrase-mode .region-bar,
+    .app.requests-mode .region-bar {
+      display: none !important;
     }
     body.phrase-mode .cartbar,
     body.phrase-mode .scroll-top-btn {
@@ -1659,6 +1796,7 @@
     .app.requests-mode .subtabs,
     .app.requests-mode .store-tabs,
     .app.requests-mode .filter-bar,
+    .app.requests-mode .region-bar,
     .app.requests-mode .input-row,
     .app.requests-mode .rate-bar,
     .app.requests-mode .controls {
@@ -2192,6 +2330,7 @@
 
     <div class="store-tabs" id="storeTabs"></div>
     <div class="filter-bar" id="filterBar" role="group" aria-label="배지 필터"></div>
+    <div class="region-bar" id="regionBar" role="group" aria-label="오미야게 지역 필터"></div>
     <div id="content"></div>
     <div id="phraseScreen"></div>
     <div id="requestsScreen"></div>
@@ -2302,7 +2441,7 @@
     // 최상단 '✈️ 오미야게' 화면 전용 가게 정보 (편의점 매대 상품이 아닌 공항·백화점·지역 명물)
     const OMIYAGE_STORE = { id: "OMIYAGE", label: "지역·공항 오미야게", logo: null, tabText: "✈️ 오미야게", headerText: "✈️ 지역·공항 오미야게" };
 
-    // 171종 카탈로그 (2026-12-20 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 + 오미야게 8종
+    // 171종 카탈로그 (2026-12-20 기준 세후 가격) — 12/15 정기 발매 16종 + 12/20 추가 11종 (+ 별도 오미야게 41종)
     const CATALOG = [
       /* ── LAWSON 18 ── */
       { id: "1", name: "가라아게쿤", store: "LAWSON", img: "images/karaagekun.png", price: 288, tag: "판매량·인기 1위",
@@ -2856,33 +2995,163 @@
         keys: ["로스트 치킨 레그", "치킨 레그", "直火焼ローストチキンレッグ", "ローストチキン"] }
     ].map(p => Object.assign({}, p));
 
-    // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 8종 (편의점 매대 상품 아님)
+    // 최상단 '✈️ 오미야게' 화면 전용 카탈로그 — 공항·백화점·지역 명물 41종 (편의점 매대 상품 아님)
+    // region: hokkaido | kanto | chubu | kansai | kyushu | other
     const OMIYAGE_CATALOG = [
-      { id: "138", name: "시로이 코이비토 12매", store: "OMIYAGE", img: "images/omiya-shiroi-koibito.png", price: 1144, tag: "오미야게 추천템",
+      /* ── 기존 8종 (2026-12-14) — 지역 배지 부여 ── */
+      { id: "138", name: "시로이 코이비토 12매", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-shiroi-koibito.png", price: 1144, tag: "오미야게 추천템",
         desc: "홋카이도 대표 오미야게. 전용 블렌드 초콜릿을 산뜻한 랑그드샤로 샌드한 12매입 · 삿포로·신치토세공항·돈키호테",
         keys: ["시로이 코이비토", "하얀연인", "白い恋人", "石屋製菓"] },
-      { id: "139", name: "루타오 도블 프롬아주", store: "OMIYAGE", img: "images/omiya-letao-double-fromage.png", price: 2376, tag: "오미야게 추천템",
+      { id: "139", name: "루타오 도블 프롬아주", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-letao-double-fromage.png", price: 2376, tag: "오미야게 추천템",
         desc: "오타루 치즈케이크. 베이크드+레어 2층이 입안에서 하나로 녹는 지름 12cm · 냉동 판매라 해동 뒤 48시간 안에 먹어야 해 마지막 날 선물용",
         keys: ["루타오", "도블 프롬아주", "ドゥーブルフロマージュ", "ルタオ"] },
-      { id: "140", name: "하토 사브레 8매", store: "OMIYAGE", img: "images/omiya-hato-sable.png", price: 1220, tag: "오미야게 추천템",
+      { id: "140", name: "하토 사브레 8매", store: "OMIYAGE", region: "kanto", img: "images/omiya-hato-sable.png", price: 1220, tag: "오미야게 추천템",
         desc: "가마쿠라 명물 비둘기 모양 버터 사브레 8매입. 유통기한 약 30일이라 오미야게로 가장 안전한 축 · 가마쿠라·도쿄역·하네다",
         keys: ["하토 사브레", "비둘기 사브레", "鳩サブレー", "豊島屋"] },
-      { id: "141", name: "도쿄바나나 35주년 더블 바나나 8개", store: "OMIYAGE", img: "images/omiya-tokyo-banana.png", price: 1404, tag: "오미야게 추천템",
+      { id: "141", name: "도쿄바나나 35주년 더블 바나나 8개", store: "OMIYAGE", region: "kanto", img: "images/omiya-tokyo-banana.png", price: 1404, tag: "오미야게 추천템",
         desc: "35주년 한정 2층 버전. 바나나 카스타드에 톡톡 터지는 바나나 콩피튀르를 더한 8개입 · 하네다공항·도쿄역",
         keys: ["도쿄바나나", "도쿄 바나나", "東京ばな奈", "ダブルバナナ"] },
-      { id: "142", name: "하기노츠키 6개", store: "OMIYAGE", img: "images/omiya-hagi-no-tsuki.png", price: 1590, tag: "오미야게 추천템",
+      { id: "142", name: "하기노츠키 6개", store: "OMIYAGE", region: "other", img: "images/omiya-hagi-no-tsuki.png", price: 1590, tag: "오미야게 추천템",
         desc: "센다이 명물. 카스테라로 감싼 듬뿍 커스터드 크림 6개입, 유통기한 14일 · 센다이역·센다이공항",
         keys: ["하기노츠키", "萩の月", "菓匠三全"] },
-      { id: "143", name: "마마도오루 10개", store: "OMIYAGE", img: "images/omiya-mamadoru.png", price: 1500, tag: "오미야게 추천템",
+      { id: "143", name: "마마도오루 10개", store: "OMIYAGE", region: "other", img: "images/omiya-mamadoru.png", price: 1500, tag: "오미야게 추천템",
         desc: "후쿠시마 명물. 버터 반죽에 밀크맛 앙금을 넣은 10개입, 하나에 135엔꼴 · 도쿄역·후쿠시마",
         keys: ["마마도오루", "ままどおる", "三万石"] },
-      { id: "144", name: "멘베이 16봉", store: "OMIYAGE", img: "images/omiya-menbei.png", price: 1600, tag: "오미야게 추천템",
-        desc: "후쿠오카 명물 명란 센베이. 2매×16봉, 매콤짭짤해 술안주로도 인기 · 하카타역·후쿠오카공항·돈키호테",
-        keys: ["멘베이", "めんべい", "福太郎"] },
-      { id: "145", name: "모미지 만주 8개", store: "OMIYAGE", img: "images/omiya-momiji-manju.png", price: 1320, tag: "오미야게 추천템",
+      { id: "144", name: "멘베이 16봉", store: "OMIYAGE", region: "kyushu", img: "images/omiya-menbei.png", price: 1600, tag: "오미야게 추천템",
+        desc: "후쿠오카 명물 명란 센베이(후쿠타로). 명란버터맛 2매×16봉, 매콤짭짤해 술안주로도 인기 · 하카타역·후쿠오카공항·돈키호테",
+        keys: ["멘베이", "めんべい", "福太郎", "명란버터"] },
+      { id: "145", name: "모미지 만주 8개", store: "OMIYAGE", region: "other", img: "images/omiya-momiji-manju.png", price: 1320, tag: "오미야게 추천템",
         desc: "히로시마 명물 단풍잎 만주. 홋카이도산 팥 앙금을 카스테라 반죽으로 구운 8개입, 유통기한 20일 · 히로시마역·미야지마",
-        keys: ["모미지 만주", "もみじ饅頭", "にしき堂"] }
+        keys: ["모미지 만주", "もみじ饅頭", "にしき堂"] },
+
+      /* ── 2026-12-20 추가: 후쿠오카·규슈 ── */
+      { id: "181", name: "카야노야 아고다시 (하카타 한정·27봉)", store: "OMIYAGE", region: "kyushu", img: "images/omiya-kayanoya.png", price: 2268, tag: "오미야게 추천템",
+        desc: "규슈 명물 다시팩. 구운 아고(날치)·아고절·멸치·가쓰오·다시마 등 7가지 국산 재료를 겹친 하카타 한정판 · 27봉 2,268엔 / 5봉 496엔 / 선물상자 20봉 1,890엔 · 하카타역·텐진·후쿠오카공항",
+        keys: ["카야노야", "아고다시", "茅乃舎", "あごだし", "久原本家", "다시팩"] },
+      { id: "182", name: "미카즈키 천연효모 크로와상 (플레인)", store: "OMIYAGE", region: "kyushu", img: "images/omiya-mikaduki.png", price: 320, tag: "오미야게 추천템",
+        desc: "하카타 인기 크로와상 전문점. 하루 숙성한 천연효모 생지로 겉은 바삭 속은 쫀득 · 플레인 320엔, 메이플 335엔, 기나코 360엔, 초코 380엔 · 하카타역·텐진·공항",
+        keys: ["미카즈키", "산카즈키", "三日月屋", "クロワッサン"] },
+      { id: "183", name: "하카타 토오리몬 12개", store: "OMIYAGE", region: "kyushu", img: "images/omiya-torimon.png", price: 2240, tag: "오미야게 추천템",
+        desc: "하카타 대표 스위트. 밀크 향 나는 부드러운 피에 흰앙금을 넣은 서양과자, 유통 약 3~4주 · 2026년 11월 가격 개정으로 12개 2,240엔, 5개 880엔 · 하카타역·텐진·후쿠오카공항",
+        keys: ["토오리몬", "토리몬", "とおりもん", "明月堂"] },
+      { id: "184", name: "슈가버터샌드의 나무 로이얄 스위트포테토풍 (고구마)", store: "OMIYAGE", region: "kyushu", img: "images/omiya-royal-sweetpotato.png", price: 920, tag: "오미야게 추천템",
+        desc: "후쿠오카 명물 '로이얄의 스위트포테토' 콜라보 고구마맛. 규슈산 고구마를 생지와 쇼콜라에 넣은 로이얄 계열 공항·고속도로 매점 한정 · 10개 920엔 / 14개 1,550엔 (하카타 한정은 아마오우딸기버터)",
+        keys: ["로이얄", "스위트포테토", "슈가버터의 나무", "고구마", "ロイヤル", "スイートポテト"] },
+      { id: "185", name: "카스타돈 10개 (사쓰마 증기야)", store: "OMIYAGE", region: "kyushu", img: "images/omiya-kasutadon.png", price: 1700, tag: "오미야게 추천템",
+        desc: "가고시마 명물. 사츠마계란 커스터드 크림을 폭신한 카스테라 생지로 감싼 카스테라 만주 · 10개 1,700엔 / 6개 1,050엔 / 낱개 150엔 · 가고시마·후쿠오카",
+        keys: ["카스타돈", "카스타동", "かすたどん", "薩摩蒸氣屋", "사쓰마증기야"] },
+      { id: "186", name: "후쿠사야 카스테라 0.6호", store: "OMIYAGE", region: "kyushu", img: "images/omiya-fukusaya.png", price: 1566, tag: "오미야게 추천템",
+        desc: "나가사키 창업 400년 카스테라 명가. 달걀·설탕·밀가루·물엿 네 가지로 굽는 촉촉한 카스테라, 바닥의 굵은 설탕 자라메가 톡톡 씹혀요 · 0.6호 1,566엔 / 1호 2,430엔 · 간편하게는 2조각씩 든 フクサヤキューブ 1개 378엔, 5개입 2,025엔, 10개입 3,996엔 · 백화점·공항·온라인",
+        keys: ["후쿠사야", "카스테라", "フクサヤキューブ", "福砂屋", "カステラ"] },
+      { id: "187", name: "유후인 밀히 카세 쿠헨 4개", store: "OMIYAGE", region: "kyushu", img: "images/omiya-milch.png", price: 1240, tag: "오미야게 추천템",
+        desc: "유후인 우유로 만든 겉바속촉 치즈케이크. 갓 구우면 폭신·톡톡, 차갑게 식히면 촉촉하고 진해요 · 4개 1,240엔 / 8개 2,320엔 / 밀히 푸딩 1병 360엔(6병 2,160엔) · 유후인·오이타",
+        keys: ["밀히", "유후인", "케이크", "ケーゼクーヘン", "ミルヒ", "由布院"] },
+
+      /* ── 2026-12-20 추가: 삿포로·홋카이도 ── */
+      { id: "188", name: "버터의 이토코 (밀크) 3개", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-butter-no-itoko.png", price: 1080, tag: "오미야게 추천템",
+        desc: "버터 향 고프레 밀크쉘 사이에 탈지유로 만든 밀크잼을 샌드한 홋카이도 인기 과자. 'ふわっ·シャリッ·とろっ' 3가지 식감 · 3개 1,080엔 · 신치토세공항·삿포로·하네다 (나스 발상 브랜드의 홋카이도 한정 라인)",
+        keys: ["버터의 이토코", "버터노이토코", "バターのいとこ"] },
+      { id: "189", name: "롯카테이 마루세이 버터샌드 5개", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-rokkatei-marusei.png", price: 870, tag: "오미야게 추천템",
+        desc: "홋카이도 오비히로 롯카테이의 간판. 화이트초코 버터크림에 럼주에 절인 건포도를 넣어 바삭한 비스킷으로 샌드(알코올 함유) · 5개 870엔, 유통 약 10일 · 삿포로·신치토세공항",
+        keys: ["마루세이", "롯카테이", "六花亭", "マルセイバターサンド"] },
+      { id: "190", name: "키타카로 개척오카키 (에사시 가리비) 150g", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-kitakaro-okaki.png", price: 540, tag: "오미야게 추천템",
+        desc: "홋카이도 해산물을 넣은 오카키. 쌀을 7일간 쪄·빚고·말리고·튀겨 만든 바삭한 식감 · 가리비 540엔, 연어·명란·새우 등 540~648엔 · 삿포로·오타루·신치토세공항",
+        keys: ["개척오카키", "키타카로", "北菓楼", "開拓おかき"] },
+      { id: "191", name: "키타카로 바움쿠헨 요정의 숲 (홀 6cm)", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-kitakaro-baum.png", price: 2349, tag: "오미야게 추천템",
+        desc: "참나무심에 반죽을 한 겹씩 발라 구운 부드러운 바움쿠헨 · 6cm 홀 2,349엔 / 4cm 1,566엔 / 낱개 5개입 1,150엔, 유통 약 5주 · 오타루·삿포로·신치토세공항",
+        keys: ["바움쿠헨", "요정의 숲", "키타카로", "妖精の森", "バウムクーヘン"] },
+      { id: "192", name: "홋카이도 밀크쿠키 (삿포로 농학교) 12매", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-sapporo-milkcookie.png", price: 729, tag: "오미야게 추천템",
+        desc: "홋카이도 버터와 밀크로 구운 사르르 녹는 쿠키. 큰 지도 박스 속에 작은 쿠키 12매입 · 12매 729엔 / 3매 216엔 / 24매 1,458엔 · 삿포로역·신치토세공항",
+        keys: ["삿포로 농학교", "홋카이도 밀크쿠키", "札幌農学校", "ミルククッキー"] },
+      { id: "193", name: "하나바타케 목장 캐러멜 팝콘 100g", store: "OMIYAGE", region: "hokkaido", img: "images/omiya-hanabatake-popcorn.png", price: 480, tag: "오미야게 추천템",
+        desc: "생캐러멜을 크림으로 만들어 코팅한 달콤바삭 팝콘. 기름 없이 뜨거운 바람으로 부풀린 버섯 모양 팝콘 · 480엔, 유통 180일 · 신치토세공항 지점 있음",
+        keys: ["하나바타케", "캐러멜팝콘", "캐러멜 팝콘", "花畑牧場", "キャラメルポップコーン"] },
+
+      /* ── 2026-12-20 추가: 오사카·교토·간사이 ── */
+      { id: "194", name: "다이코쿠 이와오코시 10매", store: "OMIYAGE", region: "kansai", img: "images/omiya-daikoku-iwakoshi.png", price: 756, tag: "오미야게 추천템",
+        desc: "오사카 120년 전통 생강 강정. 흑설탕 단맛에 생강이 살짝 매워요 — 단단함이 대단하니 치아·잇몸 약하면 주의! · 10매 756엔, 유통 90일 · 오사카역·신사이바시",
+        keys: ["이와오코시", "암오코시", "岩おこし", "あみだ池大黒", "다이코쿠"] },
+      { id: "195", name: "다코파티에 12개", store: "OMIYAGE", region: "kansai", img: "images/omiya-takopatie.png", price: 778, tag: "오미야게 추천템",
+        desc: "파티시에가 만든 한입 타코야키 스위트. 소스·아오노리·가쓰오부시에 호두·캐러멜까지 — 타코야키 맛으로 시작해 달콤한 디저트로 변해요 · 12개 778엔, 유통 60일 · 신오사카·오사카역·이타미공항",
+        keys: ["다코파티에", "타코파티에", "たこパティエ", "瓢月堂"] },
+      { id: "196", name: "마르브랑슈 차노카 5매", store: "OMIYAGE", region: "kansai", img: "images/omiya-malebranche-chanoka.png", price: 950, tag: "오미야게 추천템",
+        desc: "교토 한정 말차 랑그드샤. 우지 차 잎을 저어 넣은 진한 말차 쿠키에 밀키한 화이트초코를 샌드 · 5매 950엔 / 3매 570엔 / 6매 1,140엔, 유통 약 24일 · 교토역·기온·온라인",
+        keys: ["차노카", "마르브랑슈", "茶の菓", "マールブランシュ"] },
+      { id: "197", name: "기온 츠지리 츠지리의 사토 8본", store: "OMIYAGE", region: "kansai", img: "images/omiya-gion-tsujiri.png", price: 756, tag: "오미야게 추천템",
+        desc: "기온 츠지리 판매 1위 말차 과자. 진한 맷돌 간 말차 크림을 얇은 롤센베이로 감쌌어요 · 8본 756엔 / 15본 / 21본 1,296엔, 유통 약 50일 · 교토·우지·교토역",
+        keys: ["츠지리", "츠지리노사토", "つじりの里", "祇園辻利"] },
+      { id: "198", name: "아카후쿠 8개", store: "OMIYAGE", region: "kansai", img: "images/omiya-akafuku.png", price: 900, tag: "오미야게 추천템",
+        desc: "이세 명물 팥떡. 팥앙금 위에 찹쌀떡을 얹어 이세신궁 이스즈강 흐름을 표현 · ⚠️ 소비기한 여름 2일·겨울 3일로 짧고 오후엔 품절 잦음 — 오사카·교토 주요역·공항 매장은 오전에 가야 해요 · 8개 900엔 / 12개 1,300엔",
+        keys: ["아카후쿠", "적복", "赤福", "赤福餅"] },
+      { id: "199", name: "오타베 생야쓰하시 (니키·말차) 8개", store: "OMIYAGE", region: "kansai", img: "images/omiya-otabe.png", price: 821, tag: "오미야게 추천템",
+        desc: "교토 대표 생야쓰하시. 쫀득한 쌀가루 피로 달콤한 팥소를 감싼 화과자, 니키(계피)와 말차 각 4개 · 8개 821엔, 유통 약 10일 · 교토역·기온",
+        keys: ["오타베", "생야쓰하시", "생팔교", "生八つ橋", "おたべ"] },
+      { id: "200", name: "고베 프란츠 마법의 항아리 푸딩 4개", store: "OMIYAGE", region: "kansai", img: "images/omiya-frantz-pudding.png", price: 1980, tag: "오미야게 추천템",
+        desc: "몬드셀렉션 최고금상 수상. 항아리 모양 용기 안에 사르르 녹는 고베 푸딩 · 4개 1,980엔(냉동 배송, 해동 후 냉장 2일) · 고베 산노미야·신고베·난킨마치",
+        keys: ["프란츠", "마법의 항아리", "마법의 항아리 푸딩", "神戸魔法の壷プリン", "フランツ"] },
+
+      /* ── 2026-12-20 추가: 도쿄·간토 ── */
+      { id: "201", name: "뉴욕 퍼펙트 치즈 8개", store: "OMIYAGE", region: "kanto", img: "images/omiya-ny-perfect-cheese.png", price: 1296, tag: "오미야게 추천템",
+        desc: "도쿄역 줄 서는 치즈 랑그드샤. 고다치즈 생지에 크림과 크림치즈 화이트초코를 넣은 단짠 · 8개 1,296엔 / 5개 850엔, 유통 약 2개월 · 도쿄역·하네다공항·백화점 면세점",
+        keys: ["뉴욕 퍼펙트 치즈", "퍼펙트치즈", "ニューヨークパーフェクトチーズ", "NEWYORK PERFECT CHEESE"] },
+      { id: "202", name: "키요켄 슈마이 (진공팩) 15개", store: "OMIYAGE", region: "kanto", img: "images/omiya-kiyoken-shiumai.png", price: 740, tag: "오미야게 추천템",
+        desc: "요코하마 명물 슈마이. 돼지고기·양파·호타테(가리비)를 넣은 15개입 740엔, 상온 5개월 · ⚠️ 육류(돼지고기) 함유로 한국 반입 금지! 현지 식사·에키벤용으로만 사세요 · 도쿄역·요코하마·하네다",
+        keys: ["키요켄", "시우마이", "슈마이", "崎陽軒", "シウマイ"] },
+      { id: "203", name: "키쿄 신겐모찌 6개", store: "OMIYAGE", region: "kanto", img: "images/omiya-kikyo-shingen.png", price: 1425, tag: "오미야게 추천템",
+        desc: "야마나시 명물. 콩고물 입힌 찹쌀떡 3조각에 흑설탕 시럽(쿠로미츠)을 듬뿍 부어 먹는 떡 · 6개 1,425엔 / 5개 1,184엔 / 10개 2,228엔, 유통 약 12일 · 고후·도쿄역·신주쿠",
+        keys: ["신겐모찌", "시겐모찌", "桔梗信玄餅", "桔梗屋"] },
+      { id: "204", name: "프레스 버터 샌드 5개", store: "OMIYAGE", region: "kanto", img: "images/omiya-press-butter-sand.png", price: 1215, tag: "오미야게 추천템",
+        desc: "BAKE의 버터샌드 전문점. '하사미구이' 기법으로 구운 바삭한 쿠키에 진한 버터크림과 부드러운 버터캐러멜을 2층으로 샌드 · 5개 1,215엔 / 9개 2,133엔, 유통 약 17~20일 · 도쿄역·하네다·나리타",
+        keys: ["프레스 버터 샌드", "프레스버터샌드", "PRESS BUTTER SAND", "プレスバターサンド"] },
+      { id: "205", name: "도쿄 밀크 치즈 팩토리 솔트&까망베르 쿠키 9매", store: "OMIYAGE", region: "kanto", img: "images/omiya-tokyo-milk-cheese.png", price: 1458, tag: "오미야게 추천템",
+        desc: "홋카이도 우유와 프랑스 게랑드 소금을 넣은 쿠키에 까망베르 치즈 초코를 샌드한 단짠 과자 · 9매 1,458엔 / 6매 1,080엔, 유통 약 60일 · 도쿄역·하네다·소라마치",
+        keys: ["도쿄 밀크 치즈", "밀크치즈공장", "ソルト＆カマンベール", "東京ミルクチーズ工場"] },
+      { id: "206", name: "슈가버터 샌드의 나무 7개", store: "OMIYAGE", region: "kanto", img: "images/omiya-sugar-butter-tree.png", price: 680, tag: "오미야게 추천템",
+        desc: "도쿄역 1위 베스트셀러 쇼콜라샌드. 7종 시리얼 생지를 버터로 구워 밀키 화이트초콜릿을 샌드 · 7개 680엔 / 5개 450엔 / 14개 1,350엔 · 도쿄역·하네다·백화점 (편의점 7-ELEVEN 판과는 다른 오미야게 박스판)",
+        keys: ["슈가버터샌드의 나무", "슈가버터의 나무", "슈가버터 샌드 트리", "シュガーバターサンドの木", "シュガーバターの木"] },
+
+      /* ── 2026-12-20 추가: 나고야·시즈오카·중부 ── */
+      { id: "207", name: "키치이모 하나비 170g", store: "OMIYAGE", region: "chubu", img: "images/omiya-kichiimo-hanabi.png", price: 850, tag: "오미야게 추천템",
+        desc: "나고야 이모켄피 명가 기치이모의 간판. 실처럼 가는 고구마를 튀겨 수제 꿀로 버무린 달콤 바삭한 간식 — 소비기한 3일이라 당일·다음 날 드세요(냉동하면 3개월) · 170g 850엔 · 마쓰자카야 B1·다카시마야·메이테츠백화점",
+        keys: ["키치이모 하나비", "키치이모", "이모켄피", "吉芋花火", "覚王山吉芋"] },
+      { id: "208", name: "나고야 후랑스 (오구라 토스트맛) 8개", store: "OMIYAGE", region: "chubu", img: "images/omiya-nagoya-france.png", price: 1296, tag: "오미야게 추천템",
+        desc: "나고야 카페 명물 오구라 토스트를 옮긴 스위트. 쫀득한 모찌를 다쿠아즈 생지로 샌드하고 팥크림·마가린·소금으로 단짠 · 8개 1,296엔 / 4개 648엔 · 나고야역·센트레아·백화점",
+        keys: ["나고야 후랑스", "나고야후랑스", "오구라 토스트", "小倉トースト", "名古屋ふらんす"] },
+      { id: "209", name: "셰 시바타 카라멜 폰당 8매", store: "OMIYAGE", region: "chubu", img: "images/omiya-chez-shibata.png", price: 1188, tag: "오미야게 추천템",
+        desc: "나고야 인기 파티시에 셰 시바타의 대표 맛 '소금 캐러멜'. 게랑드 소금 넣은 사블레로 쇼콜라에 싼 부드러운 캐러멜소스를 샌드 · 8매 1,188엔 / 4매 594엔 / 16매 2,160엔, 유통 30일 이상 · 나고야역 PLUSTA·센트레아",
+        keys: ["셰 시바타", "세시바타", "세시버터", "카라멜 폰당", "キャラメルフォンダン", "シェ・シバタ", "Chez Shibata"] },
+      { id: "210", name: "시즈오카 슌카도 우나기파이 12본", store: "OMIYAGE", region: "chubu", img: "images/omiya-shunkado-unagipie.png", price: 1200, tag: "오미야게 추천템",
+        desc: "하마마츠 명물. 버터 풍미 생지에 장어 엑기스와 마늘을 넣은 파이, 12본 1,200엔, 유통 60일 · 고급판 V.S.O.P. 5본 1,113엔 · 시즈오카역·하마마츠역·역내 PLUSTA·공항",
+        keys: ["우나기파이", "장어파이", "うなぎパイ", "春華堂"] },
+
+      /* ── 2026-12-20 추가: 기타 지역 (센다이·히로시마·오키나와·가나자와) ── */
+      { id: "211", name: "오카시고텐 베니이모 타르트 10개", store: "OMIYAGE", region: "other", img: "images/omiya-okashigoten-beniimo.png", price: 2160, tag: "오미야게 추천템",
+        desc: "오키나와 대표 오미야게. 방부제·착색료 없이 오키나와산 자색고구마 페이스트로 구운 타르트 · 10개 2,160엔 / 6개 1,296엔, 유통 30일 · 나하공항·국제거리",
+        keys: ["베니이모 타르트", "홍고구마 타르트", "紅いもタルト", "御菓子御殿"] },
+      { id: "212", name: "가나자와 우쿄안 우코케이 카스테라 (금박) 2호", store: "OMIYAGE", region: "other", img: "images/omiya-ukokkei-castella.png", price: 2160, tag: "오미야게 추천템",
+        desc: "가나자와 금박 카스테라. 우코케이(오골계) 달걀로 구워 단맛을 낮춘 진한 카스테라 위에 금박을 올렸어요 · 2호 2,160엔(2026년 7월 가나자와 백번가 판매가 1,814엔), 유통 약 25~30일 · 가나자와역·히가시챠야·온라인",
+        keys: ["우쿄안", "우코케이 카스테라", "금박 카스테라", "烏骨鶏かすていら", "烏鶏庵", "金箔"] },
+      { id: "213", name: "유키시오 친스코 (소) 24개", store: "OMIYAGE", region: "other", img: "images/omiya-yukishio-chinsuko.png", price: 810, tag: "오미야게 추천템",
+        desc: "오키나와 전통 과자 친스코에 미야코지마 유키시오를 넣어 단짠한 2개입 소포장 · 소 24개 810엔 / 12개 432엔 / 대 48개 1,512엔, 유통 약 70일 · 나하공항·국제거리",
+        keys: ["유키시오 친스코", "雪塩ちんすこう", "남풍당", "南風堂"] }
     ].map(p => Object.assign({}, p));
+
+    // 오미야게 지역 구분 — 칩 순서 = '전체' 목록의 지역 섹션 순서
+    const OMIYAGE_REGIONS = [
+      { id: "kanto", chip: "도쿄·간토", short: "도쿄·간토", heading: "도쿄·간토", emoji: "🗼" },
+      { id: "kansai", chip: "오사카·교토·간사이", short: "간사이", heading: "오사카·교토·간사이", emoji: "🏯" },
+      { id: "kyushu", chip: "후쿠오카·규슈", short: "규슈", heading: "후쿠오카·규슈", emoji: "🍜" },
+      { id: "hokkaido", chip: "삿포로·홋카이도", short: "홋카이도", heading: "삿포로·홋카이도", emoji: "❄️" },
+      { id: "chubu", chip: "나고야·시즈오카·중부", short: "중부", heading: "나고야·시즈오카·중부", emoji: "⛰️" },
+      { id: "other", chip: "기타(센다이·히로시마·오키나와)", short: "기타", heading: "기타 지역 (센다이·히로시마·오키나와)", emoji: "🧭" }
+    ];
+    function omiRegion(item) {
+      return OMIYAGE_REGIONS.find(r => r.id === item.region) || OMIYAGE_REGIONS[OMIYAGE_REGIONS.length - 1];
+    }
+    function regionLabel(id) {
+      const r = OMIYAGE_REGIONS.find(x => x.id === id);
+      return r ? r.short : "";
+    }
 
     // 상품·오미야게 두 카탈로그를 함께 보는 곳(중복 확인·검색·기본 목록)에서 쓴다
     const ALL_CATALOG = CATALOG.concat(OMIYAGE_CATALOG);
@@ -2892,6 +3161,7 @@
     let view = "grid";        // grid | list
     let tab = "전체";         // 전체 | LAWSON | 7-ELEVEN | FamilyMart | 공통
     let badgeTag = "";        // "" = 전체, 그 외 = 선택한 배지
+    let regionTab = "all";     // all | kanto | kansai | kyushu | hokkaido | chubu | other (오미야게 지역 필터)
     let kindTab = "전체";      // 전체 | new(신상템) | steady(스테디템)
     let screen = "shop";      // shop | omiyage | phrase
     let sortByName = true;
@@ -2922,7 +3192,7 @@
     // ---- 저장/불러오기 ----
     function makeDefaultItems() {
       return ALL_CATALOG.map(p => ({
-        id: p.id, name: p.name, store: p.store, img: p.img,
+        id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
         price: p.price, tag: p.tag, desc: p.desc,
         qty: 0, purchased: false
       }));
@@ -2936,6 +3206,7 @@
         if (!item.tag) item.tag = hit.tag;
         if (!item.desc) item.desc = hit.desc;
         if (!item.img) item.img = hit.img;
+        if (!item.region) item.region = hit.region || null;
       }
       if (typeof item.qty !== "number") item.qty = 0;
       if (typeof item.purchased !== "boolean") item.purchased = !!item.checked;
@@ -2968,6 +3239,7 @@
           id: o.id || ("u" + Math.random().toString(36).slice(2, 8)),
           name: o.name,
           store: o.store || (c ? c.store : "공통"),
+          region: o.region || (c ? (c.region || null) : null),
           img: o.img || (c ? c.img : null),
           price: typeof o.price === "number" ? o.price : (c ? c.price : 0),
           tag: o.tag || (c ? c.tag : "직접 추가"),
@@ -2993,6 +3265,7 @@
           hit.tag = p.tag;
           hit.desc = p.desc;
           hit.price = p.price;
+          if (p.region) hit.region = p.region;
           if (!isUserImage(hit.img)) hit.img = p.img;
           if (!hit.store) hit.store = p.store;
           // 카탈로그 id로 찾은 항목은 이름도 최신 카탈로그 이름으로 맞춘다
@@ -3003,7 +3276,7 @@
           }
         } else if (!deleted.has(String(p.id))) {
           out.push({
-            id: p.id, name: p.name, store: p.store, img: p.img,
+            id: p.id, name: p.name, store: p.store, region: p.region || null, img: p.img,
             price: p.price, tag: p.tag, desc: p.desc, qty: 0, purchased: false
           });
         }
@@ -3428,6 +3701,42 @@
       });
     }
 
+    // ---- 오미야게 지역 필터 칩바 ----
+    function renderRegionBar() {
+      const bar = document.getElementById("regionBar");
+      if (!bar) return;
+      const parts = ['<button class="rchip active" data-region="all"><span class="rchip-label">전체</span><span class="n">0</span></button>'];
+      for (const r of OMIYAGE_REGIONS) {
+        parts.push(`<button class="rchip" data-region="${r.id}"><span class="rchip-label">${r.chip}</span><span class="n">0</span></button>`);
+      }
+      bar.innerHTML = parts.join("");
+    }
+
+    // 같은 지역 칩을 한 번 더 누르면 '전체'로 돌아간다
+    function setRegion(id) {
+      const next = (id === regionTab) ? "all" : id;
+      regionTab = (next === "all" || OMIYAGE_REGIONS.some(r => r.id === next)) ? next : "all";
+      render();
+      if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function updateRegionBar() {
+      const bar = document.getElementById("regionBar");
+      if (!bar) return;
+      if (screen !== "omiyage") { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      const q = norm(query);
+      const base = items.filter(i => i.store === OMIYAGE_STORE.id &&
+        (!q || norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(regionLabel(i.region)).includes(q)));
+      bar.querySelectorAll(".rchip").forEach(chip => {
+        const id = chip.dataset.region || "all";
+        const n = id === "all" ? base.length : base.filter(i => omiRegion(i).id === id).length;
+        chip.classList.toggle("active", id === regionTab);
+        const ns = chip.querySelector(".n");
+        if (ns) ns.textContent = n;
+      });
+    }
+
     // ---- 화면 전환: 상품 ⇄ 오미야게 ⇄ 일본어 회화 ⇄ 추가 요청 ----
     function setScreen(id) {
       screen = (id === "phrase" || id === "omiyage" || id === "requests") ? id : "shop";
@@ -3653,6 +3962,11 @@
       return `<span class="badge ${badgeCls(name)}">${name}</span>`;
     }
 
+    function regionBadgeHtml(item) {
+      const r = omiRegion(item);
+      return `<span class="rbadge r-${r.id}">${r.short}</span>`;
+    }
+
     function storeHeader(store, list) {
       const logoHtml = store.logo
         ? `<img class="store-logo-img ${store.id === "7-ELEVEN" ? "store-logo-solo" : ""}" src="${store.logo}" alt="${store.label}" />`
@@ -3686,7 +4000,7 @@
       return `
         <div class="card ${item.purchased ? "purchased" : ""}" onclick="cardClick(event, '${item.id}')">
           <button class="del-btn" onclick="deleteItem(event, '${item.id}')" aria-label="삭제">×</button>
-          ${screen === "shop" ? badgeHtml(item.tag) : ""}
+          ${screen === "omiyage" ? regionBadgeHtml(item) : (screen === "shop" ? badgeHtml(item.tag) : "")}
           ${thumbHtml(item, "thumb")}
           <div class="card-name">${item.name}</div>
           <div class="card-bottom">
@@ -3706,7 +4020,7 @@
           ${thumbHtml(item, "row-thumb")}
           <div class="row-info">
             <div class="row-name">${item.name}</div>
-            ${screen === "shop" ? badgeHtml(item.tag) : ""}
+            ${screen === "omiyage" ? `<div class="row-region">${regionBadgeHtml(item)}</div>` : (screen === "shop" ? badgeHtml(item.tag) : "")}
             ${item.desc ? `<div class="row-desc">${item.desc}</div>` : ""}
             <div class="row-bottom">
               <div class="price">${item.price ? yen(item.price) : "가격 미정"}</div>
@@ -3731,9 +4045,13 @@
         if (kindTab !== "전체") visible = visible.filter(i => itemKind(i) === kindTab);
         if (tab !== "전체") visible = visible.filter(i => i.store === tab);
         if (badgeTag) visible = visible.filter(i => badgeName(i.tag) === badgeTag);
+      } else if (regionTab !== "all") {
+        visible = visible.filter(i => omiRegion(i).id === regionTab);
       }
       if (q) {
-        visible = visible.filter(i => norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) || norm(badgeName(i.tag)).includes(q));
+        visible = visible.filter(i =>
+          norm(i.name).includes(q) || norm(i.desc).includes(q) || norm(i.tag).includes(q) ||
+          norm(badgeName(i.tag)).includes(q) || norm(regionLabel(i.region)).includes(q));
       }
 
       const purchasedCount = pool.filter(i => i.purchased).length;
@@ -3745,6 +4063,7 @@
           !onOmiyage && kindTab !== "전체" ? kindLabel(kindTab) : "",
           !onOmiyage && tab !== "전체" ? tab : "",
           !onOmiyage ? badgeTag : "",
+          onOmiyage && regionTab !== "all" ? regionLabel(regionTab) : "",
           query ? `'${query}'` : ""
         ].filter(Boolean).join(" + ");
         let hint = "";
@@ -3752,14 +4071,32 @@
           if (kindTab === "steady" && badgeTag === "신상·콜라보") hint = "<br>‘신상·콜라보’ 배지 상품은 <b>✨ 신상템</b> 탭에 모여 있어요.";
           else if (kindTab === "new" && badgeTag !== "신상·콜라보") hint = `<br>‘${badgeTag}’ 배지 상품은 <b>⭐ 스테디템</b> 탭에 많아요.`;
         }
-        const tail = onOmiyage ? "검색어를 지워 보세요." : "<b>전체</b> 탭·배지를 눌러 보세요.";
+        const tail = onOmiyage ? "<b>전체</b> 지역 칩을 누르거나 검색어를 지워 보세요." : "<b>전체</b> 탭·배지를 눌러 보세요.";
         content.innerHTML = `<div class="empty"><b>조건에 맞는 상품이 없어요</b><br>${
           cond ? `${cond} 조합을 바꾸거나 ${tail}` : "위 입력창에서 상품을 추가해 보세요."
         }${hint}</div>`;
+      } else if (onOmiyage) {
+        let html = "";
+        const regions = regionTab === "all" ? OMIYAGE_REGIONS : OMIYAGE_REGIONS.filter(r => r.id === regionTab);
+        for (const reg of regions) {
+          let list = visible.filter(i => omiRegion(i).id === reg.id);
+          if (!list.length) continue;
+          if (sortByName) list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+          html += `<section class="store-section region-section">
+            <div class="region-head rh-${reg.id}">
+              <span class="rh-emoji">${reg.emoji}</span>
+              <span class="rh-name">${reg.heading}</span>
+              <span class="rh-count">${list.length}</span>
+            </div>${
+            view === "grid"
+              ? `<div class="grid3">${list.map(gridCard).join("")}</div>`
+              : `<div class="rows">${list.map(listRow).join("")}</div>`
+          }</section>`;
+        }
+        content.innerHTML = html;
       } else {
         let html = "";
-        const sections = onOmiyage ? [OMIYAGE_STORE] : STORES;
-        for (const store of sections) {
+        for (const store of STORES) {
           let list = visible.filter(i => i.store === store.id);
           if (!list.length) continue;
           if (sortByName) list = [...list].sort((a, b) => a.name.localeCompare(b.name, "ko"));
@@ -3775,6 +4112,7 @@
       renderSubtabs();
       renderTabs();
       updateFilterBar();
+      updateRegionBar();
       renderCartBar();
       renderRateBar();
       updateTopH();
@@ -3927,7 +4265,7 @@
       if (!item) { closeDetail(); return; }
       const store = STORES.find(s => s.id === item.store) || (item.store === OMIYAGE_STORE.id ? OMIYAGE_STORE : null);
       const storeName = store
-        ? (store.id === OMIYAGE_STORE.id ? "✈️ 지역·공항 오미야게" : store.label)
+        ? (store.id === OMIYAGE_STORE.id ? `✈️ 오미야게 · ${regionLabel(item.region)}` : store.label)
         : item.store;
       document.getElementById("detailTitle").textContent = item.name;
       const img = item.img
@@ -4041,6 +4379,7 @@
         id: "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4),
         name,
         store: hit ? hit.store : "공통",
+        region: hit ? (hit.region || null) : null,
         img: hit ? hit.img : null,
         price: hit ? hit.price : 0,
         tag: hit ? hit.tag : "직접 추가",
@@ -4174,11 +4513,18 @@
     }, { passive: true });
     window.addEventListener("resize", updateTopH);
 
-    // ---- 배지 칩 · 키보드 · 스와이프 ----
+    // ---- 배지 칩 · 지역 칩 · 키보드 · 스와이프 ----
     document.getElementById("filterBar").addEventListener("click", e => {
       const chip = e.target.closest(".fchip");
       if (!chip) return;
       setBadge(chip.dataset.tag || "");
+    });
+    document.getElementById("regionBar").addEventListener("click", e => {
+      const chip = e.target.closest(".rchip");
+      if (!chip) return;
+      const id = chip.dataset.region || "all";
+      if (id === "all") { regionTab = "all"; render(); return; }
+      setRegion(id);
     });
 
     document.addEventListener("keydown", e => {
@@ -4201,7 +4547,7 @@
       const dt = Date.now() - swipeT;
       swipeX = 0;
       // 가로 스크롤 영역·폼·모달 위에서는 화면을 넘기지 않는다
-      if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .chip-btn, .fchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
+      if (e.target.closest && e.target.closest(".subtabs, .subtab, .store-tabs, .filter-bar, .region-bar, .chip-btn, .fchip, .rchip, .tab, .sheet, .zoom-pop, .rate-pop, .detail, input, select")) return;
       if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
       const order = ["shop", "omiyage", "phrase", "requests"];
       const idx = order.indexOf(screen);
@@ -4214,6 +4560,7 @@
     items = loadItems();
     save();
     renderBadgeFilter();
+    renderRegionBar();
     render();
     refreshRate();  // 접속 시 환율 조회(실패하면 저장값/기본값 유지)
     setInterval(() => {
